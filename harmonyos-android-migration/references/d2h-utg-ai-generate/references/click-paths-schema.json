@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://d2h.local/schemas/click-paths-v2.json",
+  "title": "d2h deterministic click paths",
+  "type": "object",
+  "required": ["root", "paths", "unreachable"],
+  "properties": {
+    "root": {"type": "string", "minLength": 1},
+    "paths": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["depth", "steps", "labels", "clicks", "kind", "path_text"],
+        "properties": {
+          "depth": {"type": "integer", "minimum": 0},
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["action", "label", "target_id", "target_kind", "guard"],
+              "properties": {
+                "action": {"type": "string", "minLength": 1},
+                "label": {"type": ["string", "null"]},
+                "label_source": {"type": ["string", "null"]},
+                "label_ambiguous": {"type": "boolean"},
+                "target_id": {"type": "string", "minLength": 1},
+                "target_kind": {"type": "string", "minLength": 1},
+                "guard": {"type": ["object", "null"]},
+                "mechanism": {"type": "string"},
+                "nl_hint": {"type": "string"},
+                "selector": {
+                  "type": "object",
+                  "properties": {
+                    "text": {"type": "string", "minLength": 1},
+                    "text_any": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                    "content_desc": {"type": "string", "minLength": 1},
+                    "content_desc_any": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                    "resource_id": {"type": "string", "minLength": 1},
+                    "resource_id_any": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+                    "normalized_point": {
+                      "type": "array",
+                      "prefixItems": [
+                        {"type": "number", "minimum": 0, "maximum": 1},
+                        {"type": "number", "minimum": 0, "maximum": 1}
+                      ],
+                      "minItems": 2,
+                      "maxItems": 2
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "direction": {"enum": ["up", "down", "left", "right"]},
+                "distance": {"type": "number", "minimum": 0.1, "maximum": 0.8},
+                "duration_ms": {"type": "integer", "minimum": 0},
+                "max_scrolls": {"type": "integer", "minimum": 0}
+              },
+              "additionalProperties": true
+            }
+          },
+          "labels": {"type": "array", "items": {"type": "string"}},
+          "clicks": {"type": "integer", "minimum": 0},
+          "kind": {"type": "string", "minLength": 1},
+          "path_text": {"type": "string", "minLength": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "unreachable": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1},
+      "uniqueItems": true
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "name": "ascf-template-manifest",
+    "version": "1.0.0",
+    "updated_at": "2026-04-16",
+    "root": "templates/ascf/ascf/ascf_src/page"
+  },
+  "entrypoints": {
+    "api_index": "templates/ascf/ascf/ascf_src/page/API/index.js",
+    "component_index": "templates/ascf/ascf/ascf_src/page/component/index.js",
+    "open_index": "templates/ascf/ascf/ascf_src/page/open/index.js"
+  },
+  "scenarios": [
+    {
+      "name": "huawei_account_login",
+      "keywords": ["has.login", "静默登录", "openID", "unionID"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/open/pages/login/login.js",
+        "templates/ascf/ascf/ascf_src/page/open/pages/login/login.hxml"
+      ]
+    },
+    {
+      "name": "get_phone_number",
+      "keywords": ["getPhoneNumber", "手机号授权"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/open/pages/getPhoneNumber/getPhoneNumber.js",
+        "templates/ascf/ascf/ascf_src/page/open/pages/getPhoneNumber/getPhoneNumber.hxml"
+      ]
+    },
+    {
+      "name": "websocket",
+      "keywords": ["WebSocket", "ws"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/API/pages/webSocket/webSocket.js"
+      ]
+    },
+    {
+      "name": "request_and_file_transfer",
+      "keywords": ["request", "upload", "download"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/API/pages/request/request.js",
+        "templates/ascf/ascf/ascf_src/page/API/pages/upload-file/upload-file.js",
+        "templates/ascf/ascf/ascf_src/page/API/pages/download-file/download-file.js"
+      ]
+    },
+    {
+      "name": "location_and_map",
+      "keywords": ["location", "map", "chooseLocation"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/API/pages/get-location/get-location.js",
+        "templates/ascf/ascf/ascf_src/page/API/pages/choose-location/choose-location.js",
+        "templates/ascf/ascf/ascf_src/page/component/pages/map/map.js"
+      ]
+    },
+    {
+      "name": "camera_media",
+      "keywords": ["camera", "video", "audio"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/component/pages/camera/camera.js",
+        "templates/ascf/ascf/ascf_src/page/component/pages/video/video.js",
+        "templates/ascf/ascf/ascf_src/page/API/pages/video/video.js"
+      ]
+    },
+    {
+      "name": "storage",
+      "keywords": ["storage", "cache"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/API/pages/storage/storage.js"
+      ]
+    },
+    {
+      "name": "device_capabilities",
+      "keywords": ["battery", "gyroscope", "bluetooth", "wifi", "vibrate"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/API/pages/battery/battery.js",
+        "templates/ascf/ascf/ascf_src/page/API/pages/gyroscope/gyroscope.js",
+        "templates/ascf/ascf/ascf_src/page/API/pages/bluetooth/bluetooth.js",
+        "templates/ascf/ascf/ascf_src/page/API/pages/wifi/wifi.js",
+        "templates/ascf/ascf/ascf_src/page/API/pages/vibrate/vibrate.js"
+      ]
+    },
+    {
+      "name": "router_navigation",
+      "keywords": ["navigate", "redirect", "reLaunch", "navigator"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/API/pages/navigator/navigate/navigate.js",
+        "templates/ascf/ascf/ascf_src/page/API/pages/navigator/redirect/redirect.js",
+        "templates/ascf/ascf/ascf_src/page/component/pages/navigator/navigate/navigate.js",
+        "templates/ascf/ascf/ascf_src/page/component/pages/navigator/redirect/redirect.js",
+        "templates/ascf/ascf/ascf_src/page/component/pages/navigator/reLaunch/reLaunch.js"
+      ]
+    },
+    {
+      "name": "ui_components_basics",
+      "keywords": ["button", "input", "form", "scroll", "swiper", "picker"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/component/pages/button/button.js",
+        "templates/ascf/ascf/ascf_src/page/component/pages/input/input.js",
+        "templates/ascf/ascf/ascf_src/page/component/pages/form/form.js",
+        "templates/ascf/ascf/ascf_src/page/component/pages/scroll-view/scroll-view.js",
+        "templates/ascf/ascf/ascf_src/page/component/pages/swiper/swiper.js",
+        "templates/ascf/ascf/ascf_src/page/component/pages/picker/picker.js"
+      ]
+    },
+    {
+      "name": "open_capabilities",
+      "keywords": ["openSetting", "message", "authorize", "choose-address", "invoice"],
+      "paths": [
+        "templates/ascf/ascf/ascf_src/page/open/pages/openSetting/openSetting.js",
+        "templates/ascf/ascf/ascf_src/page/open/pages/message/message.js",
+        "templates/ascf/ascf/ascf_src/page/open/pages/authorize/authorize.js",
+        "templates/ascf/ascf/ascf_src/page/open/pages/choose-address/choose-address.js",
+        "templates/ascf/ascf/ascf_src/page/open/pages/choose-invoice-title/choose-invoice-title.js"
+      ]
+    }
+  ]
+}

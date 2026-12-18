@@ -1,0 +1,24 @@
+{
+  "app":{"signingConfigs":[
+      {
+        // 签名材料占位：真机验证时按 references/demo-build-sign-run.md 从本机
+        // ~/.ohos/config/<已自动签名工程>.{cer,p12,p7b} 复制（DevEco 自动签名材料，
+        // 绑定 bundleName + 设备 UDID），bundleName 需与 .p7b profile 一致。
+        name: 'default',
+        type: 'HarmonyOS',
+        material: {
+          certpath: '<SIGNING_DIR>/<project>.cer',
+          keyAlias: 'debugKey',
+          keyPassword: '<KEY_PASSWORD>',
+          profile: '<SIGNING_DIR>/<project>.p7b',
+          signAlg: 'SHA256withECDSA',
+          storeFile: '<SIGNING_DIR>/<project>.p12',
+          storePassword: '<STORE_PASSWORD>',
+        },
+      },
+    ],
+    "products":[{"name":"default","signingConfig":"default","targetSdkVersion":"5.0.5(17)","compatibleSdkVersion":"5.0.0(12)","runtimeOS":"HarmonyOS",
+      "buildOption":{"strictMode":{"caseSensitiveCheck":true,"useNormalizedOHMUrl":true}}}],
+    "buildModeSet":[{"name":"debug"},{"name":"release"}]},
+  "modules":[{"name":"entry","srcPath":"./entry","targets":[{"name":"default","applyToProducts":["default"]}]}]
+}

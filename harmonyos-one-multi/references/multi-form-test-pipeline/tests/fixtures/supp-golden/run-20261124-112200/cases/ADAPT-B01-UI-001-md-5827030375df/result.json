@@ -1,0 +1,62 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\ADAPT-B01-UI-001-md-5827030375df",
+  "execution_status": "executed",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 0,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 11668,
+    "completion_tokens": 503,
+    "total_tokens": 12171
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "折叠屏展开态首页推荐列表 GridRow 包含 3 个 GridCol，宽度分别为 691px、692px、691px，最大差值 1px ≤ 容差 15.8px，符合 3 列等宽栅格要求。",
+      "checks": [
+        {
+          "intent": "验证推荐列表是否为 3 列布局",
+          "verdict": "pass",
+          "evidence": "布局树中 GridRow[37,1322][2173,2154] 下包含 3 个 GridCol 节点：GridCol[37,1322][728,2154]、GridCol[759,1322][1451,2137]、GridCol[1482,1322][2173,2137]，横向铺满容器，确认为 3 列。"
+        },
+        {
+          "intent": "验证 3 列是否等宽",
+          "verdict": "pass",
+          "evidence": "GridCol 宽度计算：Col1=728-37=691px，Col2=1451-759=692px，Col3=2173-1482=691px。最大宽度差 1px。根据规则 10，等宽容差为 max(692*2%, 2px) ≈ 13.8px（或按绝对下限 2px），实测差值 1px 远小于容差，判定为等宽。"
+        },
+        {
+          "intent": "验证截图视觉呈现与布局树一致性",
+          "verdict": "pass",
+          "evidence": "截图 observations.jpeg 中“为你推荐”区域显示三张商品卡片（PHONE, EARBUDS, LAPTOP）并排排列，宽度视觉一致，无重叠或异常留白，与 DOM 结构吻合。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "item_id": "adapt-973235b8613f",
+      "item_name": "home-grid-md-3col",
+      "model": "qwen3.8-max",
+      "latency_ms": 11624,
+      "tokens": {
+        "prompt_tokens": 11668,
+        "completion_tokens": 503,
+        "total_tokens": 12171
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/observations.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "ADAPT-B01-UI-001-md-5827030375df",
+  "judgment_status": "completed"
+}

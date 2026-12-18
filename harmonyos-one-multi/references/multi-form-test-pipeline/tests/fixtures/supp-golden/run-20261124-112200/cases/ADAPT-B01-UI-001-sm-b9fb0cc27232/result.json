@@ -1,0 +1,57 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\ADAPT-B01-UI-001-sm-b9fb0cc27232",
+  "execution_status": "executed",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 0,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 9718,
+    "completion_tokens": 389,
+    "total_tokens": 10107
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "首页推荐列表 GridRow 包含 2 个 GridCol，左列宽 487px、右列宽 487px，宽度差 0px ≤ 容差 9.74px，确认为标准 2 列等宽布局；卡片内部结构（Image+Text+Price）完整，符合基线预期。",
+      "checks": [
+        {
+          "intent": "验证推荐列表是否为 2 列布局",
+          "verdict": "pass",
+          "evidence": "布局树中 GridRow[37,1322][1043,2182] 下直接包含两个 GridCol 节点：GridCol[37,1322][524,2182] 和 GridCol[556,1322][1043,2182]，横向并排分布，确认为 2 列。"
+        },
+        {
+          "intent": "验证卡片布局与适配前一致（等宽/结构）",
+          "verdict": "pass",
+          "evidence": "左列 GridCol 宽度 524-37=487px，右列 GridCol 宽度 1043-556=487px，宽度差 0px，满足等宽判据（差 ≤ max(487*2%, 2px) = 9.74px）。截图显示卡片包含封面图、标题、价格、销量及加购按钮，结构完整无异常。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "item_id": "adapt-ba4896ba39c4",
+      "item_name": "home-grid-sm-2col-baseline",
+      "model": "qwen3.8-max",
+      "latency_ms": 9104,
+      "tokens": {
+        "prompt_tokens": 9718,
+        "completion_tokens": 389,
+        "total_tokens": 10107
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/observations.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "ADAPT-B01-UI-001-sm-b9fb0cc27232",
+  "judgment_status": "completed"
+}

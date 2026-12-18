@@ -1,0 +1,213 @@
+{
+  "schema_version": "onemulti.multimodal-models/v1",
+  "updated": "2026-11-26",
+  "purpose": "multi-form-test-pipeline 判定配置组装（harmonybot 形态）的候选多模态模型名单——纯名单匹配的唯一候选来源（2026-10-30 D-F 裁决：运行时无模型探针，名单是唯一防线，未收录一律不进候选）。检索基准日 2026-10-30（初版）；2026-11-18 增补：收录 qwen4-max/Hy4/MiniMax-M3/DeepSeek-V4.1/Gemma-4/Step-3/LongCat-2.5/Nemotron VL/Inkling 2/MiMo-V2.6，排除 glm-5.2/hy3；2026-11-26 增补：收录 glm-5.4（基座即多模态，与 glm-5.3 基座纯文本相反）。",
+  "matching_strategy": {
+    "candidate_order": [
+      "1. 纯名单命中（2026-10-30 D-F 裁决：无探针兜底）：模型 id / provider id / provider name 命中 multimodal[].patterns（大小写不敏感 glob）且未被排除 → 候选",
+      "2. 名单排除：命中 text_only_exclusions 或 non_chat_exclusions 的永不候选（unless 例外优先）——即使 opencode.json 声明 modalities.input 含 image 也不信（2026-10-30 实证：deveco 侧 glm-5.3 被随手开成 text+image，实测读不出 7319；声明是用户可配置开关，非能力事实）",
+      "3. 名单未收录 → 一律不进候选（无论声明如何）——无探针验证兜底，未收录即不可选：宁可漏配不可错配；新模型须先更新名单",
+      "4. 声明（modalities）仅作选择卡展示信息，不参与候选判定"
+    ],
+    "notes": [
+      "信任层级（2026-10-30 D-F 裁决后）：名单（唯一防线）> 声明（仅展示）。运行时无探针——名单维护是关键路径。",
+      "更新纪律：只增改 entries 并升 updated 字段，schema 不动；历史 run 不回改；排除表登记新文本模型优先级最高（防误配），收录表及时登记新多模模型（防漏配）。",
+      "检索置信低的条目不进收录表——待检索核实后再登记（2026-11-18 已核实登记：deepseek-v4.1-flash、gemma-4；仍待核实不收：qwen4 非 Max 变体、LongCat-2.0、MiMo-V2.5、Inkling gen-1、InternVL 4）。",
+      "released 为粗粒度时间（部分为检索推测），仅供 new→old 排序，不作为能力依据。",
+      "2026-10-30 探针实证（用户批准 D-C；穿刺期一次性证据，按 D-F 不进运行时流程）：qwen3.8-max key-only 直连读出 7319（662 token，session 头非必需）；glm-5.3 在声明 image 的情况下读不出 7319（HTTP 200 静默盲）——该实证是排除表与纯名单策略的立档依据。"
+    ]
+  },
+  "multimodal": [
+    {
+      "vendor": "alibaba-qwen",
+      "access": ["api", "open"],
+      "region": "cn",
+      "models": [
+        { "id": "qwen4-max", "patterns": ["qwen4-max*", "qwen4*max*"], "released": "2026-11", "type": "native-mm", "note": "2026-11-11 预览（qwen4-max-preview）/11-16 正式；2.4T MoE/71B 激活、原生视觉、1M 上下文、文本+图像+视频输入（阿里云官方文档+多源新闻，2026-11-18 检索）；系列其余变体未核实，patterns 刻意只收 Max（同族异模态教训：glm-5.3 基座纯文本）" },
+        { "id": "qwen3.8 系列", "patterns": ["qwen3.8*"], "released": "2026", "type": "native-mm", "examples": ["qwen3.8-max (2.4T MoE)", "qwen3.8-flash (1M ctx)", "qwen3.8-27B (开源)"], "note": "harmonybot 网关 2026-10-30 实证承载 qwen3.8-max（key-only 直调探针 PASS）" },
+        { "id": "qwen3.7 系列", "patterns": ["qwen3.7*"], "released": "2026", "type": "native-mm", "examples": ["qwen3.7-plus", "qwen3.7-max", "qwen3.7-flash"] },
+        { "id": "qwen3.6/3.5 开源", "patterns": ["qwen3.6*", "qwen3.5*"], "released": "2025-2026", "type": "native-vl", "examples": ["qwen3.6-35B-A3B", "qwen3.5-397B-A17B"] },
+        { "id": "qwen3-vl 系列", "patterns": ["qwen3-vl*", "qwen*-vl*", "qwen*vl*"], "released": "2025", "type": "vl", "examples": ["qwen3-vl-plus", "qwen3-vl-235b-a22b (开源)"] },
+        { "id": "qwen2.5-vl 系列", "patterns": ["qwen2.5-vl*", "qwen2*-vl*"], "released": "2025-01", "type": "vl", "examples": ["qwen2.5-vl-72b/32b/7b/3b (开源)", "qwen2.5-vl-max"] },
+        { "id": "qwen-omni 系列", "patterns": ["qwen*omni*"], "released": "2025", "type": "omni", "examples": ["qwen2.5-omni", "qwen3.5-omni", "qwen3.8-omni-flash"] },
+        { "id": "qvq 系列", "patterns": ["qvq*"], "released": "2024-12", "type": "vl-reasoning", "examples": ["qvq-72b-preview"] },
+        { "id": "qwen-vl 早期", "patterns": ["qwen-vl*"], "released": "2023-2024", "type": "vl", "examples": ["qwen-vl-max", "qwen-vl-plus"] }
+      ]
+    },
+    {
+      "vendor": "zhipu-glm",
+      "access": ["api", "open"],
+      "region": "cn",
+      "models": [
+        { "id": "glm-5.4", "patterns": ["glm-5.4*", "zhipu*glm-5.4*"], "released": "2026-11", "type": "native-mm", "note": "2026-11-23 发布，Coding Plan 首发开放；基座即多模态（glm-5.3 基座为纯文本，排除表 glm-5.3 精确匹配不波及）：官方 docs.z.ai 模型页「输入支持文本、图片、视频和文件」（主源，2026-11-26 直取复核：Input Modality = Video / Image / Text / File；同页注明通用 Model API 待安全评估后开放，开放后首用前先做 7319 式读图穿刺）+ bigmodel.cn「支持原生多模态」/ Z.ai 公告「New vision capabilities」（检索摘要辅证，正文未直取复核）；第二 pattern 覆盖带厂商标识的模型 id 形态（opencode vol 目录实测 vol/zhipu/glm-5.4——assemble 标签含模型 id，fnmatch 整串锚定裸 pattern 不命中带斜杠形 zhipu/glm-5.4）" },
+        { "id": "glm-5.3-flash", "patterns": ["glm-5.3-flash*", "glm-5.3*v*"], "released": "2026-08", "type": "native-mm", "note": "320B A18B、1M 上下文；GLM 5.3 线多模态款（glm-5.3 基座为纯文本，勿混）" },
+        { "id": "glm-4.6v 系列", "patterns": ["glm-4.6v*"], "released": "2025", "type": "vl", "examples": ["glm-4.6v (106B)", "glm-4.6v-flash (9B 开源)"] },
+        { "id": "glm-4.1v 系列", "patterns": ["glm-4.1v*"], "released": "2025", "type": "vl-thinking", "examples": ["glm-4.1v-9b-thinking (开源)"] },
+        { "id": "glm-4v 早期", "patterns": ["glm-4v*", "glm4v*"], "released": "2024", "type": "vl", "examples": ["glm-4v", "glm-4v-plus"] }
+      ]
+    },
+    {
+      "vendor": "bytedance-doubao",
+      "access": ["api"],
+      "region": "cn",
+      "vendor_note": "与 harmonybot 网关（volceapi.com）同属火山引擎生态，接入摩擦最小",
+      "models": [
+        { "id": "doubao-seed-2.1", "patterns": ["doubao-seed-2.1*", "doubao-2.1*", "doubao-seed-2-1*", "doubao-2-1*"], "released": "2026", "type": "native-mm", "examples": ["doubao-seed-2.1-turbo", "doubao-seed-2-1-lite（方舟连字符形 id，2026-11-18 检索）"], "note": "火山方舟官方：新一代全模态（原生支持文本、视觉、音频统一理解，1M 上下文）；连字符形 patterns 显式补齐（原靠 2.0 条目 doubao-seed-2-* 意外覆盖，防误删）" },
+        { "id": "doubao-seed-2.0", "patterns": ["doubao-seed-2.0*", "doubao-2.0*", "doubao-seed-2-*"], "released": "2026", "type": "native-mm" },
+        { "id": "doubao-seed-1.6 系列", "patterns": ["doubao-seed-1.6*", "doubao-1.6*", "doubao-seed-evolving*"], "released": "2025-06", "type": "native-mm", "examples": ["doubao-seed-1.6 / -thinking / -flash / lite", "doubao-seed-1.6-vision (2025-09 视觉深度思考+工具调用)", "doubao-seed-evolving (VLM 深度思考)"] },
+        { "id": "doubao-1.5-vision", "patterns": ["doubao-1.5-vision*", "doubao-seed-1.5*vl*"], "released": "2025-01", "type": "vl", "examples": ["doubao-1.5-vision-pro-32k"] },
+        { "id": "doubao-vision 早期", "patterns": ["doubao-vision*"], "released": "2024", "type": "vl", "examples": ["doubao-vision-pro", "doubao-vision-lite"] }
+      ]
+    },
+    {
+      "vendor": "deepseek",
+      "access": ["api", "open"],
+      "region": "cn",
+      "models": [
+        { "id": "deepseek-v4.1", "patterns": ["deepseek-flash*", "deepseek-v4.1*", "deepseek*v4.1*", "deepseek*v4-1*"], "released": "2026-09", "type": "native-mm", "note": "V4.1 Flash 2026-09-10 正式发布、原生多模态视觉理解（官方 API docs，2026-11-18 检索）；官方调用别名即 deepseek-flash；V4.1 Pro 未上线、按版本线全模态口径预收（上线后复核）；deepseek-v4-pro 排除维持（官方 09-14 起路由 V4.1-Flash 属计费过渡，id 语义仍按 V4 Pro 纯文本）；v4-1 横杠形 patterns 配套排除表防御 unless（免死仍需收录命中才进候选）" },
+        { "id": "deepseek-v4-flash-vision-exp", "patterns": ["deepseek*v4*vision*", "deepseek-v4-flash-vision*"], "released": "2026", "type": "vl-exp", "note": "实验性视觉版（已随 V4.1 Flash 上线而下线，2026-11-18 检索；条目保留兼容历史 run；v4.1 多模态已核实——见上条）" },
+        { "id": "deepseek-vl2", "patterns": ["deepseek-vl*"], "released": "2024-12", "type": "vl", "note": "开源 VL2 系" }
+      ]
+    },
+    {
+      "vendor": "moonshot-kimi",
+      "access": ["api", "open"],
+      "region": "cn",
+      "models": [
+        { "id": "kimi-k3", "patterns": ["kimi-k3*", "kimi*k3*", "k3*"], "released": "2026", "type": "native-mm", "examples": ["kimi-k3.1-pro（2026-11-04 开放权重 2.8T/104B，原生视觉——官方 platform 文档 2026-11-18 检索；kimi-k3* patterns 已覆盖）"], "note": "旗舰，图像+视频理解" },
+        { "id": "kimi-k2.6/2.7-code", "patterns": ["kimi-k2.6*", "k2.6*", "kimi-k2.7-code*"], "released": "2025", "type": "native-mm", "note": "原生多模态智能体；kimi-k2.7-code/highspeed 为视觉模型（官方 platform 文档，2026-11-18 检索增补——dot 形原不命中任何条目）" },
+        { "id": "kimi-vl", "patterns": ["kimi-vl*"], "released": "2025-04", "type": "vl-thinking", "examples": ["kimi-vl-a3b-thinking (开源 3B)"] }
+      ]
+    },
+    {
+      "vendor": "tencent-hunyuan",
+      "access": ["api"],
+      "region": "cn",
+      "models": [
+        { "id": "Hy4 系", "patterns": ["hy4*", "hunyuan*hy4*"], "released": "2026-08~11", "type": "native-mm", "note": "Hy 系首次引入视觉多模态+CUA（官方 hunyuan.tencent.com）：正式版 770B/49B（2026-11-04）、Hy4 flash 224B/12B（2026-11-16）均多模态、1M 上下文；网关短名按 vol 现网 hy3 形态实证；hy3 及更早纯文本（排除表同步登记，2026-11-18）" },
+        { "id": "hunyuan-vision 系", "patterns": ["hunyuan*vision*", "hunyuan*v*"], "released": "2024-2025", "type": "vl", "note": "混元视觉线；Hy 系新命名已核实登记（见上条，2026-11-18）" }
+      ]
+    },
+    {
+      "vendor": "baidu-ernie",
+      "access": ["api", "open"],
+      "region": "cn",
+      "models": [
+        { "id": "ernie-4.5-vl", "patterns": ["ernie-4.5-v*", "ernie*vl*"], "released": "2025", "type": "vl", "examples": ["ernie-4.5-vl-28b-a3b (开源)"] }
+      ]
+    },
+    {
+      "vendor": "stepfun-step",
+      "access": ["api", "open"],
+      "region": "cn",
+      "models": [
+        { "id": "step-2", "patterns": ["step-2*", "step2*"], "released": "2025-2026", "type": "native-mm", "note": "10B 级多模态，检索称视觉评测对标 Gemini 2.5 Pro" },
+        { "id": "step-3", "patterns": ["step-3*", "step3*"], "released": "2025-07", "type": "native-mm", "note": "321B MoE/38B 激活，首个全尺寸原生多模态推理模型，2025-07-31 开源（WAIC 发布；2026-11-18 检索补录——原表漏登）" },
+        { "id": "step-1v/1o", "patterns": ["step-1v*", "step-1o*", "step-1*vision*"], "released": "2024", "type": "vl/omni", "examples": ["step-1v-8k", "step-1o-turbo"] }
+      ]
+    },
+    {
+      "vendor": "openai",
+      "access": ["api"],
+      "region": "intl",
+      "models": [
+        { "id": "gpt-6.1", "patterns": ["gpt-6.1*"], "released": "2026", "type": "native-mm", "examples": ["gpt-6.1-sol (视觉推理/GUI Agent 强项)"] },
+        { "id": "gpt-6 系列", "patterns": ["gpt-6*"], "released": "2026", "type": "native-mm", "examples": ["gpt-6-luna/astra/terra"] },
+        { "id": "gpt-5.5", "patterns": ["gpt-5.5*"], "released": "2026", "type": "native-mm" },
+        { "id": "gpt-5 / o 系", "patterns": ["gpt-5*", "o3*", "o4*", "gpt-4.1*"], "released": "2025", "type": "native-mm" },
+        { "id": "gpt-4o", "patterns": ["gpt-4o*"], "released": "2024-05", "type": "native-mm" }
+      ]
+    },
+    {
+      "vendor": "google-gemini",
+      "access": ["api"],
+      "region": "intl",
+      "models": [
+        { "id": "gemini-4", "patterns": ["gemini-4*"], "released": "2026", "type": "native-omni", "examples": ["gemini-4-argon"] },
+        { "id": "gemini-3.8", "patterns": ["gemini-3.8*"], "released": "2026", "type": "native-omni" },
+        { "id": "gemini-3.0", "patterns": ["gemini-3*", "gemini-3.0*"], "released": "2026", "type": "native-omni", "examples": ["gemini-3-pro"] },
+        { "id": "gemini-2.5", "patterns": ["gemini-2.5*"], "released": "2025-03", "type": "native-omni", "examples": ["gemini-2.5-pro", "gemini-2.5-flash"] },
+        { "id": "gemini-2.0", "patterns": ["gemini-2.0*", "gemini-2*"], "released": "2024-12", "type": "native-omni" }
+      ]
+    },
+    {
+      "vendor": "anthropic-claude",
+      "access": ["api"],
+      "region": "intl",
+      "models": [
+        { "id": "claude-5.5", "patterns": ["claude-*5.5*", "claude-5.5*"], "released": "2026", "type": "vl", "examples": ["claude-sonnet-5.5", "claude-opus-5.5"] },
+        { "id": "claude-4.6", "patterns": ["claude-*4.6*"], "released": "2026", "type": "vl", "examples": ["claude-sonnet-4.6"] },
+        { "id": "claude-4.5/4.1", "patterns": ["claude-*4.5*", "claude-opus-4.1*"], "released": "2025", "type": "vl" },
+        { "id": "claude-3.x", "patterns": ["claude-3*"], "released": "2024-2025", "type": "vl", "note": "Claude 3 起全系支持图像输入" }
+      ]
+    },
+    {
+      "vendor": "xai-grok",
+      "access": ["api"],
+      "region": "intl",
+      "models": [
+        { "id": "grok-4", "patterns": ["grok-4*"], "released": "2025-07", "type": "native-mm", "examples": ["grok-4", "grok-4-fast"] },
+        { "id": "grok-2-vision", "patterns": ["grok-*-vision*", "grok-2-vision*"], "released": "2024", "type": "vl" }
+      ]
+    },
+    {
+      "vendor": "meta-llama",
+      "access": ["open"],
+      "region": "intl",
+      "models": [
+        { "id": "llama-4", "patterns": ["llama-4*", "llama4*"], "released": "2025-04", "type": "native-mm", "examples": ["llama-4-scout", "llama-4-maverick"] }
+      ]
+    },
+    {
+      "vendor": "misc-open",
+      "access": ["open"],
+      "region": "intl",
+      "models": [
+        { "id": "internvl", "patterns": ["internvl*"], "released": "2025", "type": "vl", "examples": ["internvl3-78b", "internvl3.5"], "note": "上海 AI Lab" },
+        { "id": "gemma-3", "patterns": ["gemma-3*"], "released": "2025", "type": "vl", "examples": ["gemma-3-27b-it", "gemma-3-4b-it"], "note": "Gemma 3 4B 起带视觉；Gemma 4 已核实登记（见下条，2026-11-18）" },
+        { "id": "gemma-4", "patterns": ["gemma-4*", "gemma4*"], "released": "2026-04", "type": "native-mm", "note": "官方 model card：multimodal（text+image 输入，E2B/E4B/12B 兼音频）；2.3B~31B 五规格+26B MoE（2026-04-02 发布；2026-11-18 核实——原「置信低待核实」挂账销案）" },
+        { "id": "pixtral", "patterns": ["pixtral*"], "released": "2024", "type": "vl", "examples": ["pixtral-12b", "pixtral-large"], "note": "Mistral 视觉系" },
+        { "id": "minicpm-v", "patterns": ["minicpm*v*", "minicpm4*"], "released": "2024-2025", "type": "vl", "note": "面壁开放全系" },
+        { "id": "molmo", "patterns": ["molmo*"], "released": "2024-09", "type": "vl", "examples": ["molmo-72b"], "note": "AI2，视觉定位强项" },
+        { "id": "minimax-vl", "patterns": ["minimax-vl*"], "released": "2025-01", "type": "vl", "examples": ["minimax-vl-01"] },
+        { "id": "minimax-m3", "patterns": ["minimax-m3*", "minimax*m3*"], "released": "2026", "type": "native-mm", "note": "官方 platform docs「multimodal chat input」+ HF「Native Multimodality」（2026-11-18 检索）；M2 及更早纯文本（排除表维持）" },
+        { "id": "longcat-2.5", "patterns": ["longcat-2.5*", "longcat*2.5*"], "released": "2026-11", "type": "native-mm", "note": "美团官方技术博客（2026-11-02）：1.6T 总参/48B 激活、面向长程智能体的原生多模态；2.0 及更早未核实不收（2026-11-18 检索）" },
+        { "id": "nemotron-vl", "patterns": ["nemotron*vl*"], "released": "2026-10", "type": "vl", "note": "NVIDIA Nemotron 3.5 Super VL（2026-10-15 官方）：120B MoE/12B 激活、C-RADIO v4-H 视觉编码器、开权重；纯文本 Nemotron 变体（无 VL 后缀）不匹配（2026-11-18 检索）" },
+        { "id": "inkling-2", "patterns": ["inkling-2*"], "released": "2026-11", "type": "native-mm", "note": "Thinking Machines Lab：官方 HF docs「accepts text and image inputs」；2 Small 594B/17B Apache 2.0（2026-11-05）、旗舰 975B/41B 均多模态；gen-1 未核实不收（2026-11-18 检索）" },
+        { "id": "mimo-v2.6", "patterns": ["mimo-v2.6*", "mimo*v2.6*", "mimo-vl*"], "released": "2026-09", "type": "native-omni", "note": "小米官方：V2.6 Pro/Flash 均原生全模态（文本/图像/音频/视频输入，1M 上下文，2026-09-22 上线并开源）；V2.5 未核实不收；MiMo-VL 视觉线一并覆盖（2026-11-18 检索）" }
+      ]
+    }
+  ],
+  "text_only_exclusions": [
+    { "vendor": "zhipu-glm", "patterns": ["glm-5.3", "glm-5.3-*", "glm-5.2", "glm-5.2-*"], "unless": ["glm-5.3-flash*", "glm-5.3*v*", "glm-5.2*v*", "glm-5.2*flash*"], "note": "GLM-5.3/5.2 基座纯文本（5.3：2026-10-30 探针实证读不出 7319、HTTP 200 静默盲——排除表必须压过声明；5.2：2026-11-18 检索，官方 docs 归 text 线+HF 基座 no vision input 三源互证，早前检索源称多模态系讹传）；多模态须 -Flash 或 V 系；第三方 5.2-Vision 微调（baseten 等）非官方多模线" },
+    { "vendor": "zhipu-glm", "patterns": ["glm-4.5*", "glm-4", "glm-4-*"], "unless": ["glm-4v*", "glm-4*v*", "glm-4.1v*", "glm-4.6v*"], "note": "GLM-4/4.5 基座纯文本（V 系除外）" },
+    { "vendor": "bytedance-doubao", "patterns": ["doubao-1.5-pro*", "doubao-pro*", "doubao-lite*", "doubao-*-pro-*"], "note": "豆包 pro/lite 主线纯文本（方舟文档：对话+函数调用，无多模态）" },
+    { "vendor": "deepseek", "patterns": ["deepseek-chat*", "deepseek-v3*", "deepseek-r1*", "deepseek-reasoner*", "deepseek-coder*", "deepseek-v4", "deepseek-v4-*"], "unless": ["deepseek*v4*vision*", "deepseek-v4-flash-vision*", "deepseek-v4-1*", "deepseek*v4-1*"], "note": "DeepSeek 主线纯文本；视觉须 VL/Vision 系（实验视觉版除外）；v4-1 连字符形防御 unless——防 deepseek-v4-* 误伤横杠形 V4.1 id（2026-11-18）" },
+    { "vendor": "moonshot-kimi", "patterns": ["kimi-k2", "kimi-k2-*", "kimi-k2.5*", "moonshot-v1-*"], "unless": ["kimi-k2.6*", "kimi-k2.7-code*", "kimi-k3*", "kimi*k3*"], "note": "K2/K2.5 基座纯文本；K2.6 起原生多模态；kimi-k2.7-code* unless 为横杠形防御（dot 形 k2.7 不命中 kimi-k2-*，由收录表 patterns 增补命中——官方 platform 文档 2026-11-18 检索）" },
+    { "vendor": "minimax", "patterns": ["minimax-m2*", "minimax-text*", "abab*"], "unless": ["minimax-vl*"], "note": "MiniMax M/abab 主线纯文本" },
+    { "vendor": "openai", "patterns": ["gpt-4", "gpt-4-turbo*", "gpt-3.5*", "o1-mini*", "o3-mini*"], "note": "旧代无视觉或 mini 无视觉" },
+    { "vendor": "google", "patterns": ["gemini-*-image*", "gemini-*-image-generation*"], "note": "图像生成变体，非理解模型" },
+    { "vendor": "anthropic", "patterns": ["claude-2*", "claude-instant*"], "note": "Claude 2 及更早无视觉" },
+    { "vendor": "xai", "patterns": ["grok-2", "grok-2-*", "grok-3*", "grok-beta*"], "unless": ["grok-*-vision*", "grok-4*"], "note": "Grok 2/3 基座纯文本（vision 变体与 Grok-4 除外）" },
+    { "vendor": "meta", "patterns": ["llama-3*", "llama3*", "llama-2*", "llama2*"], "note": "Llama 3 及更早纯文本" },
+    { "vendor": "tencent", "patterns": ["hunyuan-large*", "hunyuan-turbo", "hunyuan-turbo-*", "hunyuan-standard*", "hunyuan-lite*", "hy3", "hy3-*", "hunyuan*hy3*"], "unless": ["hunyuan*vision*", "hunyuan*v*"], "note": "混元主线为文本；Hy 系 LLM 前代 hy3 及更早纯文本（Hy4 官方「首次引入视觉多模态」反证，2026-11-18 检索）" },
+    { "vendor": "baidu", "patterns": ["ernie-4.5-t1*", "ernie-3*", "ernie-x1*", "ernie-tiny*"], "unless": ["ernie*vl*", "ernie-4.5-v*"], "note": "文心主线纯文本" },
+    { "vendor": "mistral", "patterns": ["mistral-large*", "mistral-small*", "mistral-nemo*", "ministral*", "mistral-*"], "unless": ["pixtral*"], "note": "Mistral 文本系（Pixtral 视觉除外）" }
+  ],
+  "non_chat_exclusions": [
+    { "kind": "generation", "patterns": ["doubao-seedream*", "doubao-seedance*", "doubao-seed-character*", "*-image-generation*", "imagen*", "seedream*", "seedance*"], "note": "图像/视频/角色生成模型——判定需要的是图像输入（理解），不是生成" },
+    { "kind": "embedding", "patterns": ["*embedding*", "*-embed-*", "*-rerank*", "bge-*"], "note": "向量化/检索模型（如 doubao-embedding-vision 是向量模型，不能当判定模型）" },
+    { "kind": "speech", "patterns": ["*tts*", "ve-voiceclone", "doubao-simul*", "*-asr*", "doubao-seed-tts*"], "note": "语音合成/同传系" }
+  ],
+  "maintenance_protocol": {
+    "trigger": "新模型潮后或每季度；harmonybot 网关新增模型家族时立即",
+    "rules": [
+      "名单是唯一防线（D-F：运行时无探针兜底）——新文本模型上线即登记排除表（防误配），新多模模型上线即登记收录表（防漏配）",
+      "只增改 entries + 升 updated；schema_version 仅在结构变更时升级",
+      "released 不确定时标 ? 并注明检索置信低",
+      "每条新 entry 必须带 patterns（glob）与 type",
+      "历史 run 引用旧名单的判定不回改"
+    ],
+    "consumers": ["multi-form-test-pipeline assemble_judge_config.py（组装候选匹配）"]
+  }
+}

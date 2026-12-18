@@ -1,0 +1,146 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\HEALTH-08979248a5e52f68",
+  "execution_status": "executed",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 2,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 32209,
+    "completion_tokens": 2262,
+    "total_tokens": 34471
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "屏宽1080px(345.6vp)属sm档，主容器Scroll/GridRow全宽铺满[0,1080]，左右留白均为0px(0%)，差值0%≤3%且各侧≤5%阈值，布局对称无异常留白。",
+      "checks": [
+        {
+          "intent": "断点档与定档依据（屏宽/density/vp 链）",
+          "verdict": "pass",
+          "evidence": "display_width=1080px, density=500; vp宽 = 1080 / (500/160) = 345.6vp; 345.6vp ∈ [320, 600)vp → 断点档 sm; 适用阈值：两侧各 ≤5%。"
+        },
+        {
+          "intent": "容器 bounds 与左右留白 px/%、左右差与对称性结论",
+          "verdict": "pass",
+          "evidence": "页面主体容器为 Scroll(bounds [0,408][1080,2357]) 及其子 GridRow(bounds [0,467][1080,2298])，横向范围 x=[0, 1080] 铺满屏宽。左留白 = 0 - 0 = 0px (0%); 右留白 = 1080 - 1080 = 0px (0%); |左-右| = 0px (0%) ≤ 3%屏宽(32.4px)，判定居中/对称。各侧 0% ≤ sm档阈值 5%，符合 pass 标准。注：GridCol 内部 padding(37px) 为组件内边距，不计入页面级留白。"
+        },
+        {
+          "intent": "大屏分屏例外条件检查",
+          "verdict": "pass",
+          "evidence": "设备形态为折叠屏外屏竖屏(portrait, folded)，非大屏横屏分屏场景，不适用分屏例外规则，按常规单页布局检测。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "audit_warning": "generic-reason",
+      "item_id": "UX-H-01",
+      "item_name": "页面留白检查",
+      "model": "qwen3.8-max",
+      "latency_ms": 11217,
+      "tokens": {
+        "prompt_tokens": 10170,
+        "completion_tokens": 534,
+        "total_tokens": 10704
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-4e422f3ee278f0dc-0.jpeg"
+      ]
+    },
+    {
+      "verdict": "pass",
+      "reason": "页面文字容器高度最小值为40px（副标题/销量文本），高于8vp[≈25px@density500]下限；商品卡片图片高度469px占屏高19.2%，未超50%阈值；双列网格布局正常，无结构性排版缺陷。",
+      "checks": [
+        {
+          "intent": "可读文字字号不低于8vp[≈25px@density500]下限",
+          "verdict": "pass",
+          "evidence": "逐条枚举有效样本容器高度H：'综合'H=48px、'3件相关商品'H=40px、商品标题'旗舰智能手机...'H=102px(2行)、副标题'2K曲面屏...'H=40px、价格'¥3999'H=62px、原价'¥4599'H=40px、'已售1.2万'H=40px、'+'按钮H=59px；第二卡同结构H均≥40px；第三卡同结构H均≥40px。全部有效样本H最小值=40px > 25px阈值。截断嫌疑检查：所有Text节点均在Scroll[0,408][1080,2357]内，但底边最大为2222 < 2357-2=2355，顶边最小为322 > 408+2=410（筛选栏Text不在Scroll内），无截断嫌疑样本。W/N辅助验证：副标题'2K曲面屏·骁龙旗舰芯片·100W快充'容器宽425px/约15字符≈28.3px > 25px。无fail路径命中。"
+        },
+        {
+          "intent": "内容图片高度不超过屏幕高度的50%",
+          "verdict": "pass",
+          "evidence": "决策表判定：3张商品图(PHONE/EARBUDS/WATCH)位于GridRow/GridCol内，非Swiper轮播组件、非整页海报、非详情页物料长图、非装饰性铺底背景——命中第4行「业务内容图：列表卡片图」，照常检查50%限制。Image[37,498][524,967]高度=469px，屏高2444px，占比469/2444=19.2% < 50%；Image[556,498][1043,967]高度=469px，占比19.2% < 50%；Image[37,1395][524,1864]高度=469px，占比19.2% < 50%。全部达标。"
+        },
+        {
+          "intent": "页面布局不存在压缩、错乱、排版等异常",
+          "verdict": "pass",
+          "evidence": "双列GridRow布局：左列GridCol[37,498][524,1364]宽487px，右列GridCol[556,498][1043,1364]宽487px，等宽差0px；列间距556-524=32px，左右边距37px对称。第三行仅左列有卡片(GridCol[37,1395][524,2261])，右列空白——共3件商品(页面标注'3件相关商品')，奇数条目末列断档属排除项④「滚动容器末态不满铺，内容量耗尽在瞬时视口上的投影」，不判fail。卡片内部元素无重叠(bounds无交集)、无越界、相邻间距正常(行间距1395-1364=31px)。截图视觉确认：卡片排列整齐，文字无挤压裁切，图片比例正常无变形。"
+        }
+      ],
+      "issues": [],
+      "confidence": 0.95,
+      "audit_warning": "generic-reason",
+      "item_id": "UX-H-03",
+      "item_name": "大图小字、页面布局问题",
+      "model": "qwen3.8-max",
+      "latency_ms": 18892,
+      "tokens": {
+        "prompt_tokens": 12369,
+        "completion_tokens": 944,
+        "total_tokens": 13313
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-4e422f3ee278f0dc-0.jpeg"
+      ]
+    },
+    {
+      "verdict": "pass",
+      "reason": "单帧截图+垂直滚动容器(Scroll bounds=[0,408][1080,2357])，顶部状态栏(y=0-121)与搜索栏(y=122起)无重叠，商品卡片布局完整无压盖，底部手势条区域无固定控件遮挡，按规则记 pass。",
+      "checks": [
+        {
+          "intent": "顶部遮挡：页面内容是否侵入状态栏",
+          "verdict": "pass",
+          "evidence": "状态栏 StatusBarBox bounds=[0,0][1080,121]，页面首行 Row(搜索栏) bounds=[0,122][1080,283]，y=122 > 121 无垂直重叠；截图中状态栏图标(readTest/11:35/电量100)清晰可辨，未被前景元素遮挡。"
+        },
+        {
+          "intent": "页面内遮挡：同视口控件互相压盖/文字裁切",
+          "verdict": "pass",
+          "evidence": "左列 GridCol bounds=[37,498][524,1364] 与右列 GridCol bounds=[556,498][1043,1364] 水平间距 32px(556-524)无交集；卡片内标题/价格/按钮各行 y 坐标递进无重叠(如左卡标题 y=998-1100, 价格 y=1178-1240, 按钮 y=1258-1333)；截图中所有文字完整显示无裁切。"
+        },
+        {
+          "intent": "边缘裁切：左右/底部屏幕边缘截断内容",
+          "verdict": "pass",
+          "evidence": "左列 x 起点 37px、右列 x 终点 1043px，屏宽 1080px，左右各留 37px 边距无截断；第三张卡片(WATCH) bounds=[37,1395][524,2261] 底边 y=2261 < Scroll 底边 2357，完整可见；截图中圆角卡片四角完整、按钮无缺角。"
+        },
+        {
+          "intent": "底部遮挡：底部系统导航/手势条遮挡页面内容",
+          "verdict": "pass",
+          "evidence": "Scroll 容器 bounds=[0,408][1080,2357]，屏高 2444px，底部手势条区域 y=2357-2444(87px)内无页面固定控件；截图中底部手势指示条(灰色横线)位于空白区域，未遮挡任何商品卡片内容；单帧+可滚动容器，滚动内容底部截断按 pass 处理。"
+        },
+        {
+          "intent": "悬浮元素豁免检查",
+          "verdict": "pass",
+          "evidence": "截图中未发现 FAB/回到顶部/客服悬浮球等悬浮元素，DOM 树中亦无 position:fixed/overlay 类悬浮节点，无需豁免判定。"
+        }
+      ],
+      "issues": [],
+      "confidence": 0.95,
+      "item_id": "UX-H-06",
+      "item_name": "页面重叠&遮挡问题",
+      "model": "qwen3.8-max",
+      "latency_ms": 29478,
+      "tokens": {
+        "prompt_tokens": 9670,
+        "completion_tokens": 784,
+        "total_tokens": 10454
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-4e422f3ee278f0dc-0.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "HEALTH-08979248a5e52f68",
+  "judgment_status": "completed"
+}

@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "tools": {
+    "node": { "minimum": "22.5.0", "maximumExclusive": "25.0.0" },
+    "python": { "minimum": "3.10.0" },
+    "git": null,
+    "npm": null,
+    "java": null,
+    "python-json5": null,
+    "appgraph": { "minimum": "0.0.11", "maximumExclusive": "0.0.12" },
+    "droid2hmos": { "minimum": "0.0.17", "maximumExclusive": "0.0.18" },
+    "hvigor": null,
+    "ohpm": null,
+    "devecocli": null
+  }
+}

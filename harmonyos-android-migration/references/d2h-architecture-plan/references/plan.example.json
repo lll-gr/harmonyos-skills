@@ -1,0 +1,984 @@
+{
+  "kind": "harmony-architecture-comparison",
+  "inputs": {
+    "androidRoot": "REPLACE_FROM_INSPECT",
+    "featureList": null,
+    "reference": null
+  },
+  "sourceModules": [
+    {
+      "id": ":app",
+      "path": "app",
+      "responsibility": "应用入口、笔记页面及笔记卡片",
+      "directories": [
+        {
+          "path": "app/src/main/java/demo",
+          "purpose": "入口和页面组织"
+        },
+        {
+          "path": "app/src/main/java/demo/notes",
+          "purpose": "笔记业务与复用卡片"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "app/build.gradle.kts"
+        }
+      ]
+    },
+    {
+      "id": ":shared",
+      "path": "shared",
+      "responsibility": "跨页面共享的网络传输基础设施",
+      "directories": [
+        {
+          "path": "shared/src/main/java/demo",
+          "purpose": "公共 HTTP 客户端"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "shared/build.gradle.kts"
+        }
+      ]
+    }
+  ],
+  "sourcePages": [
+    {
+      "id": "launcher",
+      "moduleId": ":app",
+      "name": "主容器",
+      "evidence": [
+        {
+          "file": "app/src/main/java/demo/MainActivity.kt"
+        }
+      ]
+    },
+    {
+      "id": "notes",
+      "moduleId": ":app",
+      "name": "笔记列表",
+      "inputRefs": [
+        "notes-list"
+      ],
+      "evidence": [
+        {
+          "file": "app/src/main/java/demo/notes/NotesFragment.kt"
+        }
+      ]
+    }
+  ],
+  "sourceDependencies": [
+    {
+      "id": "app-shared",
+      "from": ":app",
+      "to": ":shared",
+      "kind": "declared",
+      "evidence": [
+        {
+          "file": "app/build.gradle.kts",
+          "line": 2
+        }
+      ]
+    }
+  ],
+  "layoutDecision": {
+    "recommended": "hybrid",
+    "reason": "示例中保留原 app/shared 和业务包族可降低定位成本，同时值得隔离笔记业务；实际项目须重新判断。",
+    "options": [
+      {
+        "id": "android-mirror",
+        "benefit": "严格保留 app/shared 模块和 demo/notes 包族，原作者直接定位",
+        "cost": "保留原 app 内混合职责，架构欠债需显式记录",
+        "evidence": [
+          {
+            "file": "settings.gradle.kts"
+          }
+        ]
+      },
+      {
+        "id": "harmony-practice",
+        "benefit": "按产品装配、业务、共享能力分层，页面状态与 Repository 职责清晰",
+        "cost": "新增 notes 模块并调整命名与导航装配，学习与拆包成本较高",
+        "evidence": [
+          {
+            "file": "app/src/main/java/demo/MainActivity.kt"
+          }
+        ]
+      },
+      {
+        "id": "hybrid",
+        "benefit": "保留 app/shared 命名和 demo/notes 定位，同时隔离业务与应用装配",
+        "cost": "需维护原包族到新业务模块的少量对照，仍有一次拆分成本",
+        "evidence": [
+          {
+            "file": "app/src/main/java/demo/notes/NotesFragment.kt"
+          }
+        ]
+      }
+    ]
+  },
+  "proposals": [
+    {
+      "architectureAssessment": {
+        "pattern": "single-app-with-shared-library",
+        "summary": "示例：源 app 内含装配和笔记业务，共享库提供网络基础设施；按产品、业务、共享能力组织，笔记摘要对象留在笔记域。使用时以真实源码替换评估。",
+        "evidence": [
+          {
+            "file": "app/src/main/java/demo/MainActivity.kt"
+          }
+        ],
+        "reuse": [
+          {
+            "sourceScope": ":app",
+            "decision": "preserve",
+            "targetModules": [
+              "phone"
+            ],
+            "reason": "原 app 保持一个目标模块"
+          },
+          {
+            "sourceScope": ":shared",
+            "decision": "preserve",
+            "targetModules": [
+              "network"
+            ],
+            "reason": "原 shared 保持一个目标模块和同名路径"
+          }
+        ],
+        "targetApproach": {
+          "style": "严格安卓模块与业务包族对照，仅做平台必要适配",
+          "reason": "保留 app/shared 和既有业务归属，便于逐点对照",
+          "tradeoffs": "原 app 的职责混合保持，不将结构保留包装为架构优化"
+        }
+      },
+      "developerBrief": {
+        "summary": "笔记应用包含主容器、列表和搜索；共享库提供数据获取，页面组负责业务处理。",
+        "retainedArchitecture": "严格保留 app/shared 边界与 demo/notes 业务包族，原结构风险另行说明。",
+        "domains": [
+          {
+            "id": "entry",
+            "name": "应用装配",
+            "understanding": "主容器进入笔记业务，入口不负责列表数据处理。",
+            "sourceModules": [
+              ":app"
+            ],
+            "sourcePages": [
+              "launcher"
+            ],
+            "targetModules": [
+              "phone"
+            ],
+            "evidence": [
+              {
+                "file": "app/src/main/java/demo/MainActivity.kt"
+              }
+            ]
+          },
+          {
+            "id": "notes",
+            "name": "列表与搜索",
+            "understanding": "列表和搜索读取同一数据入口，使用的笔记摘要对象留在该业务内，不因两个使用点抽公共模块。",
+            "sourceModules": [
+              ":app"
+            ],
+            "sourcePages": [
+              "notes"
+            ],
+            "targetModules": [
+              "phone"
+            ],
+            "evidence": [
+              {
+                "file": "app/src/main/java/demo/notes/NotesFragment.kt"
+              }
+            ]
+          },
+          {
+            "id": "network",
+            "name": "共享数据访问",
+            "understanding": "共享库暴露数据获取入口，列表转换和搜索过滤留在笔记业务侧。",
+            "sourceModules": [
+              ":shared"
+            ],
+            "sourcePages": [],
+            "targetModules": [
+              "network"
+            ],
+            "evidence": [
+              {
+                "file": "shared/src/main/java/demo/HttpClient.kt"
+              }
+            ]
+          }
+        ],
+        "choices": []
+      },
+      "modules": [
+        {
+          "id": "phone",
+          "name": "app",
+          "category": "products",
+          "packageKind": "hap",
+          "path": "app",
+          "responsibility": "保留原 app 的启动、笔记页面、状态与数据编排",
+          "rationale": "严格源结构方案不拆 app；仅将平台源码目录适配为 ArkTS/Ability",
+          "evidence": [
+            {
+              "file": "app/src/main/java/demo/MainActivity.kt"
+            }
+          ],
+          "directories": [
+            {
+              "path": "src/main/ets/entryability",
+              "purpose": "鸿蒙必要 Ability 适配入口"
+            },
+            {
+              "path": "src/main/ets/demo",
+              "purpose": "沿用源 demo 包族与启动位置"
+            },
+            {
+              "path": "src/main/ets/demo/notes",
+              "purpose": "原笔记包内页面、状态与对象保持归属"
+            }
+          ],
+          "pages": [
+            {
+              "id": "main-container",
+              "name": "主容器",
+              "directory": "src/main/ets/demo",
+              "sourcePageIds": [
+                "launcher"
+              ],
+              "role": "container"
+            },
+            {
+              "id": "notes-page",
+              "name": "笔记列表",
+              "directory": "src/main/ets/demo/notes",
+              "sourcePageIds": [
+                "notes"
+              ],
+              "role": "business"
+            }
+          ],
+          "dependencies": [
+            "network"
+          ]
+        },
+        {
+          "id": "network",
+          "name": "shared",
+          "category": "commons",
+          "packageKind": "har",
+          "path": "shared",
+          "responsibility": "公共网络传输、连接配置与通用错误契约",
+          "rationale": "只保留与业务无关的传输能力，业务 DTO 与 Repository 留在 feature",
+          "evidence": [
+            {
+              "file": "shared/src/main/java/demo/HttpClient.kt"
+            }
+          ],
+          "directories": [
+            {
+              "path": "src/main/ets/demo",
+              "purpose": "沿用原 shared/demo 传输库位置"
+            }
+          ],
+          "pages": [],
+          "dependencies": [],
+          "layer": "infrastructure"
+        }
+      ],
+      "mappings": [
+        {
+          "source": ":app",
+          "target": "phone",
+          "sourcePaths": [
+            "app/src/main"
+          ],
+          "reason": "原 app 整体保留，不拆分业务模块"
+        },
+        {
+          "source": ":shared",
+          "target": "network",
+          "sourcePaths": [
+            "shared/src/main"
+          ],
+          "reason": "原 shared 模块和职责保留"
+        }
+      ],
+      "excludedModules": [],
+      "excludedPages": [],
+      "dependencyResolutions": [
+        {
+          "sourceDependency": "app-shared",
+          "action": "preserved",
+          "targetEdges": [
+            {
+              "from": "phone",
+              "to": "network"
+            }
+          ],
+          "reason": "保持 app 到 shared 的源声明依赖"
+        }
+      ],
+      "decisions": [
+        {
+          "id": "preserve-source",
+          "kind": "reference",
+          "reason": "仅进行鸿蒙必要工程格式适配，保持源模块和业务包族",
+          "evidence": [
+            {
+              "file": "settings.gradle.kts"
+            }
+          ]
+        }
+      ],
+      "emptyCategories": [
+        {
+          "category": "features",
+          "reason": "与源 app 一致，业务不另拆库"
+        }
+      ],
+      "uncertainties": [],
+      "review": {
+        "completed": false,
+        "summary": "示例尚未对实际输入工程进行语义复核；使用时需替换路径、范围、证据及结论。"
+      },
+      "id": "android-mirror",
+      "maintainability": {
+        "naming": "app/shared 和 demo/notes 不改名，源作者按原模块和包族定位",
+        "conventions": "只将平台源码根适配为 ets，业务不从 app 拆出",
+        "sourceLookupExamples": [
+          {
+            "sourcePath": "app/src/main/java/demo/notes/NotesFragment.kt",
+            "targetModule": "phone",
+            "targetDirectory": "src/main/ets/demo/notes",
+            "reason": "源包族与业务所有者均保持"
+          }
+        ]
+      }
+    },
+    {
+      "architectureAssessment": {
+        "pattern": "single-app-with-shared-library",
+        "summary": "示例：源 app 内含装配和笔记业务，共享库提供网络基础设施；按产品、业务、共享能力组织，笔记摘要对象留在笔记域。使用时以真实源码替换评估。",
+        "evidence": [
+          {
+            "file": "app/src/main/java/demo/MainActivity.kt"
+          }
+        ],
+        "reuse": [
+          {
+            "sourceScope": ":app",
+            "decision": "split",
+            "targetModules": [
+              "phone",
+              "notes"
+            ],
+            "reason": "入口与笔记业务分开；列表和搜索属于同一业务，不据此抽独立卡片库"
+          },
+          {
+            "sourceScope": ":shared",
+            "decision": "preserve",
+            "targetModules": [
+              "network"
+            ],
+            "reason": "保留已存在的公共传输边界，调整为 commons 目录"
+          }
+        ],
+        "targetApproach": {
+          "style": "按业务组织 + MVVM + Repository，Domain 按需",
+          "reason": "列表与搜索共用简单笔记读取，业务专属状态与对象内聚，传输接口隔离",
+          "tradeoffs": "需要隔离装配和业务；当前不额外拆卡片库、UseCase 或 API/实现双模块"
+        }
+      },
+      "developerBrief": {
+        "summary": "笔记应用包含主容器、列表和搜索；共享库提供数据获取，页面组负责业务处理。",
+        "retainedArchitecture": "保留共享库边界和单向依赖；app 内的入口装配与笔记业务分开组织。",
+        "domains": [
+          {
+            "id": "entry",
+            "name": "应用装配",
+            "understanding": "主容器进入笔记业务，入口不负责列表数据处理。",
+            "sourceModules": [
+              ":app"
+            ],
+            "sourcePages": [
+              "launcher"
+            ],
+            "targetModules": [
+              "phone"
+            ],
+            "evidence": [
+              {
+                "file": "app/src/main/java/demo/MainActivity.kt"
+              }
+            ]
+          },
+          {
+            "id": "notes",
+            "name": "列表与搜索",
+            "understanding": "列表和搜索读取同一数据入口，使用的笔记摘要对象留在该业务内，不因两个使用点抽公共模块。",
+            "sourceModules": [
+              ":app"
+            ],
+            "sourcePages": [
+              "notes"
+            ],
+            "targetModules": [
+              "notes"
+            ],
+            "evidence": [
+              {
+                "file": "app/src/main/java/demo/notes/NotesFragment.kt"
+              }
+            ]
+          },
+          {
+            "id": "network",
+            "name": "共享数据访问",
+            "understanding": "共享库暴露数据获取入口，列表转换和搜索过滤留在笔记业务侧。",
+            "sourceModules": [
+              ":shared"
+            ],
+            "sourcePages": [],
+            "targetModules": [
+              "network"
+            ],
+            "evidence": [
+              {
+                "file": "shared/src/main/java/demo/HttpClient.kt"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "notes-boundary",
+            "topic": "笔记业务是否独立",
+            "recommendation": "笔记作为独立 feature，入口仅做装配",
+            "alternative": "笔记先与产品入口共置",
+            "reason": "独立模块便于业务单独变化；共置目录更少，但入口职责更重。",
+            "affectedModules": [
+              "phone",
+              "notes"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "id": "phone",
+          "name": "phone",
+          "category": "products",
+          "packageKind": "hap",
+          "path": "products/entry",
+          "responsibility": "应用入口、主容器、应用级配置和全局路由",
+          "rationale": "将 MainActivity 的应用级装配与笔记业务分离",
+          "evidence": [
+            {
+              "file": "app/src/main/java/demo/MainActivity.kt"
+            }
+          ],
+          "directories": [
+            {
+              "path": "src/main/ets/entryability",
+              "purpose": "入口 Ability"
+            },
+            {
+              "path": "src/main/ets/pages",
+              "purpose": "主页面容器"
+            },
+            {
+              "path": "src/main/ets/router",
+              "purpose": "全局导航装配"
+            },
+            {
+              "path": "src/main/resources/base/profile",
+              "purpose": "页面与路由等应用配置"
+            }
+          ],
+          "pages": [
+            {
+              "id": "main-container",
+              "name": "主容器",
+              "directory": "src/main/ets/pages",
+              "sourcePageIds": [
+                "launcher"
+              ],
+              "role": "container"
+            }
+          ],
+          "dependencies": [
+            "notes"
+          ]
+        },
+        {
+          "id": "notes",
+          "name": "notes",
+          "category": "features",
+          "packageKind": "har",
+          "path": "features/notes",
+          "responsibility": "笔记列表、业务状态与数据编排",
+          "rationale": "页面状态、业务 Repository 和笔记摘要对象在同一业务内聚；共享传输通过 network 访问",
+          "evidence": [
+            {
+              "file": "app/src/main/java/demo/notes/NotesFragment.kt"
+            }
+          ],
+          "directories": [
+            {
+              "path": "src/main/ets/pages",
+              "purpose": "笔记业务页面"
+            },
+            {
+              "path": "src/main/ets/viewmodel",
+              "purpose": "页面状态"
+            },
+            {
+              "path": "src/main/ets/repository",
+              "purpose": "笔记数据编排"
+            },
+            {
+              "path": "src/main/ets/model",
+              "purpose": "笔记专属数据模型"
+            },
+            {
+              "path": "src/main/ets/components",
+              "purpose": "本业务私有 UI（需要时使用），不单独拆库"
+            }
+          ],
+          "pages": [
+            {
+              "id": "notes-page",
+              "name": "笔记列表",
+              "directory": "src/main/ets/pages",
+              "sourcePageIds": [
+                "notes"
+              ],
+              "role": "business"
+            }
+          ],
+          "dependencies": [
+            "network"
+          ]
+        },
+        {
+          "id": "network",
+          "name": "network",
+          "category": "commons",
+          "packageKind": "har",
+          "path": "commons/network",
+          "responsibility": "公共网络传输、连接配置与通用错误契约",
+          "rationale": "只保留与业务无关的传输能力，业务 DTO 与 Repository 留在 feature",
+          "evidence": [
+            {
+              "file": "shared/src/main/java/demo/HttpClient.kt"
+            }
+          ],
+          "directories": [
+            {
+              "path": "src/main/ets/network",
+              "purpose": "传输基础设施"
+            }
+          ],
+          "pages": [],
+          "dependencies": [],
+          "layer": "infrastructure"
+        }
+      ],
+      "mappings": [
+        {
+          "source": ":app",
+          "target": "phone",
+          "sourcePaths": [
+            "app/src/main/java/demo/MainActivity.kt"
+          ],
+          "reason": "入口及全局装配保留在产品层"
+        },
+        {
+          "source": ":app",
+          "target": "notes",
+          "sourcePaths": [
+            "app/src/main/java/demo/notes"
+          ],
+          "reason": "笔记业务从 app 拆出"
+        },
+        {
+          "source": ":shared",
+          "target": "network",
+          "sourcePaths": [
+            "shared/src/main/java/demo"
+          ],
+          "reason": "共享传输能力归 commons"
+        }
+      ],
+      "excludedModules": [],
+      "excludedPages": [],
+      "dependencyResolutions": [
+        {
+          "sourceDependency": "app-shared",
+          "action": "preserved",
+          "targetEdges": [
+            {
+              "from": "notes",
+              "to": "network"
+            }
+          ],
+          "reason": "实际使用网络的是笔记业务，入口仅装配业务模块"
+        }
+      ],
+      "decisions": [
+        {
+          "id": "split-app",
+          "kind": "split",
+          "reason": "按装配与业务职责拆分 app；列表和搜索的域内复用不额外建立公共模块",
+          "evidence": [
+            {
+              "file": "app/src/main/java/demo/MainActivity.kt"
+            }
+          ]
+        },
+        {
+          "id": "local-model",
+          "kind": "ownership",
+          "reason": "笔记专属状态和模型保留在 feature，公共网络层只处理传输",
+          "evidence": [
+            {
+              "file": "app/src/main/java/demo/notes/NotesFragment.kt"
+            }
+          ]
+        }
+      ],
+      "emptyCategories": [],
+      "uncertainties": [],
+      "review": {
+        "completed": false,
+        "summary": "示例尚未对实际输入工程进行语义复核；使用时需替换路径、范围、证据及结论。"
+      },
+      "id": "harmony-practice",
+      "maintainability": {
+        "naming": "保留 notes 业务名与列表/搜索边界，Android 作者按业务名定位，不照搬 Fragment 类名。",
+        "conventions": "业务状态与数据编排留在 notes，shared 的网络职责移至 network；同一工程统一 model/viewmodel 命名。",
+        "sourceLookupExamples": [
+          {
+            "sourcePath": "app/src/main/java/demo/notes/NotesFragment.kt",
+            "targetModule": "notes",
+            "targetDirectory": "src/main/ets",
+            "reason": "原 notes 包与鸿蒙 notes 模块直接对应，页面与状态在模块内定位。"
+          }
+        ]
+      }
+    },
+    {
+      "architectureAssessment": {
+        "pattern": "single-app-with-shared-library",
+        "summary": "示例：源 app 内含装配和笔记业务，共享库提供网络基础设施；按产品、业务、共享能力组织，笔记摘要对象留在笔记域。使用时以真实源码替换评估。",
+        "evidence": [
+          {
+            "file": "app/src/main/java/demo/MainActivity.kt"
+          }
+        ],
+        "reuse": [
+          {
+            "sourceScope": ":app",
+            "decision": "split",
+            "targetModules": [
+              "phone",
+              "notes"
+            ],
+            "reason": "入口与笔记业务分开；列表和搜索属于同一业务，不据此抽独立卡片库"
+          },
+          {
+            "sourceScope": ":shared",
+            "decision": "preserve",
+            "targetModules": [
+              "network"
+            ],
+            "reason": "保留已存在的公共传输边界，调整为 commons 目录"
+          }
+        ],
+        "targetApproach": {
+          "style": "保留源命名与业务包族 + 必要的业务边界和 MVVM/Repository 适配",
+          "reason": "app/shared 定位熟悉，notes 不再混入全局装配",
+          "tradeoffs": "增加一个业务模块；保留源包族需要少量定位说明"
+        }
+      },
+      "developerBrief": {
+        "summary": "笔记应用包含主容器、列表和搜索；共享库提供数据获取，页面组负责业务处理。",
+        "retainedArchitecture": "保留共享库边界和单向依赖；app 内的入口装配与笔记业务分开组织。",
+        "domains": [
+          {
+            "id": "entry",
+            "name": "应用装配",
+            "understanding": "主容器进入笔记业务，入口不负责列表数据处理。",
+            "sourceModules": [
+              ":app"
+            ],
+            "sourcePages": [
+              "launcher"
+            ],
+            "targetModules": [
+              "phone"
+            ],
+            "evidence": [
+              {
+                "file": "app/src/main/java/demo/MainActivity.kt"
+              }
+            ]
+          },
+          {
+            "id": "notes",
+            "name": "列表与搜索",
+            "understanding": "列表和搜索读取同一数据入口，使用的笔记摘要对象留在该业务内，不因两个使用点抽公共模块。",
+            "sourceModules": [
+              ":app"
+            ],
+            "sourcePages": [
+              "notes"
+            ],
+            "targetModules": [
+              "notes"
+            ],
+            "evidence": [
+              {
+                "file": "app/src/main/java/demo/notes/NotesFragment.kt"
+              }
+            ]
+          },
+          {
+            "id": "network",
+            "name": "共享数据访问",
+            "understanding": "共享库暴露数据获取入口，列表转换和搜索过滤留在笔记业务侧。",
+            "sourceModules": [
+              ":shared"
+            ],
+            "sourcePages": [],
+            "targetModules": [
+              "network"
+            ],
+            "evidence": [
+              {
+                "file": "shared/src/main/java/demo/HttpClient.kt"
+              }
+            ]
+          }
+        ],
+        "choices": [
+          {
+            "id": "notes-boundary",
+            "topic": "笔记业务是否独立",
+            "recommendation": "笔记作为独立 feature，入口仅做装配",
+            "alternative": "笔记先与产品入口共置",
+            "reason": "独立模块便于业务单独变化；共置目录更少，但入口职责更重。",
+            "affectedModules": [
+              "phone",
+              "notes"
+            ]
+          }
+        ]
+      },
+      "modules": [
+        {
+          "id": "phone",
+          "name": "phone",
+          "category": "products",
+          "packageKind": "hap",
+          "path": "app",
+          "responsibility": "应用入口、主容器、应用级配置和全局路由",
+          "rationale": "将 MainActivity 的应用级装配与笔记业务分离",
+          "evidence": [
+            {
+              "file": "app/src/main/java/demo/MainActivity.kt"
+            }
+          ],
+          "directories": [
+            {
+              "path": "src/main/ets/entryability",
+              "purpose": "平台入口"
+            },
+            {
+              "path": "src/main/ets/demo",
+              "purpose": "沿用源启动包族，入口只装配业务"
+            }
+          ],
+          "pages": [
+            {
+              "id": "main-container",
+              "name": "主容器",
+              "directory": "src/main/ets/demo",
+              "sourcePageIds": [
+                "launcher"
+              ],
+              "role": "container"
+            }
+          ],
+          "dependencies": [
+            "notes"
+          ]
+        },
+        {
+          "id": "notes",
+          "name": "notes",
+          "category": "features",
+          "packageKind": "har",
+          "path": "business/notes",
+          "responsibility": "笔记列表、业务状态与数据编排",
+          "rationale": "页面状态、业务 Repository 和笔记摘要对象在同一业务内聚；共享传输通过 network 访问",
+          "evidence": [
+            {
+              "file": "app/src/main/java/demo/notes/NotesFragment.kt"
+            }
+          ],
+          "directories": [
+            {
+              "path": "src/main/ets/demo/notes",
+              "purpose": "保留源业务包族定位"
+            },
+            {
+              "path": "src/main/ets/demo/notes/pages",
+              "purpose": "业务页面"
+            },
+            {
+              "path": "src/main/ets/demo/notes/viewmodel",
+              "purpose": "页面状态"
+            },
+            {
+              "path": "src/main/ets/demo/notes/repository",
+              "purpose": "业务数据编排"
+            },
+            {
+              "path": "src/main/ets/demo/notes/model",
+              "purpose": "笔记域对象"
+            },
+            {
+              "path": "src/main/ets/demo/notes/components",
+              "purpose": "域内私有 UI"
+            }
+          ],
+          "pages": [
+            {
+              "id": "notes-page",
+              "name": "笔记列表",
+              "directory": "src/main/ets/demo/notes/pages",
+              "sourcePageIds": [
+                "notes"
+              ],
+              "role": "business"
+            }
+          ],
+          "dependencies": [
+            "network"
+          ]
+        },
+        {
+          "id": "network",
+          "name": "network",
+          "category": "commons",
+          "packageKind": "har",
+          "path": "shared",
+          "responsibility": "公共网络传输、连接配置与通用错误契约",
+          "rationale": "只保留与业务无关的传输能力，业务 DTO 与 Repository 留在 feature",
+          "evidence": [
+            {
+              "file": "shared/src/main/java/demo/HttpClient.kt"
+            }
+          ],
+          "directories": [
+            {
+              "path": "src/main/ets/demo",
+              "purpose": "沿用 shared 模块和源包族，隔离通用传输"
+            }
+          ],
+          "pages": [],
+          "dependencies": [],
+          "layer": "infrastructure"
+        }
+      ],
+      "mappings": [
+        {
+          "source": ":app",
+          "target": "phone",
+          "sourcePaths": [
+            "app/src/main/java/demo/MainActivity.kt"
+          ],
+          "reason": "入口及全局装配保留在产品层"
+        },
+        {
+          "source": ":app",
+          "target": "notes",
+          "sourcePaths": [
+            "app/src/main/java/demo/notes"
+          ],
+          "reason": "笔记业务从 app 拆出"
+        },
+        {
+          "source": ":shared",
+          "target": "network",
+          "sourcePaths": [
+            "shared/src/main/java/demo"
+          ],
+          "reason": "共享传输能力归 commons"
+        }
+      ],
+      "excludedModules": [],
+      "excludedPages": [],
+      "dependencyResolutions": [
+        {
+          "sourceDependency": "app-shared",
+          "action": "preserved",
+          "targetEdges": [
+            {
+              "from": "notes",
+              "to": "network"
+            }
+          ],
+          "reason": "实际使用网络的是笔记业务，入口仅装配业务模块"
+        }
+      ],
+      "decisions": [
+        {
+          "id": "split-app",
+          "kind": "split",
+          "reason": "按装配与业务职责拆分 app；列表和搜索的域内复用不额外建立公共模块",
+          "evidence": [
+            {
+              "file": "app/src/main/java/demo/MainActivity.kt"
+            }
+          ]
+        },
+        {
+          "id": "local-model",
+          "kind": "ownership",
+          "reason": "笔记专属状态和模型保留在 feature，公共网络层只处理传输",
+          "evidence": [
+            {
+              "file": "app/src/main/java/demo/notes/NotesFragment.kt"
+            }
+          ]
+        }
+      ],
+      "emptyCategories": [],
+      "uncertainties": [],
+      "review": {
+        "completed": false,
+        "summary": "示例尚未对实际输入工程进行语义复核；使用时需替换路径、范围、证据及结论。"
+      },
+      "id": "hybrid",
+      "maintainability": {
+        "naming": "保留 app/shared 和 demo/notes 包族；仅为明确业务所有权抽出 notes 模块",
+        "conventions": "原业务包族内再区分 pages/viewmodel/repository，不复制 Android 平台文件格式",
+        "sourceLookupExamples": [
+          {
+            "sourcePath": "app/src/main/java/demo/notes/NotesFragment.kt",
+            "targetModule": "notes",
+            "targetDirectory": "src/main/ets/demo/notes",
+            "reason": "保留 demo/notes 导航线索，同时将业务与应用装配分开"
+          }
+        ]
+      }
+    }
+  ]
+}

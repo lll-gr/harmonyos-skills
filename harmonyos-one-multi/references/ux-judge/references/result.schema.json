@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UX Judge public single-case result v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "case_id",
+    "judgment_status",
+    "total",
+    "passed",
+    "failed",
+    "skipped",
+    "blocked",
+    "success",
+    "tokens",
+    "results"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "ux-judge.result/v1"
+    },
+    "case_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "judgment_status": {
+      "enum": [
+        "completed",
+        "blocked",
+        "interrupted"
+      ]
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "passed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "failed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skipped": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "advised": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "v2.2.12 建议级单列计数：advisory 检测项（UX-H-01）fail 判定数——不计入 failed 与通过率分母，报告呈现为「建议修改」"
+    },
+    "blocked": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "interrupted": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "success": {
+      "type": "boolean"
+    },
+    "tokens": {
+      "type": "object",
+      "required": [
+        "prompt_tokens",
+        "completion_tokens",
+        "total_tokens"
+      ],
+      "properties": {
+        "prompt_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "completion_tokens": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "total_tokens": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "item_id",
+          "verdict",
+          "reason"
+        ],
+        "properties": {
+          "item_id": {
+            "type": "string"
+          },
+          "verdict": {
+            "enum": [
+              "pass",
+              "fail",
+              "skip",
+              "blocked"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "interrupted": {
+            "type": "boolean"
+          },
+          "advisory": {
+            "type": "boolean",
+            "description": "v2.2.12 建议级注记：仅 advisory 检测项（UX-H-01）的 fail 判定携带——verdict 不改写（检测事实保留），下游汇总/报告重分类为「建议修改」（剔出 failed 与通过率分母、单列 advised）；v2.2.17 起随行级同步写入 issues[] 明细（见 issues.advisory）"
+          },
+          "issues": {
+            "type": "array",
+            "description": "失败明细条目（模型生成，desc 等字段以实际产物为准，本 schema 不穷举约束）",
+            "items": {
+              "type": "object",
+              "properties": {
+                "advisory": {
+                  "type": "boolean",
+                  "description": "v2.2.17 条目级建议注记：advisory 检测项 fail 判定时随行级注记逐条写入——workflow ux_sync 按条目过滤的依据；settle_rejudge 改判 pass 时与行级一并剥除"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

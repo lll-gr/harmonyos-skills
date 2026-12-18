@@ -1,0 +1,74 @@
+{
+  "id": "ADAPT-B01-UI-004-md-fc1fd1fdc85d",
+  "caseId": "ADAPT-B01-UI-004-md-fc1fd1fdc85d",
+  "category": "adapt",
+  "issueId": "B01-UI-004",
+  "routeId": "R-B01-CATEGORY",
+  "checkId": "category-grid-md-3col",
+  "page": "entry/src/main/ets/components/CategoryPage.ets",
+  "pageIdentity": {
+    "sourcePath": "entry/src/main/ets/components/CategoryPage.ets",
+    "state": ""
+  },
+  "title": "B01-UI-004 · MD",
+  "app_package": "com.example.shoptest",
+  "sourceTargetForms": [
+    "foldable"
+  ],
+  "expected_result": "折叠屏展开态分类页商品区为 3 列栅格",
+  "steps": [],
+  "coverageTargetIds": [
+    "v2-md"
+  ],
+  "verifyStates": [
+    {
+      "id": "state-1",
+      "breakpoint": "md",
+      "entryTiming": "on_page",
+      "coverageTargetIds": [
+        "v2-md"
+      ],
+      "orientation": "portrait",
+      "foldState": "expanded"
+    }
+  ],
+  "evidence_schema": "ux-judge.evidence/v1",
+  "capturePoints": [
+    {
+      "id": "observations",
+      "description": "目标页面完成必要操作后的实际画面"
+    }
+  ],
+  "detectionItems": [
+    {
+      "itemId": "adapt-9f3297deec7f",
+      "name": "category-grid-md-3col",
+      "prompt": "折叠屏展开态分类页商品区为 3 列栅格",
+      "evidence": {
+        "observations": [
+          "observations"
+        ]
+      }
+    }
+  ],
+  "test_steps": [
+    "自主到达目标页面并完成检查所需操作",
+    "在目标断点采集截图和布局树"
+  ],
+  "device_sn": "127.0.0.1:5555",
+  "form": "foldable",
+  "carrier": "emulator",
+  "carrierProfile": "emulator-dualfold-500-x7",
+  "deviceState": {
+    "breakpoint": "md",
+    "foldState": "expanded",
+    "orientation": "portrait",
+    "basis": "device-registry.json#emulatorSignatures/entries/emulator-dualfold-500-x7",
+    "verification": "candidate"
+  },
+  "healthEvidence": {
+    "page_top": [
+      "observations"
+    ]
+  }
+}

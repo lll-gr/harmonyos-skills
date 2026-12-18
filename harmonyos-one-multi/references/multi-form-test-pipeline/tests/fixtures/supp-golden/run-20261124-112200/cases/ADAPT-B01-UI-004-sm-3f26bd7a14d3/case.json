@@ -1,0 +1,73 @@
+{
+  "id": "ADAPT-B01-UI-004-sm-3f26bd7a14d3",
+  "caseId": "ADAPT-B01-UI-004-sm-3f26bd7a14d3",
+  "category": "adapt",
+  "issueId": "B01-UI-004",
+  "routeId": "R-B01-CATEGORY",
+  "checkId": "category-grid-sm-2col-baseline",
+  "page": "entry/src/main/ets/components/CategoryPage.ets",
+  "pageIdentity": {
+    "sourcePath": "entry/src/main/ets/components/CategoryPage.ets",
+    "state": ""
+  },
+  "title": "B01-UI-004 · SM",
+  "app_package": "com.example.shoptest",
+  "sourceTargetForms": [
+    "phone"
+  ],
+  "expected_result": "手机竖屏分类页商品区仍为 2 列基线",
+  "steps": [],
+  "coverageTargetIds": [
+    "v3-sm"
+  ],
+  "verifyStates": [
+    {
+      "id": "state-1",
+      "breakpoint": "sm",
+      "entryTiming": "on_page",
+      "coverageTargetIds": [
+        "v3-sm"
+      ],
+      "orientation": "portrait"
+    }
+  ],
+  "evidence_schema": "ux-judge.evidence/v1",
+  "capturePoints": [
+    {
+      "id": "observations",
+      "description": "目标页面完成必要操作后的实际画面"
+    }
+  ],
+  "detectionItems": [
+    {
+      "itemId": "adapt-d97164004f3f",
+      "name": "category-grid-sm-2col-baseline",
+      "prompt": "手机竖屏分类页商品区仍为 2 列基线",
+      "evidence": {
+        "observations": [
+          "observations"
+        ]
+      }
+    }
+  ],
+  "test_steps": [
+    "自主到达目标页面并完成检查所需操作",
+    "在目标断点采集截图和布局树"
+  ],
+  "device_sn": "127.0.0.1:5555",
+  "form": "foldable",
+  "carrier": "emulator",
+  "carrierProfile": "emulator-dualfold-500-x7",
+  "deviceState": {
+    "breakpoint": "sm",
+    "foldState": "folded",
+    "orientation": "portrait",
+    "basis": "device-registry.json#emulatorSignatures/entries/emulator-dualfold-500-x7",
+    "verification": "candidate"
+  },
+  "healthEvidence": {
+    "page_top": [
+      "observations"
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\ADAPT-B01-UI-002-sm-c12d49264eae",
+  "execution_status": "executed",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 0,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 9712,
+    "completion_tokens": 379,
+    "total_tokens": 10091
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "Banner 区域 Swiper 单张展示（bounds [37,445][1043,914]，宽 1006px 占屏宽 93.1%），SwiperIndicator 节点存在且可见（bounds [403,814][678,914]），符合竖屏单张轮播及指示器显示要求。",
+      "checks": [
+        {
+          "intent": "手机竖屏 Banner 仍单张自动轮播",
+          "verdict": "pass",
+          "evidence": "截图 observations.jpeg 显示 Banner 区域为单张 'NEW PHONE LAUNCH' 图片，无并排多张；布局树中对应 ListItem[37,445][1043,914] 内包含 Swiper 组件，其子节点 Stack/Image 均填满该区域，宽度 1006px (1043-37)，高度 469px (914-445)，确认为单张全宽展示模式。"
+        },
+        {
+          "intent": "圆点指示器正常显示",
+          "verdict": "pass",
+          "evidence": "布局树中存在 SwiperIndicator 节点，bounds [403,814][678,914]，位于 Banner 底部中央区域；截图 observations.jpeg 中 Banner 底部可见白色圆点/条状指示器元素，与 DOM 坐标吻合，显示正常。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "item_id": "adapt-6215cb89be81",
+      "item_name": "banner-sm-1item",
+      "model": "qwen3.8-max",
+      "latency_ms": 8810,
+      "tokens": {
+        "prompt_tokens": 9712,
+        "completion_tokens": 379,
+        "total_tokens": 10091
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/observations.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "ADAPT-B01-UI-002-sm-c12d49264eae",
+  "judgment_status": "completed"
+}

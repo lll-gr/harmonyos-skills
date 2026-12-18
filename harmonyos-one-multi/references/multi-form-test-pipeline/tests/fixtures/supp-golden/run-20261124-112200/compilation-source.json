@@ -1,0 +1,402 @@
+{
+  "schema": "onemulti.case-generation/v1",
+  "selectedIssues": [
+    {
+      "issueId": "B01-UI-001",
+      "batchId": "B01",
+      "pages": [
+        "entry/src/main/ets/components/HomePage.ets"
+      ],
+      "component": "HomePage/ProductCard",
+      "domain": "size-layout",
+      "targetForms": [
+        "phone",
+        "foldable",
+        "tablet"
+      ],
+      "problem": "首页推荐商品列表固定 2 列（toRows 按 i+=2 硬分组 + Row 手工排布），折叠屏展开态与平板上列数不增加，卡片被拉伸过大、信息密度低",
+      "source": "task_analysis",
+      "rootCause": "ShopData.toRows 固定按 2 个一组切分数据，HomePage 用 Row({space:10}) 手工排两卡，全工程无断点体系，列表列数不随窗口宽度变化（根因 size-16/size-17：未按断点重算列数）",
+      "proposal": "引入标准断点资产 BreakpointSystem（入口页 Index 注册一次，AppStorage 镜像供 V1 页面消费）；ProductCard 根组件 layoutWeight(1) 改为 width('100%') 以适配栅格容器；HomePage 推荐区改 GridRow+GridCol（12 栅格，columns 全档显式，breakpoints 四值带 vp），span xs/sm=6、md=4、lg=3，即列数 2/3/4 按原始设计基线 2 列递增",
+      "plannedFiles": [
+        "entry/src/main/ets/common/BreakpointSystem.ets",
+        "entry/src/main/ets/pages/Index.ets",
+        "entry/src/main/ets/components/ProductCard.ets",
+        "entry/src/main/ets/components/HomePage.ets"
+      ],
+      "verification": [
+        {
+          "form": "tablet",
+          "checkId": "home-grid-lg-4col",
+          "routeId": "R-B01-HOME",
+          "check": "平板横屏下首页推荐列表为 4 列等宽栅格，卡片无拉伸截断",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证",
+          "orientation": "landscape"
+        },
+        {
+          "form": "foldable",
+          "orientation": "portrait",
+          "foldState": "expanded",
+          "checkId": "home-grid-md-3col",
+          "routeId": "R-B01-HOME",
+          "check": "折叠屏展开态首页推荐列表为 3 列等宽栅格",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证"
+        },
+        {
+          "form": "phone",
+          "orientation": "portrait",
+          "checkId": "home-grid-sm-2col-baseline",
+          "routeId": "R-B01-HOME",
+          "check": "手机竖屏首页推荐列表仍为 2 列基线，卡片布局与适配前一致",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证"
+        }
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "entry/src/main/ets/common/BreakpointSystem.ets",
+        "entry/src/main/ets/pages/Index.ets",
+        "entry/src/main/ets/components/ProductCard.ets",
+        "entry/src/main/ets/components/HomePage.ets"
+      ],
+      "changeSummary": "新建全工程唯一断点系统 BreakpointSystem（标准资产收编 + AppStorage 镜像兼容 V1 页面），入口页 Index aboutToAppear 注册一次、aboutToDisappear 注销；ProductCard 根组件 layoutWeight(1) 改为 width('100%') 以适配栅格容器；首页推荐列表由 Row+toRows 固定 2 列改为 GridRow+GridCol 断点栅格（xs/sm 6、md 4、lg 3，即 2/3/4 列），gutter 10vp，参考系 WindowSize"
+    },
+    {
+      "issueId": "B01-UI-002",
+      "batchId": "B01",
+      "pages": [
+        "entry/src/main/ets/components/HomePage.ets"
+      ],
+      "component": "HomePage Swiper",
+      "domain": "size-layout",
+      "targetForms": [
+        "phone",
+        "foldable",
+        "tablet"
+      ],
+      "problem": "首页 Banner 轮播在宽屏（折叠展开/平板）仍单张全宽显示，图片横向拉伸过长且空间利用率低",
+      "source": "task_analysis",
+      "rootCause": "Swiper 未配置 displayCount，默认恒为 1 张；轮播属同质内容重复模式，未按断点增数（根因 size-18）",
+      "proposal": "Swiper 按断点五属性联动：displayCount sm 1 / md 2 / lg 3（number 类型子项自动均分，子项保持 width('100%')），itemSpace 0/12/16vp，prevMargin/nextMargin 0/12/64vp，displayCount>1 时关闭 indicator；高度保持 150 不额外限宽，防变形由 ImageFit.Cover 承担",
+      "plannedFiles": [
+        "entry/src/main/ets/components/HomePage.ets"
+      ],
+      "verification": [
+        {
+          "form": "tablet",
+          "checkId": "banner-lg-3items",
+          "routeId": "R-B01-HOME",
+          "check": "平板横屏下 Banner 同屏可见 3 张，指示器已关闭，图间有间距",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证",
+          "orientation": "landscape"
+        },
+        {
+          "form": "phone",
+          "orientation": "portrait",
+          "checkId": "banner-sm-1item",
+          "routeId": "R-B01-HOME",
+          "check": "手机竖屏 Banner 仍单张自动轮播，圆点指示器正常显示",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证"
+        }
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "entry/src/main/ets/components/HomePage.ets"
+      ],
+      "changeSummary": "首页 Banner 轮播按断点五属性联动：displayCount sm 1 / md 2 / lg 3（number 子项自动均分），itemSpace 0/12/16vp，prevMargin/nextMargin 0/12/64vp，displayCount>1 时关闭 indicator；断点值经 @StorageProp('widthBreakpoint') 消费"
+    },
+    {
+      "issueId": "B01-UI-003",
+      "batchId": "B01",
+      "pages": [
+        "entry/src/main/ets/components/HomePage.ets"
+      ],
+      "component": "HomePage kingKong",
+      "domain": "size-layout",
+      "targetForms": [
+        "phone",
+        "tablet"
+      ],
+      "problem": "首页金刚区 4 个入口项按 layoutWeight(1) 平分整行，平板上单项占宽过大、图标与文字间距异常稀疏",
+      "source": "task_analysis",
+      "rootCause": "金刚区 Row 整行等分且未限制内容最大宽度，窗口拉伸时间距随宽度线性放大（根因 size-16：同质入口未约束内容区宽度）",
+      "proposal": "金刚区 Row 增加 constraintSize({ maxWidth: 480 }) 并水平居中，保持 4 项等分排列；窄屏行为不变",
+      "plannedFiles": [
+        "entry/src/main/ets/components/HomePage.ets"
+      ],
+      "verification": [
+        {
+          "form": "tablet",
+          "checkId": "kingkong-lg-compact",
+          "routeId": "R-B01-HOME",
+          "check": "平板横屏金刚区 4 个入口整体居中且项间距紧凑合理，不随窗口拉伸稀疏",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证",
+          "orientation": "landscape"
+        },
+        {
+          "form": "phone",
+          "orientation": "portrait",
+          "checkId": "kingkong-sm-baseline",
+          "routeId": "R-B01-HOME",
+          "check": "手机竖屏金刚区 4 个入口仍等分满宽，与适配前一致",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证"
+        }
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "entry/src/main/ets/components/HomePage.ets"
+      ],
+      "changeSummary": "金刚区 Row 增加 constraintSize({ maxWidth: 480 }) 并外包居中 Column，宽屏下 4 个入口整体居中收敛，窄屏等分行为不变"
+    },
+    {
+      "issueId": "B01-UI-004",
+      "batchId": "B01",
+      "pages": [
+        "entry/src/main/ets/components/CategoryPage.ets"
+      ],
+      "component": "CategoryPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "phone",
+        "foldable",
+        "tablet"
+      ],
+      "problem": "分类页右侧商品区固定 2 列（toRows 分组 + Row 排布），折叠展开与平板上列数不增、卡片拉伸",
+      "source": "task_analysis",
+      "rootCause": "与首页同源的 toRows 硬分组方案，商品区未按断点增列（根因 size-16/size-17）",
+      "proposal": "商品区改 GridRow+GridCol，span xs/sm=6、md=4、lg=3（2/3/4 列）；左侧分类侧栏 88vp 固定宽度保持；本 Issue 完成后 ShopData.toRows 已无调用方，一并移除该函数",
+      "plannedFiles": [
+        "entry/src/main/ets/components/CategoryPage.ets",
+        "entry/src/main/ets/model/ShopData.ets"
+      ],
+      "verification": [
+        {
+          "form": "tablet",
+          "checkId": "category-grid-lg-4col",
+          "routeId": "R-B01-CATEGORY",
+          "check": "平板横屏分类页商品区为 4 列栅格，分类侧栏宽度正常",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证",
+          "orientation": "landscape"
+        },
+        {
+          "form": "foldable",
+          "orientation": "portrait",
+          "foldState": "expanded",
+          "checkId": "category-grid-md-3col",
+          "routeId": "R-B01-CATEGORY",
+          "check": "折叠屏展开态分类页商品区为 3 列栅格",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证"
+        },
+        {
+          "form": "phone",
+          "orientation": "portrait",
+          "checkId": "category-grid-sm-2col-baseline",
+          "routeId": "R-B01-CATEGORY",
+          "check": "手机竖屏分类页商品区仍为 2 列基线",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证"
+        }
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "entry/src/main/ets/components/CategoryPage.ets",
+        "entry/src/main/ets/model/ShopData.ets"
+      ],
+      "changeSummary": "分类页商品区由 Row+toRows 固定 2 列改为 GridRow+GridCol 断点栅格（xs/sm 6、md 4、lg 3，即 2/3/4 列），gutter 8vp；侧栏 88vp 保持；ShopData.toRows 已无调用方，一并移除"
+    },
+    {
+      "issueId": "B01-UI-005",
+      "batchId": "B01",
+      "pages": [
+        "entry/src/main/ets/pages/SearchResultPage.ets"
+      ],
+      "component": "SearchResultPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "phone",
+        "foldable",
+        "tablet"
+      ],
+      "problem": "搜索结果列表固定 2 列（toRows 分组 + Row 排布），折叠展开与平板上列数不增、卡片拉伸",
+      "source": "task_analysis",
+      "rootCause": "与首页同源的 toRows 硬分组方案，结果区未按断点增列（根因 size-16/size-17）",
+      "proposal": "结果区改 GridRow+GridCol，span xs/sm=6、md=4、lg=3（2/3/4 列）；搜索栏、排序栏保持全宽",
+      "plannedFiles": [
+        "entry/src/main/ets/pages/SearchResultPage.ets"
+      ],
+      "verification": [
+        {
+          "form": "tablet",
+          "checkId": "search-grid-lg-4col",
+          "routeId": "R-B01-SEARCH",
+          "check": "平板横屏搜索结果为 4 列栅格，卡片无截断",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证",
+          "orientation": "landscape"
+        },
+        {
+          "form": "phone",
+          "orientation": "portrait",
+          "checkId": "search-grid-sm-2col-baseline",
+          "routeId": "R-B01-SEARCH",
+          "check": "手机竖屏搜索结果仍为 2 列基线，排序栏与结果数展示正常",
+          "status": "not_verified",
+          "reason": "测试方式已切换，待本次验证"
+        }
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "entry/src/main/ets/pages/SearchResultPage.ets"
+      ],
+      "changeSummary": "搜索结果区由 Row+toRows 固定 2 列改为 GridRow+GridCol 断点栅格（xs/sm 6、md 4、lg 3，即 2/3/4 列），gutter 10vp；搜索栏、排序栏、空态保持全宽不变"
+    }
+  ],
+  "routes": [
+    {
+      "routeId": "R-B01-HOME",
+      "batchId": "B01",
+      "targetPage": "entry/src/main/ets/components/HomePage.ets",
+      "steps": [
+        {
+          "stepId": "S01",
+          "action": "launch",
+          "desc": "启动应用，进入首页容器",
+          "target": "entry/EntryAbility",
+          "expectPage": "Index"
+        },
+        {
+          "stepId": "S02",
+          "action": "tap",
+          "desc": "点击底部首页页签，显示首页内容",
+          "locator": {
+            "by": "text",
+            "value": "首页"
+          },
+          "expectPage": "HomePage"
+        }
+      ]
+    },
+    {
+      "routeId": "R-B01-CATEGORY",
+      "batchId": "B01",
+      "targetPage": "entry/src/main/ets/components/CategoryPage.ets",
+      "steps": [
+        {
+          "stepId": "S01",
+          "action": "launch",
+          "desc": "启动应用，进入首页容器",
+          "target": "entry/EntryAbility",
+          "expectPage": "Index"
+        },
+        {
+          "stepId": "S02",
+          "action": "tap",
+          "desc": "点击底部商品页签，进入分类页",
+          "locator": {
+            "by": "text",
+            "value": "商品"
+          },
+          "expectPage": "CategoryPage"
+        }
+      ]
+    },
+    {
+      "routeId": "R-B01-SEARCH",
+      "batchId": "B01",
+      "targetPage": "entry/src/main/ets/pages/SearchResultPage.ets",
+      "steps": [
+        {
+          "stepId": "S01",
+          "action": "launch",
+          "desc": "启动应用，进入首页容器",
+          "target": "entry/EntryAbility",
+          "expectPage": "Index"
+        },
+        {
+          "stepId": "S02",
+          "action": "tap",
+          "desc": "点击首页顶部搜索框，进入搜索页",
+          "locator": {
+            "by": "text",
+            "value": "搜索商品，发现好物"
+          },
+          "expectPage": "SearchResultPage"
+        }
+      ]
+    }
+  ],
+  "app": {
+    "bundleName": "com.example.shoptest",
+    "abilityName": "EntryAbility"
+  },
+  "serials": [
+    "127.0.0.1:5555"
+  ],
+  "formBreakpoints": {
+    "phone": [
+      "sm"
+    ],
+    "foldable": [
+      "sm",
+      "md",
+      "lg"
+    ],
+    "tablet": [
+      "md",
+      "lg"
+    ]
+  },
+  "compositeFormBreakpoints": {
+    "phone-portrait": {
+      "form": "phone",
+      "breakpoints": [
+        "sm"
+      ]
+    },
+    "phone-landscape": {
+      "form": "phone",
+      "breakpoints": [
+        "sm"
+      ]
+    },
+    "fold-folded": {
+      "form": "foldable",
+      "breakpoints": [
+        "sm"
+      ]
+    },
+    "fold-expanded": {
+      "form": "foldable",
+      "breakpoints": [
+        "md"
+      ]
+    },
+    "fold-full": {
+      "form": "foldable",
+      "breakpoints": [
+        "lg"
+      ]
+    },
+    "tablet-portrait": {
+      "form": "tablet",
+      "breakpoints": [
+        "md"
+      ]
+    },
+    "tablet-landscape": {
+      "form": "tablet",
+      "breakpoints": [
+        "lg"
+      ]
+    }
+  },
+  "policy": "断点直译→家族态表(最大可达档默认)→形态默认档；不读设备池；不推断业务操作和页面状态"
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "HarmonyOS Spec Development Loop"
+  short_description: "按 spec.md 完成单页面受管开发、测试与提交闭环"
+  default_prompt: "Use $d2h-spec-develop to serially implement ordered HarmonyOS page tasks from pages.json, batch_report.json, and spec.md in the current agent without delegating page work to subagents."
+
+policy:
+  allow_implicit_invocation: true

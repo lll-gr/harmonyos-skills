@@ -1,0 +1,62 @@
+{
+  "id": "ADAPT-B01-UI-001-lg-196e00b9b78f",
+  "caseId": "ADAPT-B01-UI-001-lg-196e00b9b78f",
+  "category": "adapt",
+  "issueId": "B01-UI-001",
+  "routeId": "R-B01-HOME",
+  "checkId": "home-grid-lg-4col",
+  "page": "entry/src/main/ets/components/HomePage.ets",
+  "pageIdentity": {
+    "sourcePath": "entry/src/main/ets/components/HomePage.ets",
+    "state": ""
+  },
+  "title": "B01-UI-001 · LG",
+  "app_package": "com.example.shoptest",
+  "sourceTargetForms": [
+    "tablet"
+  ],
+  "expected_result": "平板横屏下首页推荐列表为 4 列等宽栅格，卡片无拉伸截断",
+  "steps": [],
+  "coverageTargetIds": [
+    "v1-lg"
+  ],
+  "verifyStates": [
+    {
+      "id": "state-1",
+      "breakpoint": "lg",
+      "entryTiming": "on_page",
+      "coverageTargetIds": [
+        "v1-lg"
+      ],
+      "orientation": "landscape"
+    }
+  ],
+  "evidence_schema": "ux-judge.evidence/v1",
+  "capturePoints": [
+    {
+      "id": "observations",
+      "description": "目标页面完成必要操作后的实际画面"
+    }
+  ],
+  "detectionItems": [
+    {
+      "itemId": "adapt-8def66c5b6f1",
+      "name": "home-grid-lg-4col",
+      "prompt": "平板横屏下首页推荐列表为 4 列等宽栅格，卡片无拉伸截断（判定口径：页面可滚动时，处于视口边缘、滚动后即可完整可见的截断不算缺陷；仅当控件容器内部发生裁切（滚动无法恢复内容）时视为缺陷）",
+      "evidence": {
+        "observations": [
+          "observations"
+        ]
+      }
+    }
+  ],
+  "test_steps": [
+    "自主到达目标页面并完成检查所需操作",
+    "在目标断点采集截图和布局树"
+  ],
+  "executionBinding": {
+    "status": "unavailable",
+    "reason": "无满足断点及明确设备/形态约束的授权设备"
+  },
+  "deviceState": {}
+}

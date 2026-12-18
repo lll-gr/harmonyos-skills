@@ -1,0 +1,17 @@
+{
+  "case_id": "ADAPT-B01-UI-002-lg-f2d8a666a7bd",
+  "judgment_status": "completed",
+  "results": [
+    {
+      "item_id": "adapt-5a850d4d35e6",
+      "verdict": "skip",
+      "reason": "无满足断点及明确设备/形态约束的授权设备（lg 档需平板横屏或三折叠设备，当前未连接）"
+    }
+  ],
+  "total": 1,
+  "passed": 0,
+  "failed": 0,
+  "advised": 0,
+  "skipped": 1,
+  "schema_version": "ux-judge.result/v1"
+}

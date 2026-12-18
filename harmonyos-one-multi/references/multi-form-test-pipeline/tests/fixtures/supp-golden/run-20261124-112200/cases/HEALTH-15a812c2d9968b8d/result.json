@@ -1,0 +1,145 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\HEALTH-15a812c2d9968b8d",
+  "execution_status": "executed",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 1,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 54410,
+    "completion_tokens": 2758,
+    "total_tokens": 57168
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "屏宽1080px(345.6vp)属sm档，页面采用左侧分类导航+右侧商品列表分栏布局，左侧导航栏[0,275]含可交互项不计入留白，右侧内容区Scroll[275,1080]贴右边缘，扣除侧栏后左右留白均为0px，差值0%≤3%且各侧0%≤5%阈值，无水平留白异常。",
+      "checks": [
+        {
+          "intent": "断点档与定档依据（屏宽/density/vp链）",
+          "verdict": "pass",
+          "evidence": "display_width=1080px, density=500, vp宽=1080/(500/160)=345.6vp; 345.6vp∈[320,600)vp → sm档; 定档依据：直板竖屏折叠外屏形态+数值换算双重确认sm档"
+        },
+        {
+          "intent": "容器bounds与左右留白px/%、左右差与对称性结论",
+          "verdict": "pass",
+          "evidence": "页面主体Row[0,394][1080,2182]分为左侧Scroll[0,394][275,2182](分类导航,含6个clickable Row可交互项)与右侧Scroll[275,394][1080,2182](商品列表); 按规则左侧导航栏属侧栏带含可交互节点不计入留白→左留白从x=275起量,右侧内容Scroll右缘=1080=屏宽→右留白=0px; 左留白=0px(0%), 右留白=0px(0%), |左-右|=0px, 差值占比=0/1080=0%≤3%→对称居中; sm档阈值各侧≤5%, 实际各侧0%≤5%→pass"
+        },
+        {
+          "intent": "大屏分屏例外条件检查（如适用）",
+          "verdict": "pass",
+          "evidence": "设备为折叠外屏竖屏1080×2444px,非大屏横屏(折叠内屏横屏2584×1828/平板横屏2560×1600),大屏分屏例外条件不适用,按常规规则一/规则二判定"
+        }
+      ],
+      "issues": [],
+      "confidence": 0.97,
+      "item_id": "UX-H-01",
+      "item_name": "页面留白检查",
+      "model": "qwen3.8-max",
+      "latency_ms": 14167,
+      "tokens": {
+        "prompt_tokens": 12359,
+        "completion_tokens": 622,
+        "total_tokens": 12981
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-4df91469737d42d3-0.jpeg"
+      ]
+    },
+    {
+      "verdict": "pass",
+      "reason": "页面文字字号最小有效样本容器高度 H=40px（副标题/销量），均高于下限 25px；商品卡片图片高度 469px 占屏高 19.2%，远低于 50% 阈值；双列网格布局对齐正常，无结构性排版缺陷。",
+      "checks": [
+        {
+          "intent": "可读文字字号不低于官方下限（≥8vp[≈25px@density500]）",
+          "verdict": "pass",
+          "evidence": "剔除截断嫌疑样本（已售5200/6800及对应+号，底边贴Scroll底2182）后，有效样本枚举：1.副标题'2K曲面屏...' bounds=[337,1121][634,1161] H=40px；2.销量'已售1.2万' bounds=[337,1278][488,1318] H=40px；3.价格'¥3999' bounds=[337,1180][497,1242] H=62px；4.标题'旗舰智能手机...' bounds=[337,1000][634,1102] H=102px(双行)；5.侧边栏'推荐' bounds=[9,776][275,827] H=51px；6.顶部'推荐·9件商品' bounds=[306,425][1049,469] H=44px。所有有效样本 H ≥ 40px > 25px，通过。"
+        },
+        {
+          "intent": "内容图片高度不超过屏幕高度的 50%",
+          "verdict": "pass",
+          "evidence": "商品列表为业务内容图（非海报/长图/背景），不命中豁免表。最大图片 bounds=[306,500][665,969] 高度 469px，屏幕高度 2444px，占比 469/2444 ≈ 19.2% < 50%，通过。"
+        },
+        {
+          "intent": "页面布局不存在压缩、错乱、排版等异常",
+          "verdict": "pass",
+          "evidence": "左侧分类栏（宽275px）与右侧商品流（宽805px）分栏清晰；右侧 GridRow 双列布局，GridCol 宽度均为 359px（665-306, 1049-690），列间距 25px（690-665），左右边距 31px（306-275, 1080-1049），对齐工整。底部 TabBar 衔接处内容截断（已售5200等）属滚动容器视口边缘投影（排除项⑥），非结构性缺陷。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "audit_warning": "bg_exempt_ungrounded",
+      "bg_exempt_ungrounded": [
+        "exemption conflicts with explicit content-image classification",
+        "background exemption evidence missing: 底层证据, 无交互证据, 前景内容层, 非展示主体判定"
+      ],
+      "item_id": "UX-H-03",
+      "item_name": "大图小字、页面布局问题",
+      "model": "qwen3.8-max",
+      "latency_ms": 28822,
+      "tokens": {
+        "prompt_tokens": 14875,
+        "completion_tokens": 729,
+        "total_tokens": 15604
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-4df91469737d42d3-0.jpeg"
+      ],
+      "rejudge_attempted": true
+    },
+    {
+      "verdict": "pass",
+      "reason": "单帧截图+DOM存在垂直滚动容器(Swiper[0,122][1080,2182]及内部Scroll)，底部商品卡片(如'已售5200' bounds y=2169-2182)被TabBar(y=2182起)截断属于滚动内容在可视区下边缘的正常截断，按规则记pass；顶部状态栏(y=0-121)与页面标题'商品'(y=146起)无重叠，无控件互相压盖或文字裁切异常。",
+      "checks": [
+        {
+          "intent": "顶部遮挡：页面内容是否侵入状态栏",
+          "verdict": "pass",
+          "evidence": "状态栏区域 bounds=[0,0][1080,121]，页面首个业务元素 Text '商品' bounds=[50,146][175,219]，起始 y=146 > 121，未侵入状态栏，截图中状态栏图标清晰可见。"
+        },
+        {
+          "intent": "页面内遮挡：控件互相压盖、文字裁切",
+          "verdict": "pass",
+          "evidence": "左侧分类菜单(Scroll [0,394][275,2182])与右侧商品列表(Scroll [275,394][1080,2182])水平相邻无重叠(x=275处分界)；商品卡片内部 Image、Text、Price 布局垂直排列有序，无像素级重叠。"
+        },
+        {
+          "intent": "底部遮挡：底部工具栏/系统导航遮挡内容",
+          "verdict": "pass",
+          "evidence": "底部 TabBar bounds=[0,2182][1080,2357]，上方内容区 Swiper/Scroll 底边 y=2182，两者紧密衔接无重叠。第二排商品卡片底部信息(如 Text '已售5200' bounds=[337,2169][485,2182])在 y=2182 处被截断，因该内容位于垂直滚动容器 Scroll [275,394][1080,2182] 内，属单帧下滚动内容边缘截断，按规则豁免。"
+        },
+        {
+          "intent": "边缘裁切：左右/底部屏幕边缘截断非滚动内容",
+          "verdict": "pass",
+          "evidence": "左侧菜单栏完整显示，右侧商品列表右边缘 x=1080 贴边正常；底部截断仅发生在滚动容器内的商品卡片上，固定 UI 元素(如 TabBar)完整显示无缺角。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "item_id": "UX-H-06",
+      "item_name": "页面重叠&遮挡问题",
+      "model": "qwen3.8-max",
+      "latency_ms": 27757,
+      "tokens": {
+        "prompt_tokens": 11953,
+        "completion_tokens": 670,
+        "total_tokens": 12623
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-4df91469737d42d3-0.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "HEALTH-15a812c2d9968b8d",
+  "judgment_status": "completed"
+}

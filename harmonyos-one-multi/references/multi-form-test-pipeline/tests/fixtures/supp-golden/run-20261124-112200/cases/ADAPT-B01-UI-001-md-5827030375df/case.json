@@ -1,0 +1,74 @@
+{
+  "id": "ADAPT-B01-UI-001-md-5827030375df",
+  "caseId": "ADAPT-B01-UI-001-md-5827030375df",
+  "category": "adapt",
+  "issueId": "B01-UI-001",
+  "routeId": "R-B01-HOME",
+  "checkId": "home-grid-md-3col",
+  "page": "entry/src/main/ets/components/HomePage.ets",
+  "pageIdentity": {
+    "sourcePath": "entry/src/main/ets/components/HomePage.ets",
+    "state": ""
+  },
+  "title": "B01-UI-001 · MD",
+  "app_package": "com.example.shoptest",
+  "sourceTargetForms": [
+    "foldable"
+  ],
+  "expected_result": "折叠屏展开态首页推荐列表为 3 列等宽栅格",
+  "steps": [],
+  "coverageTargetIds": [
+    "v2-md"
+  ],
+  "verifyStates": [
+    {
+      "id": "state-1",
+      "breakpoint": "md",
+      "entryTiming": "on_page",
+      "coverageTargetIds": [
+        "v2-md"
+      ],
+      "orientation": "portrait",
+      "foldState": "expanded"
+    }
+  ],
+  "evidence_schema": "ux-judge.evidence/v1",
+  "capturePoints": [
+    {
+      "id": "observations",
+      "description": "目标页面完成必要操作后的实际画面"
+    }
+  ],
+  "detectionItems": [
+    {
+      "itemId": "adapt-973235b8613f",
+      "name": "home-grid-md-3col",
+      "prompt": "折叠屏展开态首页推荐列表为 3 列等宽栅格",
+      "evidence": {
+        "observations": [
+          "observations"
+        ]
+      }
+    }
+  ],
+  "test_steps": [
+    "自主到达目标页面并完成检查所需操作",
+    "在目标断点采集截图和布局树"
+  ],
+  "device_sn": "127.0.0.1:5555",
+  "form": "foldable",
+  "carrier": "emulator",
+  "carrierProfile": "emulator-dualfold-500-x7",
+  "deviceState": {
+    "breakpoint": "md",
+    "foldState": "expanded",
+    "orientation": "portrait",
+    "basis": "device-registry.json#emulatorSignatures/entries/emulator-dualfold-500-x7",
+    "verification": "candidate"
+  },
+  "healthEvidence": {
+    "page_top": [
+      "observations"
+    ]
+  }
+}

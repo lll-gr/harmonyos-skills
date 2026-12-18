@@ -1,0 +1,62 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\ADAPT-B01-UI-005-sm-617546ff4657",
+  "execution_status": "executed",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 0,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 8515,
+    "completion_tokens": 629,
+    "total_tokens": 9144
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "搜索结果页 GridRow 内 GridCol 横向分布为 2 列（左列 x=37-524，右列 x=556-1043，宽均 487px），符合 sm 竖屏 2 列基线；排序栏含综合/销量/价格三选项且右侧显示'3件相关商品'，布局与文案正常。",
+      "checks": [
+        {
+          "intent": "手机竖屏搜索结果仍为 2 列基线",
+          "verdict": "pass",
+          "evidence": "布局树 GridRow bounds=[0,467][1080,2298] 下首行两个 GridCol：[37,498][524,1364] 与 [556,498][1043,1364]，宽度均为 487px，列间距 32px，左右边距各 37px，呈标准 2 列等宽栅格；截图 observations.jpeg 可见首行 PHONE/EARBUDS 两卡并排、第二行 WATCH 单卡居左，共 3 条目按 2 列模板排布（第 3 条数据量不足未填满第二行属正常）。"
+        },
+        {
+          "intent": "排序栏展示正常",
+          "verdict": "pass",
+          "evidence": "布局树 Row bounds=[0,283][1080,408] 内含 Text '综合'[25,322][169,370]、'销量'[169,322][313,370]、'价格'[313,322][457,370]，三项等宽 144px 顺序排列；截图顶部可见橙色高亮'综合'及灰色'销量''价格'，无截断/重叠。"
+        },
+        {
+          "intent": "结果数展示正常",
+          "verdict": "pass",
+          "evidence": "布局树 Text '3件相关商品' bounds=[845,326][1037,366]，位于排序栏 Row 右侧（Blank 占位 [457,283][845,408] 之后），右边界 1037 距屏宽 1080 留 43px 边距；截图右上角清晰显示'3件相关商品'，与实际 3 个商品卡片数量一致，无遮挡。"
+        }
+      ],
+      "issues": [],
+      "confidence": 0.98,
+      "item_id": "adapt-af9a18344fe5",
+      "item_name": "search-grid-sm-2col-baseline",
+      "model": "qwen3.8-max",
+      "latency_ms": 13662,
+      "tokens": {
+        "prompt_tokens": 8515,
+        "completion_tokens": 629,
+        "total_tokens": 9144
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/observations.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "ADAPT-B01-UI-005-sm-617546ff4657",
+  "judgment_status": "completed"
+}

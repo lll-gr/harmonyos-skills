@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "routes": [
+    {
+      "routeId": "R-B01-MAIN",
+      "batchId": "B01",
+      "targetPage": "products/entry/src/main/ets/pages/MainEntry.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动页 1 秒倒计时及广告/隐私自动流转完成（设备已初始化时直达主页）", "timeoutMs": 4000, "expectPage": "MainEntry" }
+      ]
+    },
+    {
+      "routeId": "R-B02-HOME",
+      "batchId": "B02",
+      "targetPage": "features/home/src/main/ets/pages/HomePage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“首页”", "locator": { "by": "text", "value": "首页" }, "expectPage": "HomePage" }
+      ]
+    },
+    {
+      "routeId": "R-B02-SEARCH",
+      "batchId": "B02",
+      "targetPage": "features/home/src/main/ets/pages/SearchPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“首页”", "locator": { "by": "text", "value": "首页" }, "expectPage": "HomePage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击首页右上角放大镜搜索图标（BaseHeader ic_title_search，点击跳转搜索页）", "locator": { "by": "type", "value": "Image" }, "expectPage": "SearchPage" }
+      ]
+    },
+    {
+      "routeId": "R-B03-CLASS",
+      "batchId": "B03",
+      "targetPage": "features/classification/src/main/ets/pages/ClassificationPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“分类”", "locator": { "by": "text", "value": "分类" }, "expectPage": "ClassificationPage" }
+      ]
+    },
+    {
+      "routeId": "R-B03-DISHES",
+      "batchId": "B03",
+      "targetPage": "features/classification/src/main/ets/pages/DishesPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“分类”", "locator": { "by": "text", "value": "分类" }, "expectPage": "ClassificationPage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击任一菜品分类项（LinkCategory 列表，名称来自运行时数据）", "locator": { "by": "type", "value": "ListItem" }, "expectPage": "DishesPage" }
+      ]
+    },
+    {
+      "routeId": "R-B03-BASKET",
+      "batchId": "B03",
+      "targetPage": "features/classification/src/main/ets/pages/ShoppingBasketPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“分类”", "locator": { "by": "text", "value": "分类" }, "expectPage": "ClassificationPage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击标题栏右侧菜单图标（ic_title_menu）", "locator": { "by": "type", "value": "Image" } },
+        { "stepId": "S05", "action": "tap", "desc": "点击下拉菜单中的“菜篮子”（需已登录）", "locator": { "by": "text", "value": "菜篮子" }, "expectPage": "ShoppingBasketPage" }
+      ]
+    },
+    {
+      "routeId": "R-B04-CALORIES",
+      "batchId": "B04",
+      "targetPage": "features/calories/src/main/ets/pages/CaloriesPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“热量计算”", "locator": { "by": "text", "value": "热量计算" }, "expectPage": "CaloriesPage" }
+      ]
+    },
+    {
+      "routeId": "R-B04-DIET",
+      "batchId": "B04",
+      "targetPage": "features/calories/src/main/ets/pages/DietPlanPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“热量计算”", "locator": { "by": "text", "value": "热量计算" }, "expectPage": "CaloriesPage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击热量页饮食记录区的加餐入口「上午加餐」（FoodDiary 固定文案）", "locator": { "by": "text", "value": "上午加餐" }, "expectPage": "DietPlanPage" }
+      ]
+    },
+    {
+      "routeId": "R-B04-FOOD",
+      "batchId": "B04",
+      "targetPage": "features/calories/src/main/ets/pages/SearchFoodPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“热量计算”", "locator": { "by": "text", "value": "热量计算" }, "expectPage": "CaloriesPage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击热量页饮食记录区的加餐入口「上午加餐」", "locator": { "by": "text", "value": "上午加餐" }, "expectPage": "DietPlanPage" },
+        { "stepId": "S05", "action": "tap", "desc": "在饮食计划页点击已选食物行的「添加食物」入口（Text 固定文案）", "locator": { "by": "text", "value": "添加食物" }, "expectPage": "SearchFoodPage" }
+      ]
+    },
+    {
+      "routeId": "R-B05-MINE",
+      "batchId": "B05",
+      "targetPage": "features/mine/src/main/ets/pages/MinePage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" }
+      ]
+    },
+    {
+      "routeId": "R-B05-SIDEBAR",
+      "batchId": "B05",
+      "targetPage": "features/mine/src/main/ets/pages/SideBarPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击标题栏左侧菜单图标（BaseHeader showLeftMenu）", "locator": { "by": "type", "value": "Image" }, "expectPage": "SideBarPage" }
+      ]
+    },
+    {
+      "routeId": "R-B05-SETTINGS",
+      "batchId": "B05",
+      "targetPage": "features/mine/src/main/ets/pages/SettingsPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击标题栏左侧菜单图标，打开服务侧边栏", "locator": { "by": "type", "value": "Image" }, "expectPage": "SideBarPage" },
+        { "stepId": "S05", "action": "tap", "desc": "在服务侧边栏点击“设置”", "locator": { "by": "text", "value": "设置" }, "expectPage": "SettingsPage" }
+      ]
+    },
+    {
+      "routeId": "R-B05-PERSONAL",
+      "batchId": "B05",
+      "targetPage": "features/mine/src/main/ets/pages/PersonalInfo.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击标题栏左侧菜单图标，打开服务侧边栏", "locator": { "by": "type", "value": "Image" }, "expectPage": "SideBarPage" },
+        { "stepId": "S05", "action": "tap", "desc": "在服务侧边栏点击“设置”", "locator": { "by": "text", "value": "设置" }, "expectPage": "SettingsPage" },
+        { "stepId": "S06", "action": "tap", "desc": "在设置页点击“个人信息”菜单项", "locator": { "by": "text", "value": "个人信息" }, "expectPage": "PersonalInfo" }
+      ]
+    },
+    {
+      "routeId": "R-B05-LOGIN",
+      "batchId": "B05",
+      "targetPage": "features/mine/src/main/ets/pages/QuickLoginPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "未登录状态点击用户名“去登录”入口", "locator": { "by": "text", "value": "去登录" }, "expectPage": "QuickLoginPage" }
+      ]
+    },
+    {
+      "routeId": "R-B05-MEMBER",
+      "batchId": "B05",
+      "targetPage": "features/mine/src/main/ets/pages/MemberCenterPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”（需已登录）", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击我的页会员卡按钮（文本随会员状态为「开通会员」或「会员中心」，本步需已登录且会员态；未开会员时按钮文本为「开通会员」）", "locator": { "by": "text", "value": "会员中心" }, "expectPage": "MemberCenterPage" }
+      ]
+    },
+    {
+      "routeId": "R-B06-BLOGGER",
+      "batchId": "B06",
+      "targetPage": "features/home/src/main/ets/pages/BloggerProfilePage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“首页”", "locator": { "by": "text", "value": "首页" }, "expectPage": "HomePage" },
+        { "stepId": "S04", "action": "swipe", "desc": "上滑浏览首页精选菜谱区，找到博主卡片", "direction": "up", "distance": "medium" },
+        { "stepId": "S05", "action": "tap", "desc": "点击精选菜谱卡片的博主头像/昵称", "locator": { "by": "type", "value": "Image" }, "expectPage": "BloggerProfilePage" }
+      ]
+    },
+    {
+      "routeId": "R-B06-FOLLOWERS",
+      "batchId": "B06",
+      "targetPage": "features/home/src/main/ets/pages/FollowersPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“首页”", "locator": { "by": "text", "value": "首页" }, "expectPage": "HomePage" },
+        { "stepId": "S04", "action": "swipe", "desc": "上滑浏览首页精选菜谱区，找到博主卡片", "direction": "up", "distance": "medium" },
+        { "stepId": "S05", "action": "tap", "desc": "点击精选菜谱卡片的博主头像/昵称进入博主主页", "locator": { "by": "type", "value": "Image" }, "expectPage": "BloggerProfilePage" },
+        { "stepId": "S06", "action": "tap", "desc": "点击博主主页的“关注”数量区", "locator": { "by": "text", "value": "关注" }, "expectPage": "FollowersPage" }
+      ]
+    },
+    {
+      "routeId": "R-B06-HISTORY",
+      "batchId": "B06",
+      "targetPage": "features/mine/src/main/ets/pages/BrowsingHistory.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击标题栏左侧菜单图标，打开服务侧边栏", "locator": { "by": "type", "value": "Image" }, "expectPage": "SideBarPage" },
+        { "stepId": "S05", "action": "tap", "desc": "在服务侧边栏点击“浏览记录”（需已登录）", "locator": { "by": "text", "value": "浏览记录" }, "expectPage": "BrowsingHistory" }
+      ]
+    },
+    {
+      "routeId": "R-B06-COLLECTION",
+      "batchId": "B06",
+      "targetPage": "features/mine/src/main/ets/pages/MyCollection.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”（需已登录）", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "在个人主页内容区切换到“收藏”页签（PersonalHomepage tab）", "locator": { "by": "text", "value": "收藏" }, "expectPage": "MyCollection" }
+      ]
+    },
+    {
+      "routeId": "R-B06-NOTICE",
+      "batchId": "B06",
+      "targetPage": "features/mine/src/main/ets/pages/NoticeCenterPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击标题栏右侧消息图标（BaseHeader showMsg）", "locator": { "by": "type", "value": "Image" }, "expectPage": "NoticeCenterPage" }
+      ]
+    },
+    {
+      "routeId": "R-B06-NOTICE-DETAIL",
+      "batchId": "B06",
+      "targetPage": "features/mine/src/main/ets/pages/NoticeDetailPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击标题栏右侧消息图标", "locator": { "by": "type", "value": "Image" }, "expectPage": "NoticeCenterPage" },
+        { "stepId": "S05", "action": "tap", "desc": "点击消息中心任一通知项（标题来自运行时数据）", "locator": { "by": "type", "value": "ListItem" }, "expectPage": "NoticeDetailPage" }
+      ]
+    },
+    {
+      "routeId": "R-B06-UPLOAD",
+      "batchId": "B06",
+      "targetPage": "features/mine/src/main/ets/pages/UploadRecipePage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”（需已登录）", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "在作品区点击“上传我的菜谱”卡片", "locator": { "by": "text", "value": "上传我的菜谱" }, "expectPage": "UploadRecipePage" }
+      ]
+    },
+    {
+      "routeId": "R-B07-LAUNCH",
+      "batchId": "B07",
+      "targetPage": "products/entry/src/main/ets/pages/LaunchPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index 并显示启动页（1 秒内有效）", "target": "entry/EntryAbility", "expectPage": "LaunchPage" }
+      ]
+    },
+    {
+      "routeId": "R-B07-AD",
+      "batchId": "B07",
+      "targetPage": "products/entry/src/main/ets/pages/LaunchAdPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "首次安装或无会员状态启动应用（前置：卸载重装或清除应用数据）", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动页 1 秒倒计时跳转到开屏广告页", "timeoutMs": 2500, "expectPage": "LaunchAdPage" }
+      ]
+    },
+    {
+      "routeId": "R-B07-POLICY",
+      "batchId": "B07",
+      "targetPage": "products/entry/src/main/ets/pages/PrivacyPolicyPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "隐私未同意状态启动应用（前置：卸载重装或清除应用数据后经广告页跳转）", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程自动流转到隐私政策确认页", "timeoutMs": 20000, "expectPage": "PrivacyPolicyPage" }
+      ]
+    },
+    {
+      "routeId": "R-B07-TERMS",
+      "batchId": "B07",
+      "targetPage": "features/mine/src/main/ets/pages/TermsOfServicePage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击标题栏左侧菜单图标，打开服务侧边栏", "locator": { "by": "type", "value": "Image" }, "expectPage": "SideBarPage" },
+        { "stepId": "S05", "action": "tap", "desc": "在服务侧边栏点击“设置”", "locator": { "by": "text", "value": "设置" }, "expectPage": "SettingsPage" },
+        { "stepId": "S06", "action": "tap", "desc": "在设置页点击“隐私政策”菜单项（映射 TermsOfServicePage）", "locator": { "by": "text", "value": "隐私政策" }, "expectPage": "TermsOfServicePage" }
+      ]
+    },
+    {
+      "routeId": "R-B07-POLICY-DETAIL",
+      "batchId": "B07",
+      "targetPage": "features/mine/src/main/ets/pages/PrivacyPolicyDetailPage.ets",
+      "steps": [
+        { "stepId": "S01", "action": "launch", "desc": "启动应用，进入入口 Index", "target": "entry/EntryAbility", "expectPage": "LaunchPage" },
+        { "stepId": "S02", "action": "wait", "desc": "等待启动流程完成进入主页", "timeoutMs": 4000, "expectPage": "MainEntry" },
+        { "stepId": "S03", "action": "tap", "desc": "点击底部页签“我的”", "locator": { "by": "text", "value": "我的" }, "expectPage": "MinePage" },
+        { "stepId": "S04", "action": "tap", "desc": "点击标题栏左侧菜单图标，打开服务侧边栏", "locator": { "by": "type", "value": "Image" }, "expectPage": "SideBarPage" },
+        { "stepId": "S05", "action": "tap", "desc": "在服务侧边栏点击“设置”", "locator": { "by": "text", "value": "设置" }, "expectPage": "SettingsPage" },
+        { "stepId": "S06", "action": "tap", "desc": "在设置页点击“用户协议”菜单项（映射 PrivacyPolicyDetailPage）", "locator": { "by": "text", "value": "用户协议" }, "expectPage": "PrivacyPolicyDetailPage" }
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "source": "features/classification/src/main/ets/pages/ClassificationPage.ets:51",
+      "target": "recipeCategoryList 列表项名称",
+      "reason": "菜品分类名称与顺序来自运行时接口数据，静态无法确定具体文本，路由使用 ListItem 类型定位"
+    },
+    {
+      "source": "features/mine/src/main/ets/viewModels/NoticeCenterPageVM.ets:22",
+      "target": "消息中心通知项标题",
+      "reason": "通知内容来自运行时接口数据，静态无法确定具体文本，路由使用 ListItem 类型定位"
+    }
+  ]
+}

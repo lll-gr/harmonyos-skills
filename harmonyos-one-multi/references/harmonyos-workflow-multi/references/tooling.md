@@ -1,0 +1,82 @@
+# 工具边界、静态规则与回归
+
+## 与 devecocli 分工
+
+把 HarmonyOS 通用工程能力交给 `devecocli`：
+
+下表的构建、安装命令用于原生工程或三方的 HarmonyOS 宿主，不替代前端、RN bundle 或 Flutter 构建。三方工程的命令选择与证据登记按 [框架接入](framework-workflow.md)。
+
+| 任务 | 命令 |
+|---|---|
+| 编译、ArkTS 语法与类型检查 | `devecocli build`；修改过的 HSP 另用 `devecocli build --modules <模块名...>`；逐文件检查使用 `devecocli serve mcp` 的 `check` |
+| 安装与启动 | `devecocli run [--module <模块>] [--device <设备>]` |
+| 设备与模拟器 | `devecocli device list`、`devecocli emulator list\|create\|start\|stop` |
+| 日志与崩溃 | `devecocli log --level E`、`--crash --bundle-name <包名>` |
+| 官方文档检索 | `devecocli docs search <关键词>` 查候选；`devecocli docs read <documentId>` 读全文 |
+| 截图与设备操作 | `devecocli` 或设备控制工具 |
+
+本 Skill 负责工程扫描、状态账本、基础检查与验证编排；设备测试统一按第四步的 [验证入口](verification.md) 执行。领域 Skill 是当前 Agent 读取执行的知识与方法包，选择方式见 [职责与领域选择](../SKILL.md#领域-skill-的选择与加载)；不是这里要重新实现的脚本或独立服务。不要重复实现领域根因与修法，也不要重复实现 ArkTS 语法、类型、命名、性能或通用质量检查。
+
+文档检索由当前领域 Skill 判断是否需要，Workflow 只控制调用阶段。搜索摘要不是结论，不能代替工程源码、当前 SDK 编译或设备验证。
+
+## SPEC 展示
+
+第二步详细方案写入账本后，运行 `scripts/render-spec.py` 生成必选的只读 HTML，再调用当前环境的预览能力交付。单批与全部批次的命令、文件和确认规则见 [SPEC HTML 交付](spec-delivery.md)；该渲染器不执行测试、同步结果或回写账本。
+
+## 不做运行态自动布局判定
+
+不要声称脚本能自动判断平板布局是否正确。布局、折痕、遮挡与视觉比例最终必须由人看目标形态截图。
+
+以下场景不适合用通用几何规则自动下结论：
+
+- `Navigation` 后台路由分支保留旧几何与 `visible=true`，导致溢出/重叠稳定误报。
+- 弹窗与 Sheet 是独立窗口，跨窗口比较会把正常叠放判成重叠。
+- `.translate()` 和 `Swiper` 相邻页位移会被误判为文本裁剪。
+- dump 缺少 schema 校验时，一个字段缺失可让结果从 0 FAIL 变为 21 FAIL。
+
+因此，本 Skill 不提供运行态自动布局判定；设备验证只采集运行事实和截图，视觉结论由具备图像能力的模型或用户确认。
+
+## 静态检查脚本
+
+第四步每批、每轮必选基础测试。原生 ArkTS 记录 L1 构建与适用的 L2 静态检查结果：
+
+```bash
+python3 $OM/scripts/verification/run-foundation.py . --round <1..5> --foundation-only \
+  --check-script $OM/scripts/verification/checks/ui/static-check.py
+```
+
+脚本从本批已修改 Issue 的 `changedFiles` 定位所属模块；若包含 HSP（`module.type=shared`），先按 `build-profile.json5` 中的模块名去重执行 `devecocli build --modules <模块名...>`，再执行默认构建。没有 HSP 修改时保持原行为；第 2–5 轮修复重测同样处理。任一构建失败均记录为 L1 失败，不以默认构建成功代替 HSP 编译成功。
+
+涉及模块目标设备声明或装机失败时，可另行诊断；全工程声明检查不作为每批施工收尾的必过项：
+
+```bash
+python3 $OM/scripts/verification/checks/ui/check-device-types.py . \
+  --target-form <目标形态> --json
+```
+
+`--foundation-only` 只执行基础测试，不要求多模态预检或启动设备。`--check-script` 可重复提供；没有适用脚本时只执行构建并说明检查适用范围。检查命令返回失败码时保留结果，按第四步共用循环诊断并返回第三步修复。施工中的快速检查结果在源码、命令、目标与检查集合一致时由入口复用，第四步仍须实际调用入口正式执行；历史 `phase=step3_foundation` 是兼容字段，不改变流程归属。静态检查通过不代表运行或视觉正确。
+
+H5/RN 风险筛查脚本位于 `scripts/scanners/`，只输出候选风险；不通过 `--check-script` 调用，也不将其退出码 `1` 当作基础构建失败。三方基础检查由工程既有工具执行，通过 `record-batch` 写入同一证据索引。
+
+## 回归
+
+`evals/run_evals.py` 提供账本读写和报告渲染两项轻量冒烟；`evals/test_reporting.py` 覆盖测试范围、结果来源、未验证统计和决策历史；`test_issue_pages.py` 与 `test_page_binding.py` 覆盖新账本、逐页验收、页面路由绑定及结果回写。按需手动运行，不安装到工程，也不属于应用适配步骤。普通文档修改、无冲突同步、提交和推送不自动运行验证。
+
+```bash
+cd <skill源目录>
+python3 evals/run_evals.py                    # 两项轻量冒烟
+python3 evals/run_evals.py --only ledger      # 仅账本读写
+python3 evals/run_evals.py --only report      # 仅报告渲染
+python3 -m unittest discover -s evals -p test_reporting.py  # 报告行为回归
+python3 -m unittest discover -s evals -p 'test_*.py'        # 账本、逐页绑定和报告回归
+```
+
+修改运行脚本时仅执行相关冒烟，按实际范围说明结果，不将其称为完整回归。
+
+修改 `scripts/onemulti/` 后，把结果重新安装到目标工程的 `.onemulti/`：
+
+```bash
+python3 scripts/install-to-project.py <工程根>
+```
+
+`project-scan.py` 输出的 `pages` 仍需用真实多模块工程人工核对完整性。

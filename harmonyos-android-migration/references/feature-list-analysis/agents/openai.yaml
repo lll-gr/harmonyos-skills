@@ -1,0 +1,4 @@
+interface:
+  display_name: "应用功能清单提取"
+  short_description: "提取功能路径、版本阶段、技术栈、SDK/SO、权限与源码证据"
+  default_prompt: "使用 $feature-list-analysis 分析这些应用代码仓，生成带版本阶段、技术栈、SDK/SO 依赖、Android 权限、实现状态、置信度和源码证据的四级功能清单。"

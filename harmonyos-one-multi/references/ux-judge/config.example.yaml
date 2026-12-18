@@ -1,0 +1,12 @@
+# ux-judge LLM 判定配置（出厂模板，三字段均为占位桩——未填写会被闸拦）
+# 使用：cp config.example.yaml config.yaml，填 name/base_url/api_key 三项真实值
+# 自检：python assets/hypium/llm_judge.py --check-config
+# config.yaml 含密钥勿外传（.gitignore 已忽略 config.yaml，不会入库）
+# v2.2.3 起判定就近读本目录 config.yaml（新 run 不落 config，跨机重判跟目标机器配置走）
+# v2.2.10 双形态：本模板为 standalone 内联形态（api_key 自备显式存储）；
+# harmonybot 平台形态由 multi-form-test-pipeline 组装协议写入 api_key_env 指针
+# （密钥经环境变量实时注入、永不落盘）——平台用户不手写 config.yaml。
+execute_model:
+  name: "your_model_name"
+  base_url: "your_base_url"
+  api_key: "your_api_key"

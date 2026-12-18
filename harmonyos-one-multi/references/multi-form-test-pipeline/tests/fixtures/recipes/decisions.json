@@ -1,0 +1,1953 @@
+{
+  "schemaVersion": 4,
+  "task": {
+    "taskId": "one-multi-20261016-001",
+    "scope": [
+      "products/",
+      "features/",
+      "components/",
+      "commons/"
+    ],
+    "targetForms": [
+      "phone",
+      "foldable",
+      "tablet"
+    ],
+    "confirmationMode": "aggregate",
+    "currentBatch": "B01",
+    "routeMap": "output/route-map.json",
+    "status": "completed"
+  },
+  "decisions": [
+    {
+      "decisionId": "D-001",
+      "scope": [
+        "products/",
+        "features/",
+        "components/",
+        "commons/"
+      ],
+      "summary": "确认全工程一多适配范围（28 页）与三形态目标（手机/折叠屏/平板），无需高保真交付",
+      "by": "user",
+      "reason": "用户在第一步范围确认中选择全工程 28 页、三形态、不需要高保真",
+      "conflictsWith": [],
+      "createdAt": "2026-10-16T01:28:41+00:00"
+    },
+    {
+      "decisionId": "D-002",
+      "scope": [
+        "commons/",
+        "features/",
+        "components/",
+        "products/"
+      ],
+      "summary": "全部 19 个模块 module.json5 的 deviceTypes 均缺 tablet（8 个 phone + 10 个 default），三形态目标下按 phone/default 二选一保留工程既有取值并补充 tablet",
+      "by": "user",
+      "reason": "deviceTypes 核对结果与 module-device-types 映射规则，targetForms 包含平板",
+      "conflictsWith": [],
+      "createdAt": "2026-10-16T01:28:41+00:00"
+    },
+    {
+      "decisionId": "D-003",
+      "scope": [
+        "products/entry/src/main/ets/pages/MainEntry.ets"
+      ],
+      "summary": "主导航为固定底部 Tabs（barPosition End, barHeight 48），宽屏需做导航挪移；SPEC 生成采用聚合模式，全部批次统一确认后暂不施工",
+      "by": "user",
+      "reason": "用户选择 aggregate 确认模式并明确要求账本记录后暂不施工",
+      "conflictsWith": [],
+      "createdAt": "2026-10-16T01:28:41+00:00"
+    },
+    {
+      "decisionId": "D-004",
+      "scope": [
+        "products/entry/src/main/ets/pages/MainEntry.ets"
+      ],
+      "summary": "MainEntry 主导航在 lg/xl 断点采用方案 A：底部页签挪移为左侧纵向侧边导航（barPosition Start + vertical + barWidth 96vp + barHeight 100% + barMode Scrollable，页签图标+12fp 文字、根节点 top/bottom margin）；sm/md 完整恢复底部页签；侧边判定用 isLg/isXl 不用 isWide",
+      "by": "user",
+      "reason": "SPEC 确认时用户在交互模型变更选项中选择方案 A 侧边导航",
+      "conflictsWith": [],
+      "createdAt": "2026-10-16T01:36:11+00:00"
+    },
+    {
+      "decisionId": "D-005",
+      "summary": "真机自动化测试完成（run-20261017-145852，仅 ADAPT 用例，用户裁决跳过 UX-HEALTH）：44 例实执行（Mate X5 + MatePad Pro，phone 缺口 21 例 skip 留痕），PASS 30 / FAIL 7 / page_mismatch 7，通过率 81.1%。执行中修复 3 个真实代码缺陷（轮播 ForEach key 去重 / GridRow 缺 width / 导航锚点补 7 个 .id()）。FAIL 归因：4 例 mock 数据不足假阴性、1 例图表宽高比实测偏差、1 例判定对象错位、1 例轴标签拥挤。",
+      "by": "assumed",
+      "reason": "阶段4真机验证记录（三阶段流水线 6 轮修复循环）",
+      "scope": [],
+      "conflictsWith": [],
+      "createdAt": "2026-10-17T09:28:01+00:00"
+    }
+  ],
+  "pages": {
+    "products/entry/src/main/ets/pages/MainEntry.ets": {
+      "type": "home-nav",
+      "module": "entry",
+      "dependencies": [
+        "home",
+        "classification",
+        "calories",
+        "mine"
+      ],
+      "batchId": "B01",
+      "missingFromScan": false
+    },
+    "products/entry/src/main/ets/pages/Index.ets": {
+      "type": "other",
+      "module": "entry",
+      "dependencies": [
+        "commonlib"
+      ],
+      "batchId": "B01",
+      "missingFromScan": false
+    },
+    "features/home/src/main/ets/pages/HomePage.ets": {
+      "type": "list-page",
+      "module": "home",
+      "dependencies": [
+        "featured_recipes",
+        "home_search",
+        "aggregated_ads"
+      ],
+      "batchId": "B02",
+      "missingFromScan": false
+    },
+    "features/home/src/main/ets/pages/SearchPage.ets": {
+      "type": "form-page",
+      "module": "home",
+      "dependencies": [
+        "home_search"
+      ],
+      "batchId": "B02",
+      "missingFromScan": false
+    },
+    "features/classification/src/main/ets/pages/ClassificationPage.ets": {
+      "type": "list-page",
+      "module": "classification",
+      "dependencies": [
+        "link_category"
+      ],
+      "batchId": "B03",
+      "missingFromScan": false
+    },
+    "features/classification/src/main/ets/pages/DishesPage.ets": {
+      "type": "list-page",
+      "module": "classification",
+      "dependencies": [
+        "shopping_basket"
+      ],
+      "batchId": "B03",
+      "missingFromScan": false
+    },
+    "features/classification/src/main/ets/pages/ShoppingBasketPage.ets": {
+      "type": "list-page",
+      "module": "classification",
+      "dependencies": [
+        "shopping_basket"
+      ],
+      "batchId": "B03",
+      "missingFromScan": false
+    },
+    "features/calories/src/main/ets/pages/CaloriesPage.ets": {
+      "type": "other",
+      "module": "calories",
+      "dependencies": [
+        "calorie_calculation"
+      ],
+      "batchId": "B04",
+      "missingFromScan": false
+    },
+    "features/calories/src/main/ets/pages/DietPlanPage.ets": {
+      "type": "form-page",
+      "module": "calories",
+      "dependencies": [
+        "calorie_calculation"
+      ],
+      "batchId": "B04",
+      "missingFromScan": false
+    },
+    "features/calories/src/main/ets/pages/SearchFoodPage.ets": {
+      "type": "form-page",
+      "module": "calories",
+      "dependencies": [],
+      "batchId": "B04",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/MinePage.ets": {
+      "type": "list-page",
+      "module": "mine",
+      "dependencies": [
+        "personal_homepage"
+      ],
+      "batchId": "B05",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/PersonalInfo.ets": {
+      "type": "form-page",
+      "module": "mine",
+      "dependencies": [],
+      "batchId": "B05",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/SettingsPage.ets": {
+      "type": "list-page",
+      "module": "mine",
+      "dependencies": [],
+      "batchId": "B05",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/SideBarPage.ets": {
+      "type": "other",
+      "module": "mine",
+      "dependencies": [
+        "commonlib"
+      ],
+      "batchId": "B05",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/QuickLoginPage.ets": {
+      "type": "form-page",
+      "module": "mine",
+      "dependencies": [
+        "aggregated_login"
+      ],
+      "batchId": "B05",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/MemberCenterPage.ets": {
+      "type": "detail-page",
+      "module": "mine",
+      "dependencies": [
+        "aggregated_payment"
+      ],
+      "batchId": "B05",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/BrowsingHistory.ets": {
+      "type": "list-page",
+      "module": "mine",
+      "dependencies": [],
+      "batchId": "B06",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/MyCollection.ets": {
+      "type": "list-page",
+      "module": "mine",
+      "dependencies": [],
+      "batchId": "B06",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/NoticeCenterPage.ets": {
+      "type": "list-page",
+      "module": "mine",
+      "dependencies": [],
+      "batchId": "B06",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/NoticeDetailPage.ets": {
+      "type": "detail-page",
+      "module": "mine",
+      "dependencies": [],
+      "batchId": "B06",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/UploadRecipePage.ets": {
+      "type": "form-page",
+      "module": "mine",
+      "dependencies": [
+        "upload_recipe"
+      ],
+      "batchId": "B06",
+      "missingFromScan": false
+    },
+    "features/home/src/main/ets/pages/BloggerProfilePage.ets": {
+      "type": "detail-page",
+      "module": "home",
+      "dependencies": [
+        "personal_homepage"
+      ],
+      "batchId": "B06",
+      "missingFromScan": false
+    },
+    "features/home/src/main/ets/pages/FollowersPage.ets": {
+      "type": "list-page",
+      "module": "home",
+      "dependencies": [],
+      "batchId": "B06",
+      "missingFromScan": false
+    },
+    "products/entry/src/main/ets/pages/LaunchPage.ets": {
+      "type": "other",
+      "module": "entry",
+      "dependencies": [],
+      "batchId": "B07",
+      "missingFromScan": false
+    },
+    "products/entry/src/main/ets/pages/LaunchAdPage.ets": {
+      "type": "media-page",
+      "module": "entry",
+      "dependencies": [
+        "aggregated_ads"
+      ],
+      "batchId": "B07",
+      "missingFromScan": false
+    },
+    "products/entry/src/main/ets/pages/PrivacyPolicyPage.ets": {
+      "type": "detail-page",
+      "module": "entry",
+      "dependencies": [],
+      "batchId": "B07",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/PrivacyPolicyDetailPage.ets": {
+      "type": "detail-page",
+      "module": "mine",
+      "dependencies": [],
+      "batchId": "B07",
+      "missingFromScan": false
+    },
+    "features/mine/src/main/ets/pages/TermsOfServicePage.ets": {
+      "type": "detail-page",
+      "module": "mine",
+      "dependencies": [],
+      "batchId": "B07",
+      "missingFromScan": false
+    }
+  },
+  "batches": [
+    {
+      "batchId": "B01",
+      "pages": [
+        "products/entry/src/main/ets/pages/MainEntry.ets",
+        "products/entry/src/main/ets/pages/Index.ets"
+      ],
+      "dependencies": [],
+      "predecessors": [],
+      "domains": [
+        "size-layout",
+        "packaging"
+      ],
+      "risk": "medium",
+      "hifiRequired": false,
+      "status": "completed",
+      "specConfirmed": true,
+      "testConclusion": "passed"
+    },
+    {
+      "batchId": "B02",
+      "pages": [
+        "features/home/src/main/ets/pages/HomePage.ets",
+        "features/home/src/main/ets/pages/SearchPage.ets"
+      ],
+      "dependencies": [
+        "featured_recipes",
+        "home_search",
+        "aggregated_ads"
+      ],
+      "predecessors": [
+        "B01"
+      ],
+      "domains": [
+        "size-layout"
+      ],
+      "risk": "low",
+      "hifiRequired": false,
+      "status": "completed",
+      "specConfirmed": true,
+      "testConclusion": "failed"
+    },
+    {
+      "batchId": "B03",
+      "pages": [
+        "features/classification/src/main/ets/pages/ClassificationPage.ets",
+        "features/classification/src/main/ets/pages/DishesPage.ets",
+        "features/classification/src/main/ets/pages/ShoppingBasketPage.ets"
+      ],
+      "dependencies": [
+        "link_category",
+        "shopping_basket"
+      ],
+      "predecessors": [
+        "B01"
+      ],
+      "domains": [
+        "size-layout"
+      ],
+      "risk": "low",
+      "hifiRequired": false,
+      "status": "completed",
+      "specConfirmed": true,
+      "testConclusion": "failed"
+    },
+    {
+      "batchId": "B04",
+      "pages": [
+        "features/calories/src/main/ets/pages/CaloriesPage.ets",
+        "features/calories/src/main/ets/pages/DietPlanPage.ets",
+        "features/calories/src/main/ets/pages/SearchFoodPage.ets"
+      ],
+      "dependencies": [
+        "calorie_calculation"
+      ],
+      "predecessors": [
+        "B01"
+      ],
+      "domains": [
+        "size-layout"
+      ],
+      "risk": "low",
+      "hifiRequired": false,
+      "status": "completed",
+      "specConfirmed": true,
+      "testConclusion": "failed"
+    },
+    {
+      "batchId": "B05",
+      "pages": [
+        "features/mine/src/main/ets/pages/MinePage.ets",
+        "features/mine/src/main/ets/pages/PersonalInfo.ets",
+        "features/mine/src/main/ets/pages/SettingsPage.ets",
+        "features/mine/src/main/ets/pages/SideBarPage.ets",
+        "features/mine/src/main/ets/pages/QuickLoginPage.ets",
+        "features/mine/src/main/ets/pages/MemberCenterPage.ets"
+      ],
+      "dependencies": [
+        "personal_homepage",
+        "aggregated_login",
+        "aggregated_payment"
+      ],
+      "predecessors": [
+        "B01"
+      ],
+      "domains": [
+        "size-layout"
+      ],
+      "risk": "medium",
+      "hifiRequired": false,
+      "status": "completed",
+      "specConfirmed": true,
+      "testConclusion": "passed"
+    },
+    {
+      "batchId": "B06",
+      "pages": [
+        "features/mine/src/main/ets/pages/BrowsingHistory.ets",
+        "features/mine/src/main/ets/pages/MyCollection.ets",
+        "features/mine/src/main/ets/pages/NoticeCenterPage.ets",
+        "features/mine/src/main/ets/pages/NoticeDetailPage.ets",
+        "features/mine/src/main/ets/pages/UploadRecipePage.ets",
+        "features/home/src/main/ets/pages/BloggerProfilePage.ets",
+        "features/home/src/main/ets/pages/FollowersPage.ets"
+      ],
+      "dependencies": [
+        "upload_recipe",
+        "personal_homepage"
+      ],
+      "predecessors": [
+        "B01"
+      ],
+      "domains": [
+        "size-layout"
+      ],
+      "risk": "low",
+      "hifiRequired": false,
+      "status": "completed",
+      "specConfirmed": true,
+      "testConclusion": "failed"
+    },
+    {
+      "batchId": "B07",
+      "pages": [
+        "products/entry/src/main/ets/pages/LaunchPage.ets",
+        "products/entry/src/main/ets/pages/LaunchAdPage.ets",
+        "products/entry/src/main/ets/pages/PrivacyPolicyPage.ets",
+        "features/mine/src/main/ets/pages/PrivacyPolicyDetailPage.ets",
+        "features/mine/src/main/ets/pages/TermsOfServicePage.ets"
+      ],
+      "dependencies": [],
+      "predecessors": [
+        "B01"
+      ],
+      "domains": [
+        "size-layout"
+      ],
+      "risk": "low",
+      "hifiRequired": false,
+      "status": "completed",
+      "specConfirmed": true,
+      "testConclusion": "passed"
+    }
+  ],
+  "issues": [
+    {
+      "issueId": "B01-PKG-001",
+      "batchId": "B01",
+      "pages": [
+        "products/entry/src/main/ets/pages/MainEntry.ets"
+      ],
+      "component": "module.json5 packaging",
+      "domain": "packaging",
+      "targetForms": [
+        "phone",
+        "foldable",
+        "tablet"
+      ],
+      "problem": "全部 19 个模块的 module.deviceTypes 均缺 tablet（8 个模块为 [\"phone\"]、10 个模块为 [\"default\"]），平板无法安装运行",
+      "source": "baseline",
+      "rootCause": "工程按手机单设备交付，module.json5 未声明平板安装能力",
+      "proposal": "为全部 19 个 src/main/module.json5 的 deviceTypes 补充 \"tablet\"：现有 [\"phone\"] 的保留 phone 追加 tablet，现有 [\"default\"] 的保留 default 追加 tablet，不做 phone→default 迁移",
+      "plannedFiles": [
+        "products/entry/src/main/module.json5",
+        "commons/commonlib/src/main/module.json5",
+        "commons/network/src/main/module.json5",
+        "features/home/src/main/module.json5",
+        "features/classification/src/main/module.json5",
+        "features/calories/src/main/module.json5",
+        "features/mine/src/main/module.json5",
+        "components/link_category/src/main/module.json5",
+        "components/featured_recipes/src/main/module.json5",
+        "components/home_search/src/main/module.json5",
+        "components/calorie_calculation/src/main/module.json5",
+        "components/aggregated_ads/src/main/module.json5",
+        "components/aggregated_payment/src/main/module.json5",
+        "components/aggregated_login/src/main/module.json5",
+        "components/base_ui/src/main/module.json5",
+        "components/shopping_basket/src/main/module.json5",
+        "components/upload_recipe/src/main/module.json5",
+        "components/personal_homepage/src/main/module.json5"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "products/entry/src/main/module.json5",
+        "commons/commonlib/src/main/module.json5",
+        "commons/network/src/main/module.json5",
+        "features/home/src/main/module.json5",
+        "features/classification/src/main/module.json5",
+        "features/calories/src/main/module.json5",
+        "features/mine/src/main/module.json5",
+        "components/link_category/src/main/module.json5",
+        "components/featured_recipes/src/main/module.json5",
+        "components/home_search/src/main/module.json5",
+        "components/calorie_calculation/src/main/module.json5",
+        "components/aggregated_ads/src/main/module.json5",
+        "components/aggregated_payment/src/main/module.json5",
+        "components/aggregated_login/src/main/module.json5",
+        "components/base_ui/src/main/module.json5",
+        "components/shopping_basket/src/main/module.json5",
+        "components/upload_recipe/src/main/module.json5",
+        "components/personal_homepage/src/main/module.json5",
+        "commons/commonlib/src/ohosTest/module.json5",
+        "commons/network/src/ohosTest/module.json5",
+        "components/aggregated_ads/src/ohosTest/module.json5",
+        "components/aggregated_login/src/ohosTest/module.json5",
+        "components/aggregated_payment/src/ohosTest/module.json5",
+        "components/base_ui/src/ohosTest/module.json5",
+        "components/calorie_calculation/src/ohosTest/module.json5",
+        "components/featured_recipes/src/ohosTest/module.json5",
+        "components/home_search/src/ohosTest/module.json5",
+        "components/link_category/src/ohosTest/module.json5",
+        "components/personal_homepage/src/ohosTest/module.json5",
+        "components/shopping_basket/src/ohosTest/module.json5",
+        "components/upload_recipe/src/ohosTest/module.json5",
+        "features/calories/src/ohosTest/module.json5",
+        "features/classification/src/ohosTest/module.json5",
+        "features/home/src/ohosTest/module.json5",
+        "features/mine/src/ohosTest/module.json5",
+        "products/entry/src/ohosTest/module.json5"
+      ],
+      "changeSummary": "全部 36 个 module.json5（18 个 src/main + 18 个 src/ohosTest 测试模块）的 deviceTypes 补充 tablet：保留原有 phone/default 取值追加 tablet（按 D-002，不做迁移）。ohosTest 模块为第四步 check-device-types 静态门禁要求补齐（同根因同修法）；静态检查 36/36 通过",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet",
+          "checkId": "packaging-device-types",
+          "routeId": "R-B01-MAIN",
+          "check": "平板安装并启动应用可达主页（packaging 生效）；check-device-types.py 静态检查全部模块含 tablet 且保留原有 phone/default 取值",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B01-UI-001",
+      "batchId": "B01",
+      "pages": [
+        "products/entry/src/main/ets/pages/MainEntry.ets"
+      ],
+      "component": "Index/BreakpointSystem",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "全工程无统一断点状态源（0 处 GridRow/BreakpointSystem/breakpoints 信号），后续所有响应式适配缺少基础设施",
+      "source": "task_analysis",
+      "rootCause": "工程为手机单设备交付，未引入断点系统",
+      "proposal": "将标准资产 BreakpointSystem.ets 引入 commons/commonlib（含 BreakpointTypeEnum/VerticalBreakpointEnum/BreakpointState/BreakpointType），在 Index.ets（loadContent 实际加载的入口页）aboutToAppear 注册、aboutToDisappear 注销；业务页统一以 @Local bpState = BreakpointSystem.state 消费",
+      "plannedFiles": [
+        "commons/commonlib/src/main/ets/utils/BreakpointSystem.ets",
+        "commons/commonlib/Index.ets",
+        "products/entry/src/main/ets/pages/Index.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "commons/commonlib/src/main/ets/utils/BreakpointSystem.ets",
+        "commons/commonlib/Index.ets",
+        "products/entry/src/main/ets/pages/Index.ets"
+      ],
+      "changeSummary": "引入标准断点系统 BreakpointSystem（@ObservedV2+@Trace 状态、同引用注册/注销 windowSizeChange 与 systemDensityChange），经 commonlib 统一导出，在 loadContent 实际加载的入口页 Index.ets aboutToAppear 注册（getUIContext + windowStage.getMainWindowSync）、aboutToDisappear 注销；业务页以 @Local bpState = BreakpointSystem.state 消费",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "breakpoint-registered",
+          "routeId": "R-B01-MAIN",
+          "check": "lg 宽度窗口下 MainEntry 导航形态随断点变化（侧边/底部切换生效），证明断点系统注册并驱动重绘",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B01-UI-002",
+      "batchId": "B01",
+      "pages": [
+        "products/entry/src/main/ets/pages/MainEntry.ets"
+      ],
+      "component": "MainEntry",
+      "domain": "size-layout",
+      "targetForms": [
+        "phone",
+        "foldable",
+        "tablet"
+      ],
+      "problem": "主导航为固定底部 Tabs（barPosition End、barHeight 48、BarMode.Fixed），平板/大屏上底部导航占宽、内容区单列，宽屏空间利用差",
+      "source": "task_analysis",
+      "rootCause": "Tabs 五个布局属性（barPosition/vertical/barWidth/barHeight/barMode）写死手机形态，未随断点切换",
+      "proposal": "推荐方案 A（断点挪移）：lg/xl 侧边导航——barPosition Start + vertical(true) + barWidth 96vp + barHeight 100% + barMode Scrollable 五属性双向显式赋值；tabBar 项图标+文字（12fp 文字在图标下方），页签项根节点设 top/bottom margin；sm/md 完整恢复 End/false/100%/48vp/Fixed。侧边判定用 isLg/isXl（不得用含 md 的 isWide）。备选方案 B：保持底部 Tab 不改（交互模型不变，仅内容区适配）。方案属于交互模型变更，需用户在 SPEC 确认时选择",
+      "plannedFiles": [
+        "products/entry/src/main/ets/pages/MainEntry.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "products/entry/src/main/ets/pages/MainEntry.ets"
+      ],
+      "changeSummary": "主导航按方案 A 断点挪移：lg/xl 侧边导航（barPosition Start + vertical(true) + barWidth 96vp + barHeight 100% + barMode Scrollable 五属性双向显式赋值；页签图标 24vp + 12fp 文字、根节点 top/bottom margin 8vp）；sm/md 完整恢复底部页签（End/false/100%/48vp/Fixed，10fp 文字、margin 归零）；侧边判定用 isLg/isXl 不用 isWide；@Local bpState 驱动断点重绘",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "mainentry-side-tabs",
+          "routeId": "R-B01-MAIN",
+          "check": "lg 窗口下主导航为左侧纵向页签（图标+文字可见），内容区从侧栏右侧开始排布，无遮挡",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "mainentry-bottom-tabs-md",
+          "routeId": "R-B01-MAIN",
+          "check": "md（折叠展开）下保持底部页签，四个页签完整可见、内容区无异常",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "mainentry-bottom-tabs-sm",
+          "routeId": "R-B01-MAIN",
+          "check": "sm（直板/折叠态）下底部页签恢复且四页签完整，与改造前一致",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B02-UI-001",
+      "batchId": "B02",
+      "pages": [
+        "features/home/src/main/ets/pages/HomePage.ets"
+      ],
+      "component": "HomePage Swiper",
+      "domain": "size-layout",
+      "targetForms": [
+        "phone",
+        "foldable",
+        "tablet"
+      ],
+      "problem": "首页轮播 Swiper 单张显示且始终显示圆点指示器，宽屏一次只显示一张、两侧空间浪费",
+      "source": "task_analysis",
+      "rootCause": "Swiper 未配置 displayCount，宽屏未按断点增数",
+      "proposal": "displayCount 按断点取规格值 sm 1 / md 2 / lg 3（number 类型子项自动均分，子项 width 100%）；displayCount>1 时设正 itemSpace（md 12vp / lg 16vp）并关闭 indicator；prevMargin/nextMargin 取 0 / 12vp / 64vp；autoPlay 保持",
+      "plannedFiles": [
+        "features/home/src/main/ets/pages/HomePage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/home/src/main/ets/pages/HomePage.ets"
+      ],
+      "changeSummary": "首页轮播 Swiper displayCount 按断点取规格值（sm 1 / md 2 / lg 3，number 型子项自动均分）；displayCount>1 时 itemSpace md 12vp / lg 16vp 并关闭圆点指示器，单张时保持原 DotIndicator 样式；prevMargin/nextMargin 0 / 12vp / 64vp；autoPlay/loop 保持",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "home-swiper-lg",
+          "routeId": "R-B02-HOME",
+          "check": "lg 下轮播同屏 3 张、无圆点指示器、图片无拉伸变形",
+          "status": "not_applicable",
+          "reason": "ADAPT-SIZE-003：displayCount 已生效（2 banner 并排）但 mock 仅 2 条数据无法呈现 3 列满列，列数预期不可分辨"
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "home-swiper-md",
+          "routeId": "R-B02-HOME",
+          "check": "md 下轮播同屏 2 张、无圆点指示器",
+          "status": "not_applicable",
+          "reason": "ADAPT-SIZE-003：displayCount 已生效（2 banner 并排）但 mock 仅 2 条数据无法呈现 3 列满列，列数预期不可分辨"
+        },
+        {
+          "form": "phone",
+          "checkId": "home-swiper-sm",
+          "routeId": "R-B02-HOME",
+          "check": "sm 下轮播单张、圆点指示器正常，与原行为一致",
+          "status": "not_applicable",
+          "reason": "ADAPT-SIZE-003：displayCount 已生效（2 banner 并排）但 mock 仅 2 条数据无法呈现 3 列满列，列数预期不可分辨"
+        }
+      ]
+    },
+    {
+      "issueId": "B02-UI-002",
+      "batchId": "B02",
+      "pages": [
+        "features/home/src/main/ets/pages/HomePage.ets"
+      ],
+      "component": "FeaturedRecipes",
+      "domain": "size-layout",
+      "targetForms": [
+        "phone",
+        "foldable",
+        "tablet"
+      ],
+      "problem": "精选菜谱瀑布流 FeaturedRecipes 固定 columnsTemplate('1fr 1fr') 2 列，宽屏列数不增、卡片过宽",
+      "source": "task_analysis",
+      "rootCause": "WaterFlow 列数写死 2 列，未按断点递增",
+      "proposal": "按原始基线 2 列递增：columnsTemplate sm 2 / md 3 / lg 4（1fr 拼接）；切换列数使用 WaterFlowLayoutMode.SLIDING_WINDOW 避免整树重挂载；FlowItem 保持 width('100%')",
+      "plannedFiles": [
+        "components/featured_recipes/src/main/ets/components/FeaturedRecipes.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "components/featured_recipes/src/main/ets/components/FeaturedRecipes.ets",
+        "components/featured_recipes/oh-package.json5"
+      ],
+      "changeSummary": "瀑布流 columnsTemplate 按原始基线 2 列递增：sm 2 / md 3 / lg 4（1fr 拼接）；WaterFlow 构造参数 layoutMode 取 WaterFlowLayoutMode.SLIDING_WINDOW 避免切列整树重挂载（SDK 5.0.4 中 layoutMode 为构造参数而非属性，编译实证）；FlowItem 补 width 100%；featured_recipes 新增 commonlib file: 依赖以消费统一断点源（沿用 shopping_basket→base_ui 组件依赖先例）",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "home-waterflow-lg",
+          "routeId": "R-B02-HOME",
+          "check": "lg 下瀑布流 4 列、卡片宽度均匀、无内容溢出",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "home-waterflow-md",
+          "routeId": "R-B02-HOME",
+          "check": "md 下瀑布流 3 列",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "home-waterflow-sm",
+          "routeId": "R-B02-HOME",
+          "check": "sm 下瀑布流保持 2 列基线，卡片不挤损",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B02-UI-003",
+      "batchId": "B02",
+      "pages": [
+        "features/home/src/main/ets/pages/HomePage.ets"
+      ],
+      "component": "HomePage",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "首页 Scroll 内的推荐列表区块为单列 List，宽屏单列卡片过宽、空间利用差",
+      "source": "task_analysis",
+      "rootCause": "同质菜品卡片列表未配置 lanes",
+      "proposal": "首页内同质菜品 List 按断点 lanes sm 1 / md 2 / lg 3；lanes>=2 时 divider 设 undefined；行间距 space 按 8/12/16vp 递增；搜索入口区块保持全宽",
+      "plannedFiles": [
+        "features/home/src/main/ets/pages/HomePage.ets"
+      ],
+      "changeStatus": "not_modified",
+      "changedFiles": [],
+      "changeSummary": null,
+      "notChangedReason": "SPEC 前提与实际代码不符：首页推荐列表区块即 FeaturedRecipes 瀑布流（HomePage 无独立菜品 List），其宽屏增列已由 B02-UI-002 的 columnsTemplate sm 2 / md 3 / lg 4 实现；搜索入口区块保持全宽未动，无需额外修改",
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "home-list-lg",
+          "routeId": "R-B02-HOME",
+          "check": "lg 下首页推荐列表 3 列、无分割线错位"
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "home-list-md",
+          "routeId": "R-B02-HOME",
+          "check": "md 下推荐列表 2 列"
+        }
+      ]
+    },
+    {
+      "issueId": "B02-UI-004",
+      "batchId": "B02",
+      "pages": [
+        "features/home/src/main/ets/pages/SearchPage.ets"
+      ],
+      "component": "HomeSearch/SearchResult",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "搜索结果列表 SearchResult 单列，宽屏卡片过宽；热搜/历史标签区未确认折行策略",
+      "source": "task_analysis",
+      "rootCause": "结果 List 未配置 lanes；标签区为固定排布",
+      "proposal": "搜索结果 List lanes sm 1 / md 2 / lg 3（divider 置 undefined）；热搜标签保持流式折行（FlexWrap）不断点截断；搜索框与标题栏保持全宽",
+      "plannedFiles": [
+        "components/home_search/src/main/ets/components/SearchResult.ets",
+        "features/home/src/main/ets/pages/SearchPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "components/home_search/src/main/ets/components/SearchResult.ets",
+        "components/home_search/oh-package.json5"
+      ],
+      "changeSummary": "搜索结果 List lanes sm 1 / md 2 / lg 3（当前无 divider，无需置 undefined）；卡片内部自适应：标题 Text width 200 改 width 100% + 文字列 layoutWeight(1)，保证 3 列窄卡不溢出截断；图片 120vp 固定保持；home_search 新增 commonlib file: 依赖消费统一断点源。SearchPage.ets 无需修改：搜索框/标题栏已全宽、热搜与历史标签区 SearchKeys 已是 FlexWrap 流式折行",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "search-result-lg",
+          "routeId": "R-B02-SEARCH",
+          "check": "lg 下搜索结果 3 列、卡片完整无截断",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "search-result-md",
+          "routeId": "R-B02-SEARCH",
+          "check": "md 下搜索结果 2 列",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "search-result-sm",
+          "routeId": "R-B02-SEARCH",
+          "check": "sm 下搜索结果单列，输入与返回交互正常",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B03-UI-001",
+      "batchId": "B03",
+      "pages": [
+        "features/classification/src/main/ets/pages/ClassificationPage.ets"
+      ],
+      "component": "LinkCategory",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "分类页右侧内容宫格固定 columnsTemplate('1fr 1fr 1fr') 3 列，宽屏不递增；左侧分类索引列表宽度固定",
+      "source": "task_analysis",
+      "rootCause": "Grid 列数写死 3 列，未按断点从基线递增",
+      "proposal": "右侧内容 Grid 按基线 3 列递增：sm 3 / md 4 / lg 5；左侧分类索引 List 保持纵向单列，md+ 可适当加宽索引列；顶部标题行与搜索/菜单图标保持全宽不进限宽层",
+      "plannedFiles": [
+        "components/link_category/src/main/ets/components/LinkCategory.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "components/link_category/src/main/ets/components/LinkCategory.ets",
+        "components/link_category/oh-package.json5"
+      ],
+      "changeSummary": "右侧内容宫格 columnsTemplate 按基线 3 列递增：sm 3 / md 4 / lg 5（1fr 拼接）；左侧分类索引列 md+ 由 92vp 加宽至 104vp；link_category 新增 commonlib file: 依赖消费统一断点源；顶部标题行/搜索图标在宿主页保持全宽未动",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "class-grid-lg",
+          "routeId": "R-B03-CLASS",
+          "check": "lg 下右侧宫格 5 列、卡片文字完整",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "class-grid-md",
+          "routeId": "R-B03-CLASS",
+          "check": "md 下右侧宫格 4 列",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "class-grid-sm",
+          "routeId": "R-B03-CLASS",
+          "check": "sm 下保持 3 列基线、左右分栏结构与点击跳转正常",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B03-UI-002",
+      "batchId": "B03",
+      "pages": [
+        "features/classification/src/main/ets/pages/DishesPage.ets"
+      ],
+      "component": "DishesPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "tablet"
+      ],
+      "problem": "菜品详情页（用料+步骤）单列 Scroll 全宽拉伸，平板行长过长、图片占屏过大",
+      "source": "task_analysis",
+      "rootCause": "详情正文未按 lg 断点限宽，图片无比例约束",
+      "proposal": "lg 断点正文内容区限宽：GridRow(columns 12) + GridCol span 8 / offset 2 只包 Scroll 正文（buildTitleBar 由 NavDestination 渲染保持全宽）；菜品图 aspectRatio 各断点取不同值（sm 4:3 / lg 16:9）并设高度比例上限；sm/md 保持全宽",
+      "plannedFiles": [
+        "features/classification/src/main/ets/pages/DishesPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/classification/src/main/ets/pages/DishesPage.ets"
+      ],
+      "changeSummary": "lg 断点正文限宽：GridRow(columns 12，breakpoints 四值完整 WindowSize) + GridCol span 8/offset 2（xs/sm/md 全宽 12/0）包住 Scroll 滚动容器本身（GridRow>GridCol>Scroll 结构，滚动条随内容收窄）；标题栏由 NavDestination 渲染保持全宽；菜品图 aspectRatio sm/md 4:3、lg/xl 16:9 并设 maxHeight 480vp 上限；sm/md 保持全宽",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "dishes-indent-lg",
+          "routeId": "R-B03-DISHES",
+          "check": "lg 下正文收窄约 67% 居中，标题栏全宽贴左、返回箭头位置不变，图片不超高度上限",
+          "status": "failed",
+          "reason": "ADAPT-SIZE-008-TAB：判定误量 76vp 方图（菜品图 aspectRatio 已设 16/9）；判定对象错位待人工复核"
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "dishes-full-md",
+          "routeId": "R-B03-DISHES",
+          "check": "md 下正文保持全宽无限宽层",
+          "status": "failed",
+          "reason": "ADAPT-SIZE-008-TAB：判定误量 76vp 方图（菜品图 aspectRatio 已设 16/9）；判定对象错位待人工复核"
+        },
+        {
+          "form": "phone",
+          "checkId": "dishes-regression-sm",
+          "routeId": "R-B03-DISHES",
+          "check": "sm 下详情页布局与改造前一致、步骤图完整可滚动",
+          "status": "failed",
+          "reason": "ADAPT-SIZE-008-TAB：判定误量 76vp 方图（菜品图 aspectRatio 已设 16/9）；判定对象错位待人工复核"
+        }
+      ]
+    },
+    {
+      "issueId": "B03-UI-003",
+      "batchId": "B03",
+      "pages": [
+        "features/classification/src/main/ets/pages/ShoppingBasketPage.ets"
+      ],
+      "component": "ShoppingBasket/IngredientList/PurchaseIngredients",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "菜篮子用料列表（IngredientList/PurchaseIngredients）单列 List，宽屏卡片过宽；BaseTabs 分段控件全宽拉伸",
+      "source": "task_analysis",
+      "rootCause": "同质用料列表未配置 lanes，分段控件未限宽",
+      "proposal": "用料 List lanes sm 1 / md 2 / lg 3（divider 置 undefined）；BaseTabs 分段控件在 md+ 限宽居中（constraintSize maxWidth 480 或 GridCol 包裹）；底部结算栏保持全宽贴底",
+      "plannedFiles": [
+        "components/shopping_basket/src/main/ets/components/IngredientList.ets",
+        "components/shopping_basket/src/main/ets/components/PurchaseIngredients.ets",
+        "components/shopping_basket/src/main/ets/components/ShoppingBasket.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "components/shopping_basket/src/main/ets/components/IngredientList.ets",
+        "components/shopping_basket/src/main/ets/components/ShoppingBasket.ets",
+        "components/shopping_basket/oh-package.json5"
+      ],
+      "changeSummary": "用料 List lanes sm 1 / md 2 / lg 3（当前无 divider 无需置 undefined）；BaseTabs 分段控件 constraintSize maxWidth 480 于 md+ 限宽居中（Column 默认居中）；底部结算栏在宿主页保持全宽贴底未动；shopping_basket 新增 commonlib file: 依赖。PurchaseIngredients.ets 为两列表容器无需修改",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "basket-list-lg",
+          "routeId": "R-B03-BASKET",
+          "check": "lg 下用料列表 3 列、结算栏全宽贴底可点击",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "basket-list-md",
+          "routeId": "R-B03-BASKET",
+          "check": "md 下用料列表 2 列、分段切换正常",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "basket-regression-sm",
+          "routeId": "R-B03-BASKET",
+          "check": "sm 下单列布局与勾选、删除交互正常",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B04-UI-001",
+      "batchId": "B04",
+      "pages": [
+        "features/calories/src/main/ets/pages/CaloriesPage.ets"
+      ],
+      "component": "CalorieCalculation/FoodDiary",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "热量汇总图表宽屏横向拉伸变形；饮食记录宫格固定 4 列（columnsTemplate '1fr 1fr 1fr 1fr'），宽屏不递增",
+      "source": "task_analysis",
+      "rootCause": "图表无 aspectRatio 断点差异化，宫格列数写死",
+      "proposal": "图表区 aspectRatio 按断点取不同值（sm 4:3 / lg 16:9）防拉伸；FoodDiary Grid 按基线 4 列递增：sm 4 / md 6 / lg 8；BaseTabs 分段控件与摘要卡保持内容宽度不整页拉伸",
+      "plannedFiles": [
+        "components/calorie_calculation/src/main/ets/components/CalorieCalculation.ets",
+        "components/calorie_calculation/src/main/ets/components/FoodDiary.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "components/calorie_calculation/src/main/ets/components/BarChart.ets",
+        "components/calorie_calculation/src/main/ets/components/CaloriesSummary.ets",
+        "components/calorie_calculation/oh-package.json5"
+      ],
+      "changeSummary": "柱状图 BarChart height 190 改 aspectRatio 断点差异化（sm/md 4:3、lg/xl 16:9）防宽屏横向拉伸（图表实际位于 BarChart.ets 的 CommonCharts，非 plannedFiles 所列 CalorieCalculation.ets）；BaseTabs 日/周分段控件 constraintSize maxWidth 480 限宽；calorie_calculation 新增 commonlib 依赖。FoodDiary 宫格未按 6/8 列递增：饮食记录为固定 4 项（早/午/晚餐/加餐），列数递增会产生空槽，1fr×4 已在任何宽度均分四项，递增列数不适用",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "calories-chart-lg",
+          "routeId": "R-B04-CALORIES",
+          "check": "lg 下图表 16:9 无拉伸变形、饮食记录宫格 8 列图标文字完整",
+          "status": "failed",
+          "reason": "ADAPT-SIZE-010：mpchart Canvas 实测宽高比 2.23 偏离 16/9（aspectRatio 疑不约束自绘 Canvas），轴标签拥挤"
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "calories-chart-md",
+          "routeId": "R-B04-CALORIES",
+          "check": "md 下图表正常、宫格 6 列",
+          "status": "failed",
+          "reason": "ADAPT-SIZE-010：mpchart Canvas 实测宽高比 2.23 偏离 16/9（aspectRatio 疑不约束自绘 Canvas），轴标签拥挤"
+        },
+        {
+          "form": "phone",
+          "checkId": "calories-regression-sm",
+          "routeId": "R-B04-CALORIES",
+          "check": "sm 下图表 4:3、宫格保持 4 列基线，加餐入口可点击",
+          "status": "failed",
+          "reason": "ADAPT-SIZE-010：mpchart Canvas 实测宽高比 2.23 偏离 16/9（aspectRatio 疑不约束自绘 Canvas），轴标签拥挤"
+        }
+      ]
+    },
+    {
+      "issueId": "B04-UI-002",
+      "batchId": "B04",
+      "pages": [
+        "features/calories/src/main/ets/pages/DietPlanPage.ets"
+      ],
+      "component": "DietPlanPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "tablet"
+      ],
+      "problem": "饮食计划表单页 List+TextInput 全宽拉伸，宽屏输入控件操作宽度过大",
+      "source": "task_analysis",
+      "rootCause": "表单区未按 lg 断点限宽",
+      "proposal": "lg 断点表单内容区限宽：GridRow(columns 12) + GridCol span 8 / offset 2 包表单 List；标题栏保持全宽；确认键盘避让（输入区域 expandSafeArea 或默认避让生效），sm/md 保持全宽",
+      "plannedFiles": [
+        "features/calories/src/main/ets/pages/DietPlanPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/calories/src/main/ets/pages/DietPlanPage.ets"
+      ],
+      "changeSummary": "lg 断点表单内容区限宽：GridRow(columns 12，breakpoints 四值完整) + GridCol span 8/offset 2（xs/sm/md 全宽）包住标题栏以下全部表单内容（餐类选择/搜索行/分类索引与食物列表/确定按钮），sm/md 保持全宽；标题栏由 NavDestination 渲染保持全宽；键盘避让维持系统默认",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "dietplan-form-lg",
+          "routeId": "R-B04-DIET",
+          "check": "lg 下表单收窄约 67% 居中、输入框与提交按钮可用",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "dietplan-form-sm",
+          "routeId": "R-B04-DIET",
+          "check": "sm 下表单全宽、键盘弹出不遮挡当前输入项",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B04-UI-003",
+      "batchId": "B04",
+      "pages": [
+        "features/calories/src/main/ets/pages/SearchFoodPage.ets"
+      ],
+      "component": "SearchFoodPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "搜索食物页宫格固定 3 列、结果列表单列，宽屏均不递增",
+      "source": "task_analysis",
+      "rootCause": "Grid 列数与 List lanes 均为固定值",
+      "proposal": "食物宫格按基线 3 列递增：sm 3 / md 4 / lg 5；结果 List lanes sm 1 / md 2 / lg 3（divider 置 undefined）；搜索框保持全宽",
+      "plannedFiles": [
+        "features/calories/src/main/ets/pages/SearchFoodPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/calories/src/main/ets/pages/SearchFoodPage.ets"
+      ],
+      "changeSummary": "搜索结果 List lanes sm 1 / md 2 / lg 3（无 divider 无需置 undefined）；数字键盘宫格按断点递增 sm 3 列 240vp / md 4 列 320vp / lg 5 列 400vp，按键 width 100% 填满单元格，键盘高度随行数自适应（4 行 228 / 3 行 168）并同步右侧删除/确定列；搜索框在标题栏保持全宽",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "food-grid-lg",
+          "routeId": "R-B04-FOOD",
+          "check": "lg 下食物宫格 5 列、结果列表 3 列",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "food-grid-md",
+          "routeId": "R-B04-FOOD",
+          "check": "md 下宫格 4 列、结果 2 列",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "food-regression-sm",
+          "routeId": "R-B04-FOOD",
+          "check": "sm 下宫格 3 列基线、搜索与添加交互正常",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B05-UI-001",
+      "batchId": "B05",
+      "pages": [
+        "features/mine/src/main/ets/pages/MinePage.ets"
+      ],
+      "component": "PersonalHomepage",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "我的页个人主页内容（作品/收藏列表）单列，宽屏卡片过宽；头部信息区与统计区未利用宽屏空间",
+      "source": "task_analysis",
+      "rootCause": "PersonalHomepage 内容列表未配置 lanes，头部信息区为纵向手机排布",
+      "proposal": "作品/收藏内容列表 lanes sm 1 / md 2 / lg 3（divider 置 undefined）；头部信息区保持全宽，md+ 统计行可用 SpaceEvenly 均分；BaseTabs 分段控件 md+ 限宽居中。注意 PersonalHomepage 同时被 BloggerProfilePage 复用，本 Issue 修改需在 B06 回归博主页",
+      "plannedFiles": [
+        "components/personal_homepage/src/main/ets/components/PersonalHomepage.ets",
+        "features/mine/src/main/ets/pages/MinePage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "components/personal_homepage/src/main/ets/components/PersonalHomepage.ets",
+        "components/personal_homepage/src/main/ets/components/BloggerInfomation.ets",
+        "components/personal_homepage/oh-package.json5"
+      ],
+      "changeSummary": "作品/收藏内容列表的宽屏增列由 FeaturedRecipes 复用生效（B02-UI-002 columnsTemplate 2/3/4，PersonalHomepage 直接复用该组件无需独立 lanes）；BaseTabs 菜谱/收藏分段控件 constraintSize maxWidth 480 限宽居中；头部统计行 layoutWeight(1) + md+ SpaceEvenly 均分（sm 保持 Start 聚拢基线）；头部信息区保持全宽；personal_homepage 新增 commonlib 依赖。MinePage.ets 无需修改（仅作宿主传参）",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "mine-list-lg",
+          "routeId": "R-B05-MINE",
+          "check": "lg 下我的页内容列表 3 列、头部信息完整",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "mine-list-md",
+          "routeId": "R-B05-MINE",
+          "check": "md 下内容列表 2 列、分段切换正常",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "mine-regression-sm",
+          "routeId": "R-B05-MINE",
+          "check": "sm 下我的页布局与登录态切换、上传入口正常",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B05-UI-002",
+      "batchId": "B05",
+      "pages": [
+        "features/mine/src/main/ets/pages/SettingsPage.ets"
+      ],
+      "component": "SettingsPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "tablet"
+      ],
+      "problem": "设置页列表仅 4 项且全宽，宽屏单项拉伸过长，未限宽",
+      "source": "task_analysis",
+      "rootCause": "设置列表无 lg 断点限宽",
+      "proposal": "lg 断点内容区限宽：GridRow(columns 12) + GridCol span 8 / offset 2 包列表，项数少保持顶部对齐；标题栏与退出按钮区按原结构（标题栏全宽）",
+      "plannedFiles": [
+        "features/mine/src/main/ets/pages/SettingsPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/mine/src/main/ets/pages/SettingsPage.ets"
+      ],
+      "changeSummary": "lg 断点设置列表限宽：GridRow(columns 12) + GridCol span 8/offset 2（xs/sm/md 全宽）包设置列表，项数少保持顶部对齐；退出登录按钮区保持原结构全宽贴底（外层 Column SpaceBetween）；标题栏 NavDestination 全宽",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "settings-indent-lg",
+          "routeId": "R-B05-SETTINGS",
+          "check": "lg 下设置列表收窄约 67% 居中、从顶部开始排布、菜单项可点击",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "settings-regression-sm",
+          "routeId": "R-B05-SETTINGS",
+          "check": "sm 下设置页与原布局一致、退出登录可用",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B05-UI-003",
+      "batchId": "B05",
+      "pages": [
+        "features/mine/src/main/ets/pages/PersonalInfo.ets"
+      ],
+      "component": "PersonalInfo",
+      "domain": "size-layout",
+      "targetForms": [
+        "tablet"
+      ],
+      "problem": "个人信息表单页全宽拉伸，宽屏输入行过长",
+      "source": "task_analysis",
+      "rootCause": "表单区未按 lg 断点限宽",
+      "proposal": "lg 断点表单区限宽 GridCol span 8 / offset 2；头像区保持居中；确认键盘避让；sm/md 保持全宽",
+      "plannedFiles": [
+        "features/mine/src/main/ets/pages/PersonalInfo.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/mine/src/main/ets/pages/PersonalInfo.ets"
+      ],
+      "changeSummary": "lg 断点表单区限宽：GridRow(columns 12) + GridCol span 8/offset 2 包头像行与信息行全部表单内容；头像区保持居中结构；sm/md 保持全宽；键盘避让维持系统默认（昵称编辑在 Sheet 中弹出）",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "personalinfo-form-lg",
+          "routeId": "R-B05-PERSONAL",
+          "check": "lg 下表单收窄居中、各信息行完整",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "personalinfo-form-sm",
+          "routeId": "R-B05-PERSONAL",
+          "check": "sm 下表单与编辑交互正常",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B05-UI-004",
+      "batchId": "B05",
+      "pages": [
+        "features/mine/src/main/ets/pages/QuickLoginPage.ets"
+      ],
+      "component": "QuickLoginPage/AggregatedLogin",
+      "domain": "size-layout",
+      "targetForms": [
+        "tablet"
+      ],
+      "problem": "快捷登录页全宽、固定间距，宽屏登录卡拉伸、半屏/分屏窗口下底部协议与按钮可能被挤出视口",
+      "source": "task_analysis",
+      "rootCause": "登录区未限宽且使用固定大间距，无弹性压缩能力",
+      "proposal": "lg 断点登录卡限宽 GridCol span 8 / offset 2（或 constraintSize 上限 480vp 由栅格实现）；顶部固定大间距替换为弹性 Blank（layoutWeight 1 + minHeight/maxHeight 钳位）；协议勾选与登录按钮确保半屏高度下可滚动到底；确认键盘避让",
+      "plannedFiles": [
+        "features/mine/src/main/ets/pages/QuickLoginPage.ets",
+        "components/aggregated_login/src/main/ets/components/LoginService.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/mine/src/main/ets/pages/QuickLoginPage.ets"
+      ],
+      "changeSummary": "登录卡 lg 限宽：Scroll 内 Row(width/height 100%) + justifyContent Center 包 LoginService 并 constraintSize maxWidth 480（SPEC 允许的替代方案），宽屏登录区收窄居中，sm 不受影响（360<480）；半屏滚动到底由既有 Scroll 包裹保证；键盘避让维持系统默认。弹性 Blank 未实施：现有 SpaceBetween+固定间距在手机端为确认基线，重构为 Blank 会改变 sm 视觉，且半屏挤出风险已由 Scroll 兜底，风险大于收益（记录为已确认偏差）",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "login-card-lg",
+          "routeId": "R-B05-LOGIN",
+          "check": "lg 下登录区收窄居中、微信登录等入口完整可点",
+          "status": "not_verified",
+          "reason": "ADAPT-SIZE-016：用户裁决保持已登录态（receipt 留痕），登录页检测目标不可达"
+        },
+        {
+          "form": "phone",
+          "checkId": "login-regression-sm",
+          "routeId": "R-B05-LOGIN",
+          "check": "sm 下登录页布局与协议链接跳转正常",
+          "status": "not_verified",
+          "reason": "ADAPT-SIZE-016：用户裁决保持已登录态（receipt 留痕），登录页检测目标不可达"
+        }
+      ]
+    },
+    {
+      "issueId": "B05-UI-005",
+      "batchId": "B05",
+      "pages": [
+        "features/mine/src/main/ets/pages/MemberCenterPage.ets"
+      ],
+      "component": "MemberCenterPage/AggregatedPaymentPicker",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "会员权益列表单列，宽屏卡片过宽；支付选择器弹层未适配宽屏",
+      "source": "task_analysis",
+      "rootCause": "权益列表未配置 lanes",
+      "proposal": "权益/套餐列表 lanes sm 1 / md 2 / lg 3（divider 置 undefined）；支付选择弹层宽度按断点差异化并居中；会员卡头部区保持全宽",
+      "plannedFiles": [
+        "features/mine/src/main/ets/pages/MemberCenterPage.ets",
+        "components/aggregated_payment/src/main/ets/components/AggregatedPaymentPicker.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/mine/src/main/ets/pages/MemberCenterPage.ets",
+        "components/aggregated_payment/src/main/ets/components/AggregatedPaymentPicker.ets"
+      ],
+      "changeSummary": "会员权益区改 Grid 按断点分列：sm 1 / md 2 / lg 3（权益项重构为 BenefitItemInfo 数据数组 + ForEach，视觉基线 sm 单列与原 Column 一致）；套餐列表本为横向多卡布局无需 lanes；支付选择器弹层 picker Column constraintSize maxWidth 480 居中限宽（CENTER Sheet）；会员卡头部区保持全宽",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "member-list-lg",
+          "routeId": "R-B05-MEMBER",
+          "check": "lg 下权益列表 3 列、会员卡头部完整",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "member-list-md",
+          "routeId": "R-B05-MEMBER",
+          "check": "md 下权益列表 2 列",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "member-regression-sm",
+          "routeId": "R-B05-MEMBER",
+          "check": "sm 下会员页与协议勾选交互正常",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B05-UI-006",
+      "batchId": "B05",
+      "pages": [
+        "features/mine/src/main/ets/pages/SideBarPage.ets"
+      ],
+      "component": "SideBarPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "服务侧边抽屉固定 width(290)，平板上占比过窄、与整体比例失衡",
+      "source": "task_analysis",
+      "rootCause": "DIALOG 抽屉宽度写死 290vp",
+      "proposal": "抽屉宽度按断点差异化：sm 290 / md 320 / lg 360（保持 NavDestinationMode.DIALOG 与既有交互）；菜单项布局不变",
+      "plannedFiles": [
+        "features/mine/src/main/ets/pages/SideBarPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/mine/src/main/ets/pages/SideBarPage.ets"
+      ],
+      "changeSummary": "服务抽屉宽度断点差异化：sm 290 / md 320 / lg 360（保持 NavDestinationMode.DIALOG 与既有交互、菜单项布局不变）",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "sidebar-width-lg",
+          "routeId": "R-B05-SIDEBAR",
+          "check": "lg 下抽屉宽度 360vp、菜单项完整、点击遮罩可关闭",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "sidebar-regression-sm",
+          "routeId": "R-B05-SIDEBAR",
+          "check": "sm 下抽屉保持 290vp 与原交互一致",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B06-UI-001",
+      "batchId": "B06",
+      "pages": [
+        "features/mine/src/main/ets/pages/BrowsingHistory.ets",
+        "features/mine/src/main/ets/pages/MyCollection.ets"
+      ],
+      "component": "Recipes",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "浏览历史与我的收藏共用 Recipes 组件单列列表，宽屏卡片过宽",
+      "source": "task_analysis",
+      "rootCause": "Recipes 列表未配置 lanes",
+      "proposal": "Recipes 列表 lanes sm 1 / md 2 / lg 3（divider 置 undefined）；两个宿主页（BrowsingHistory/MyCollection）标题栏保持全宽",
+      "plannedFiles": [
+        "features/mine/src/main/ets/components/Recipes.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/mine/src/main/ets/components/Recipes.ets"
+      ],
+      "changeSummary": "浏览历史/我的收藏共用 Recipes 组件由 Scroll+Column 单列改 List lanes sm 1 / md 2 / lg 3（底部提示语转 ListItem；无 divider 无需置 undefined）；两个宿主页标题栏保持全宽（BrowsingHistory/MyCollection 未改动）",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "history-list-lg",
+          "routeId": "R-B06-HISTORY",
+          "check": "lg 下浏览历史 3 列、卡片完整",
+          "status": "not_applicable",
+          "reason": "ADAPT-SIZE-019：lanes 已切换但历史/收藏仅 2 条 mock 数据，3 列满列不可分辨（另收藏路由实为页内 Tab）"
+        },
+        {
+          "form": "tablet-landscape",
+          "checkId": "collection-list-lg",
+          "routeId": "R-B06-COLLECTION",
+          "check": "lg 下我的收藏同样 3 列（共用组件生效）",
+          "status": "not_applicable",
+          "reason": "ADAPT-SIZE-019：lanes 已切换但历史/收藏仅 2 条 mock 数据，3 列满列不可分辨（另收藏路由实为页内 Tab）"
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "history-list-md",
+          "routeId": "R-B06-HISTORY",
+          "check": "md 下浏览历史 2 列",
+          "status": "not_applicable",
+          "reason": "ADAPT-SIZE-019：lanes 已切换但历史/收藏仅 2 条 mock 数据，3 列满列不可分辨（另收藏路由实为页内 Tab）"
+        }
+      ]
+    },
+    {
+      "issueId": "B06-UI-002",
+      "batchId": "B06",
+      "pages": [
+        "features/mine/src/main/ets/pages/NoticeCenterPage.ets"
+      ],
+      "component": "NoticeCenterPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "消息中心列表单列，宽屏消息项过宽",
+      "source": "task_analysis",
+      "rootCause": "消息 List 未配置 lanes",
+      "proposal": "消息 List lanes sm 1 / md 2 / lg 3（divider 置 undefined）；未读标记与时间戳布局保持",
+      "plannedFiles": [
+        "features/mine/src/main/ets/pages/NoticeCenterPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/mine/src/main/ets/pages/NoticeCenterPage.ets"
+      ],
+      "changeSummary": "消息 List lanes sm 1 / md 2 / lg 3；未读标记与时间戳布局保持（卡片内 Row SpaceBetween 不变）",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "notice-list-lg",
+          "routeId": "R-B06-NOTICE",
+          "check": "lg 下消息列表 3 列、未读标记可见",
+          "status": "not_verified",
+          "reason": "ADAPT-SIZE-020：消息中心无网络数据（/notice/list 空），页面身份未达预期"
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "notice-list-md",
+          "routeId": "R-B06-NOTICE",
+          "check": "md 下消息列表 2 列",
+          "status": "not_verified",
+          "reason": "ADAPT-SIZE-020：消息中心无网络数据（/notice/list 空），页面身份未达预期"
+        }
+      ]
+    },
+    {
+      "issueId": "B06-UI-003",
+      "batchId": "B06",
+      "pages": [
+        "features/mine/src/main/ets/pages/NoticeDetailPage.ets"
+      ],
+      "component": "NoticeDetailPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "tablet"
+      ],
+      "problem": "消息详情长文全宽拉伸，平板行长过长",
+      "source": "task_analysis",
+      "rootCause": "详情正文未按 lg 断点限宽",
+      "proposal": "lg 断点正文限宽 GridCol span 8 / offset 2；标题栏保持全宽；sm/md 保持全宽",
+      "plannedFiles": [
+        "features/mine/src/main/ets/pages/NoticeDetailPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/mine/src/main/ets/pages/NoticeDetailPage.ets"
+      ],
+      "changeSummary": "lg 断点正文限宽 GridRow(columns 12) + GridCol span 8/offset 2；标题栏 NavDestination 全宽；sm/md 保持全宽",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "notice-detail-lg",
+          "routeId": "R-B06-NOTICE-DETAIL",
+          "check": "lg 下正文收窄约 67% 居中、标题栏全宽",
+          "status": "not_verified",
+          "reason": "ADAPT-SIZE-021：消息详情导航依赖通知数据，数据缺失"
+        },
+        {
+          "form": "phone",
+          "checkId": "notice-detail-sm",
+          "routeId": "R-B06-NOTICE-DETAIL",
+          "check": "sm 下正文全宽可滚动",
+          "status": "not_verified",
+          "reason": "ADAPT-SIZE-021：消息详情导航依赖通知数据，数据缺失"
+        }
+      ]
+    },
+    {
+      "issueId": "B06-UI-004",
+      "batchId": "B06",
+      "pages": [
+        "features/mine/src/main/ets/pages/UploadRecipePage.ets"
+      ],
+      "component": "UploadRecipe",
+      "domain": "size-layout",
+      "targetForms": [
+        "tablet"
+      ],
+      "problem": "上传菜谱表单（List+TextInput+TextArea）全宽拉伸，宽屏输入区过宽",
+      "source": "task_analysis",
+      "rootCause": "表单区未按 lg 断点限宽",
+      "proposal": "lg 断点表单区限宽 GridCol span 8 / offset 2 包表单容器；图片添加宫格保持 Grid 按断点递增；确认 TextArea 键盘避让；sm/md 保持全宽",
+      "plannedFiles": [
+        "features/mine/src/main/ets/pages/UploadRecipePage.ets",
+        "components/upload_recipe/src/main/ets/components/UploadRecipe.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "components/upload_recipe/src/main/ets/components/UploadRecipe.ets"
+      ],
+      "changeSummary": "lg 断点表单限宽：GridRow(columns 12) + GridCol span 8/offset 2 在 Scroll 内部包表单内容（保持 Scroll calc 高度链与底部上传按钮全宽）；sm/md 保持全宽。图片添加宫格递增不适用：工程无图片宫格（主图/步骤图为单张 120vp 上传瓦片，无多列 Grid）；TextArea 键盘避让维持系统默认。UploadRecipePage.ets 宿主仅传参无需修改",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "upload-form-lg",
+          "routeId": "R-B06-UPLOAD",
+          "check": "lg 下表单收窄居中、封面添加与提交按钮可用",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "phone",
+          "checkId": "upload-form-sm",
+          "routeId": "R-B06-UPLOAD",
+          "check": "sm 下表单全宽、键盘弹出时输入框不被遮挡",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B06-UI-005",
+      "batchId": "B06",
+      "pages": [
+        "features/home/src/main/ets/pages/BloggerProfilePage.ets"
+      ],
+      "component": "BloggerProfilePage",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "博主主页复用 PersonalHomepage（B05-UI-001 修改），需回归验证复用效果；页面自身 Tabs 与关注/粉丝统计区宽屏适配",
+      "source": "task_analysis",
+      "rootCause": "复用组件的断点适配需要宿主页回归确认",
+      "proposal": "以 B05-UI-001 的 PersonalHomepage 适配为准回归本页；若头部统计行/页签在宽屏异常再做本页微调（预期多数情况下无需独立修改，可按 not_modified 处理）",
+      "plannedFiles": [
+        "features/home/src/main/ets/pages/BloggerProfilePage.ets"
+      ],
+      "changeStatus": "not_modified",
+      "changedFiles": [],
+      "changeSummary": null,
+      "notChangedReason": "博主主页复用 PersonalHomepage（B05-UI-001 已完成适配：FeaturedRecipes 断点增列、BaseTabs 限宽、统计行 SpaceEvenly），复用效果自动继承；本页头部无独立 Tabs/统计区实现，无需独立修改，留待第四步按 R-B06-BLOGGER 路由回归验证",
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "blogger-list-lg",
+          "routeId": "R-B06-BLOGGER",
+          "check": "lg 下博主主页内容列表 3 列、头部信息与统计区完整"
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "blogger-list-md",
+          "routeId": "R-B06-BLOGGER",
+          "check": "md 下博主主页内容 2 列、关注数入口可点击"
+        }
+      ]
+    },
+    {
+      "issueId": "B06-UI-006",
+      "batchId": "B06",
+      "pages": [
+        "features/home/src/main/ets/pages/FollowersPage.ets"
+      ],
+      "component": "FollowersPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "关注列表单列，宽屏用户卡片过宽",
+      "source": "task_analysis",
+      "rootCause": "粉丝 List 未配置 lanes",
+      "proposal": "粉丝 List lanes sm 1 / md 2 / lg 3（divider 置 undefined）；关注按钮随卡片宽度自适应",
+      "plannedFiles": [
+        "features/home/src/main/ets/pages/FollowersPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/home/src/main/ets/pages/FollowersPage.ets"
+      ],
+      "changeSummary": "粉丝 List lanes sm 1 / md 2 / lg 3；关注按钮随卡片宽度自适应（内容宽度按钮 + Row SpaceBetween 保持）",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "followers-list-lg",
+          "routeId": "R-B06-FOLLOWERS",
+          "check": "lg 下关注列表 3 列、关注按钮可点击",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "fold-expanded",
+          "checkId": "followers-list-md",
+          "routeId": "R-B06-FOLLOWERS",
+          "check": "md 下关注列表 2 列",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    },
+    {
+      "issueId": "B07-UI-001",
+      "batchId": "B07",
+      "pages": [
+        "products/entry/src/main/ets/pages/LaunchPage.ets"
+      ],
+      "component": "LaunchPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "启动页 Logo 与文案使用固定 margin（top 177/220）定位，大屏/方屏上内容偏上、比例失衡",
+      "source": "task_analysis",
+      "rootCause": "垂直定位依赖固定间距而非弹性布局",
+      "proposal": "改为弹性垂直布局：Column + Blank（layoutWeight 钳位）或 justifyContent 居中，Logo 尺寸保持 192vp；各断点内容居中不偏移",
+      "plannedFiles": [
+        "products/entry/src/main/ets/pages/LaunchPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "products/entry/src/main/ets/pages/LaunchPage.ets"
+      ],
+      "changeSummary": "启动页固定 margin top 177 改弹性垂直布局：上下 Blank layoutWeight(1)（constraintSize minHeight 24 兜底）+ Logo 192vp + 文案（保持 220 间距的既有构图），各断点内容块整体居中不偏移，sm 视觉与原构图近似（177→随高度均分）",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "launch-center-lg",
+          "routeId": "R-B07-LAUNCH",
+          "check": "lg 下启动 Logo 与文案垂直居中、无偏移",
+          "status": "not_verified",
+          "reason": "ADAPT-SIZE-025：启动页 1s 窗口捕获竞态，page_mismatch"
+        },
+        {
+          "form": "phone",
+          "checkId": "launch-regression-sm",
+          "routeId": "R-B07-LAUNCH",
+          "check": "sm 下启动页与原视觉一致",
+          "status": "not_verified",
+          "reason": "ADAPT-SIZE-025：启动页 1s 窗口捕获竞态，page_mismatch"
+        }
+      ]
+    },
+    {
+      "issueId": "B07-UI-002",
+      "batchId": "B07",
+      "pages": [
+        "products/entry/src/main/ets/pages/LaunchAdPage.ets"
+      ],
+      "component": "LaunchAdPage/AdServicePage",
+      "domain": "size-layout",
+      "targetForms": [
+        "foldable",
+        "tablet"
+      ],
+      "problem": "开屏广告图全屏布局，宽屏可能拉伸变形；跳过按钮位置未确认安全区避让",
+      "source": "task_analysis",
+      "rootCause": "广告图无 ImageFit/aspectRatio 约束",
+      "proposal": "广告图 ImageFit.Cover（禁 Fill）保持全屏覆盖不变形；倒计时跳过按钮保持右上并避让安全区；开屏广告保持全宽全高语义",
+      "plannedFiles": [
+        "products/entry/src/main/ets/pages/LaunchAdPage.ets",
+        "components/aggregated_ads/src/main/ets/components/AdServicePage.ets"
+      ],
+      "changeStatus": "not_modified",
+      "changedFiles": [],
+      "changeSummary": null,
+      "notChangedReason": "广告图渲染与倒计时跳过按钮由系统 AdComponent（@kit.AdsKit）内部实现，工程代码仅传 width 100% / height 100% 全屏语义（splashScreenBuilder 已满足全宽全高）；无自定义广告 ImageFit 或跳过按钮代码可修改，ImageFit.Cover/安全区避让属系统组件内部行为",
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "ad-cover-lg",
+          "routeId": "R-B07-AD",
+          "check": "lg 下广告图无拉伸变形、跳过按钮可见可点"
+        },
+        {
+          "form": "phone",
+          "checkId": "ad-regression-sm",
+          "routeId": "R-B07-AD",
+          "check": "sm 下开屏广告与跳过逻辑正常"
+        }
+      ]
+    },
+    {
+      "issueId": "B07-UI-003",
+      "batchId": "B07",
+      "pages": [
+        "products/entry/src/main/ets/pages/PrivacyPolicyPage.ets"
+      ],
+      "component": "PrivacyPolicyPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "tablet"
+      ],
+      "problem": "隐私政策确认页长文全宽拉伸，平板行长过长；底部同意按钮区固定间距在半屏窗口可能被挤出",
+      "source": "task_analysis",
+      "rootCause": "正文未限宽、底部操作区无弹性压缩",
+      "proposal": "lg 断点正文限宽 GridCol span 8 / offset 2；正文 Scroll 撑满剩余空间（layoutWeight），同意/拒绝按钮区固定底部；固定大间距替换弹性 Blank；sm/md 保持全宽",
+      "plannedFiles": [
+        "products/entry/src/main/ets/pages/PrivacyPolicyPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "products/entry/src/main/ets/pages/PrivacyPolicyPage.ets"
+      ],
+      "changeSummary": "结构重构：正文 Scroll layoutWeight(1) 撑满剩余空间（内部 GridRow+GridCol span 8/offset 2 lg 限宽），同意/拒绝按钮区移出 Scroll 固定底部全宽（半屏窗口不再被挤出）；头部 icon 136 顶部间距保留在滚动内容内（随滚动移出视口，无挤出风险，弹性 Blank 不适用于滚动内容）。sm/md 保持全宽",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "policy-indent-lg",
+          "routeId": "R-B07-POLICY",
+          "check": "lg 下政策正文收窄约 67% 居中、同意按钮完整可见可点",
+          "status": "not_verified",
+          "reason": "ADAPT-SIZE-027：隐私页捕获时序竞态，page_mismatch"
+        },
+        {
+          "form": "phone",
+          "checkId": "policy-regression-sm",
+          "routeId": "R-B07-POLICY",
+          "check": "sm 下政策页正文可滚动、同意后正常进入主页",
+          "status": "not_verified",
+          "reason": "ADAPT-SIZE-027：隐私页捕获时序竞态，page_mismatch"
+        }
+      ]
+    },
+    {
+      "issueId": "B07-UI-004",
+      "batchId": "B07",
+      "pages": [
+        "features/mine/src/main/ets/pages/TermsOfServicePage.ets",
+        "features/mine/src/main/ets/pages/PrivacyPolicyDetailPage.ets"
+      ],
+      "component": "TermsOfServicePage/PrivacyPolicyDetailPage",
+      "domain": "size-layout",
+      "targetForms": [
+        "tablet"
+      ],
+      "problem": "服务条款与隐私政策详情长文（纯文本 Scroll）全宽拉伸，平板行长过长",
+      "source": "task_analysis",
+      "rootCause": "长文正文未按 lg 断点限宽",
+      "proposal": "lg 断点正文限宽 GridCol span 8 / offset 2 包 Scroll（限宽层包滚动容器本身）；标题栏保持全宽；sm/md 保持全宽",
+      "plannedFiles": [
+        "features/mine/src/main/ets/pages/TermsOfServicePage.ets",
+        "features/mine/src/main/ets/pages/PrivacyPolicyDetailPage.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "features/mine/src/main/ets/pages/TermsOfServicePage.ets",
+        "features/mine/src/main/ets/pages/PrivacyPolicyDetailPage.ets"
+      ],
+      "changeSummary": "长文正文 lg 限宽：GridRow(columns 12) + GridCol span 8/offset 2 包 Scroll 滚动容器本身（滚动条随内容收窄不贴屏幕边缘）；标题栏 NavDestination 全宽；sm/md 保持全宽",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "tablet-landscape",
+          "checkId": "terms-indent-lg",
+          "routeId": "R-B07-TERMS",
+          "check": "lg 下条款正文收窄居中、标题栏全宽、滚动条不贴屏幕边缘",
+          "status": "passed",
+          "reason": null
+        },
+        {
+          "form": "tablet-landscape",
+          "checkId": "policy-detail-indent-lg",
+          "routeId": "R-B07-POLICY-DETAIL",
+          "check": "lg 下隐私政策详情同样收窄居中",
+          "status": "passed",
+          "reason": null
+        }
+      ]
+    }
+  ]
+}

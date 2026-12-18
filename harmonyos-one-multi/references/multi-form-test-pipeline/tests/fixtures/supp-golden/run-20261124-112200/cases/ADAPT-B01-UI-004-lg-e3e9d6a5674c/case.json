@@ -1,0 +1,62 @@
+{
+  "id": "ADAPT-B01-UI-004-lg-e3e9d6a5674c",
+  "caseId": "ADAPT-B01-UI-004-lg-e3e9d6a5674c",
+  "category": "adapt",
+  "issueId": "B01-UI-004",
+  "routeId": "R-B01-CATEGORY",
+  "checkId": "category-grid-lg-4col",
+  "page": "entry/src/main/ets/components/CategoryPage.ets",
+  "pageIdentity": {
+    "sourcePath": "entry/src/main/ets/components/CategoryPage.ets",
+    "state": ""
+  },
+  "title": "B01-UI-004 · LG",
+  "app_package": "com.example.shoptest",
+  "sourceTargetForms": [
+    "tablet"
+  ],
+  "expected_result": "平板横屏分类页商品区为 4 列栅格，分类侧栏宽度正常",
+  "steps": [],
+  "coverageTargetIds": [
+    "v1-lg"
+  ],
+  "verifyStates": [
+    {
+      "id": "state-1",
+      "breakpoint": "lg",
+      "entryTiming": "on_page",
+      "coverageTargetIds": [
+        "v1-lg"
+      ],
+      "orientation": "landscape"
+    }
+  ],
+  "evidence_schema": "ux-judge.evidence/v1",
+  "capturePoints": [
+    {
+      "id": "observations",
+      "description": "目标页面完成必要操作后的实际画面"
+    }
+  ],
+  "detectionItems": [
+    {
+      "itemId": "adapt-b89f175bbdec",
+      "name": "category-grid-lg-4col",
+      "prompt": "平板横屏分类页商品区为 4 列栅格，分类侧栏宽度正常",
+      "evidence": {
+        "observations": [
+          "observations"
+        ]
+      }
+    }
+  ],
+  "test_steps": [
+    "自主到达目标页面并完成检查所需操作",
+    "在目标断点采集截图和布局树"
+  ],
+  "executionBinding": {
+    "status": "unavailable",
+    "reason": "无满足断点及明确设备/形态约束的授权设备"
+  },
+  "deviceState": {}
+}

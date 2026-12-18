@@ -1,0 +1,7 @@
+interface:
+  display_name: "HarmonyOS Migration Playbook"
+  short_description: "复用经验证的鸿蒙迁移诊断与测试经验"
+  default_prompt: "Use $harmonyos-migration-playbook to diagnose this migration issue and verify that the historical lesson applies here."
+
+policy:
+  allow_implicit_invocation: true

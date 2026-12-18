@@ -1,0 +1,62 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\ADAPT-B01-UI-003-sm-705bd7190d90",
+  "execution_status": "executed",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 0,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 9714,
+    "completion_tokens": 623,
+    "total_tokens": 10337
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "金刚区4个入口（新品首发、限时秒杀、品牌好店、领券中心）在布局树中宽度均为252px（289-37, 541-289, 792-540, 1044-792），差值0px满足等宽容差（≤2px），且横向铺满容器[37,1043]（总宽1006px，4×252=1008px，误差2px为取整噪声），视觉呈现与适配前一致。",
+      "checks": [
+        {
+          "intent": "金刚区包含4个入口",
+          "verdict": "pass",
+          "evidence": "布局树 ListItem[37,945][1043,1188] 下 Row 包含4个 Column 子节点：Col1[37,963][289,1170](新品首发), Col2[289,963][541,1170](限时秒杀), Col3[540,963][792,1170](品牌好店), Col4[792,963][1044,1170](领券中心)，截图可见4个圆形图标及对应文字标签。"
+        },
+        {
+          "intent": "4个入口等分宽度",
+          "verdict": "pass",
+          "evidence": "布局树 bounds 计算各入口宽度：W1=289-37=252px, W2=541-289=252px, W3=792-540=252px, W4=1044-792=252px。最大宽度差 0px ≤ max(252*2%, 2px)=5.04px，满足等宽判据。"
+        },
+        {
+          "intent": "金刚区满宽显示（与适配前一致）",
+          "verdict": "pass",
+          "evidence": "金刚区容器 Row bounds [37,945][1043,1188] 宽度 1006px，占屏幕宽度 1080px 的 93.1%。左右边距各 37px（约 11.8vp），符合移动端常规内容边距规范，且4个入口紧密排列无额外间隙，视觉上铺满内容区域，与截图观察一致。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "item_id": "adapt-05933ccb8c2d",
+      "item_name": "kingkong-sm-baseline",
+      "model": "qwen3.8-max",
+      "latency_ms": 14475,
+      "tokens": {
+        "prompt_tokens": 9714,
+        "completion_tokens": 623,
+        "total_tokens": 10337
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/observations.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "ADAPT-B01-UI-003-sm-705bd7190d90",
+  "judgment_status": "completed"
+}

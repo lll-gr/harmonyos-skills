@@ -1,0 +1,68 @@
+{
+  "page": "entry/src/main/ets/components/CategoryPage.ets",
+  "pageIdentity": {
+    "sourcePath": "entry/src/main/ets/components/CategoryPage.ets",
+    "state": ""
+  },
+  "device_sn": "127.0.0.1:5555",
+  "app_package": "com.example.shoptest",
+  "form": "foldable",
+  "id": "HEALTH-15a812c2d9968b8d",
+  "caseId": "HEALTH-15a812c2d9968b8d",
+  "category": "ux-health",
+  "title": "UX检测 · entry/src/main/ets/components/CategoryPage.ets",
+  "evidence_schema": "ux-judge.evidence/v1",
+  "capturePoints": [
+    {
+      "id": "c-4df91469737d42d3-0",
+      "description": "复用适配内容已标注场景的实际采证"
+    }
+  ],
+  "detectionItems": [
+    {
+      "itemId": "UX-H-01",
+      "evidence": {
+        "page_top": [
+          "c-4df91469737d42d3-0"
+        ]
+      }
+    },
+    {
+      "itemId": "UX-H-03",
+      "evidence": {
+        "page_views": [
+          "c-4df91469737d42d3-0"
+        ]
+      }
+    },
+    {
+      "itemId": "UX-H-06",
+      "evidence": {
+        "page_views": [
+          "c-4df91469737d42d3-0"
+        ]
+      }
+    }
+  ],
+  "supplementaryHealth": {
+    "schema": "onemulti.supplementary-health/v1",
+    "healthItemIds": [
+      "UX-H-01",
+      "UX-H-03",
+      "UX-H-06"
+    ],
+    "excluded": {
+      "UX-H-02": "已有证据不足：before_scroll, after_scroll",
+      "UX-H-04": "已有证据不足：before_keyboard, keyboard_shown",
+      "UX-H-05": "已有证据不足：popup_open"
+    },
+    "independent": true
+  },
+  "healthEvidenceSet": {
+    "schema": "onemulti.health-evidence/v1",
+    "fingerprint": "15a812c2d9968b8dd3bb3bff3ba2e162042e665a530d66d930c6e5d698ff2270",
+    "sourceCaseIds": [
+      "ADAPT-B01-UI-004-sm-3f26bd7a14d3"
+    ]
+  }
+}

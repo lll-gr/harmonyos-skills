@@ -1,0 +1,62 @@
+{
+  "id": "ADAPT-B01-UI-002-lg-f2d8a666a7bd",
+  "caseId": "ADAPT-B01-UI-002-lg-f2d8a666a7bd",
+  "category": "adapt",
+  "issueId": "B01-UI-002",
+  "routeId": "R-B01-HOME",
+  "checkId": "banner-lg-3items",
+  "page": "entry/src/main/ets/components/HomePage.ets",
+  "pageIdentity": {
+    "sourcePath": "entry/src/main/ets/components/HomePage.ets",
+    "state": ""
+  },
+  "title": "B01-UI-002 · LG",
+  "app_package": "com.example.shoptest",
+  "sourceTargetForms": [
+    "tablet"
+  ],
+  "expected_result": "平板横屏下 Banner 同屏可见 3 张，指示器已关闭，图间有间距",
+  "steps": [],
+  "coverageTargetIds": [
+    "v1-lg"
+  ],
+  "verifyStates": [
+    {
+      "id": "state-1",
+      "breakpoint": "lg",
+      "entryTiming": "on_page",
+      "coverageTargetIds": [
+        "v1-lg"
+      ],
+      "orientation": "landscape"
+    }
+  ],
+  "evidence_schema": "ux-judge.evidence/v1",
+  "capturePoints": [
+    {
+      "id": "observations",
+      "description": "目标页面完成必要操作后的实际画面"
+    }
+  ],
+  "detectionItems": [
+    {
+      "itemId": "adapt-5a850d4d35e6",
+      "name": "banner-lg-3items",
+      "prompt": "平板横屏下 Banner 同屏可见 3 张，指示器已关闭，图间有间距",
+      "evidence": {
+        "observations": [
+          "observations"
+        ]
+      }
+    }
+  ],
+  "test_steps": [
+    "自主到达目标页面并完成检查所需操作",
+    "在目标断点采集截图和布局树"
+  ],
+  "executionBinding": {
+    "status": "unavailable",
+    "reason": "无满足断点及明确设备/形态约束的授权设备"
+  },
+  "deviceState": {}
+}

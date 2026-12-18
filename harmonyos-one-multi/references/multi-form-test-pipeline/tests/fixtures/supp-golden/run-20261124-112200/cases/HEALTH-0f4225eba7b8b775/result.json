@@ -1,0 +1,150 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\HEALTH-0f4225eba7b8b775",
+  "execution_status": "executed",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 1,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 36411,
+    "completion_tokens": 2230,
+    "total_tokens": 38641
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "屏宽1080px(345.6vp)属sm档，主容器List bounds [0,414][1080,2182]全宽铺满，内部可交互内容(GridCol/Column)左右留白各37px(3.43%)，差值0%对称，均≤sm档5%阈值，无异常留白。",
+      "checks": [
+        {
+          "intent": "断点档与定档依据",
+          "verdict": "pass",
+          "evidence": "display_width=1080px, density=500 → vp宽 = 1080 / (500/160) = 345.6vp。345.6vp ∈ [320, 600)vp，定档为 sm。"
+        },
+        {
+          "intent": "容器 bounds 与左右留白量化",
+          "verdict": "pass",
+          "evidence": "主功能容器 List bounds=[0,414][1080,2182]，宽度1080px占满屏宽。扣除可交互带后量取内容留白：GridRow内左侧GridCol bounds=[37,1322][524,2182]，左缘x=37；右侧GridCol bounds=[556,1322][1043,2182]，右缘x=1043。左留白 = 37 - 0 = 37px (37/1080 ≈ 3.43%)；右留白 = 1080 - 1043 = 37px (37/1080 ≈ 3.43%)。Banner Swiper bounds=[37,445][1043,914]与商品卡片留白一致。"
+        },
+        {
+          "intent": "对称性与阈值判定",
+          "verdict": "pass",
+          "evidence": "左右留白差 |37 - 37| = 0px，占比 0% ≤ 3% 屏宽，判定为居中/对称。适用 sm 档阈值（两侧各 ≤ 5%）：实测 3.43% ≤ 5%，符合 pass 标准。"
+        },
+        {
+          "intent": "大屏分屏例外条件检查",
+          "verdict": "skip",
+          "evidence": "设备形态为直板竖屏(portrait)，非大屏横屏分屏场景，不适用分屏例外规则。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "audit_warning": "generic-reason",
+      "item_id": "UX-H-01",
+      "item_name": "页面留白检查",
+      "model": "qwen3.8-max",
+      "latency_ms": 13948,
+      "tokens": {
+        "prompt_tokens": 11373,
+        "completion_tokens": 638,
+        "total_tokens": 12011
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-8b0a69a2af6723b7-0.jpeg"
+      ]
+    },
+    {
+      "verdict": "pass",
+      "reason": "页面文字字号最小有效样本容器高度 H=40px（副标题/销量文本），高于下限 25px；轮播海报图命中 A 类分支②豁免高度，商品卡片图高度 469px 占屏高 19.2% 未超 50%；布局排版正常无错乱。",
+      "checks": [
+        {
+          "intent": "可读文字字号不低于官方下限 8vp[≈25px@density500]",
+          "verdict": "pass",
+          "evidence": "剔除截断嫌疑样本（'为你推荐' H=66px、'更多好物 >' H=44px 位于滚动容器边缘）后，有效样本枚举：1.'好物优选 · 品质保障' bounds=[719,173][1030,213] H=40px; 2.'搜索商品，发现好物' bounds=[391,296][757,344] H=48px; 3.'新品首发' bounds=[88,1126][238,1170] H=44px; 4.'2K曲面屏...' bounds=[68,1943][493,1983] H=40px; 5.'已售1.2万' bounds=[68,2100][219,2140] H=40px; 6.'¥4599' bounds=[246,2024][344,2064] H=40px。全部有效样本 H ≥ 40px > 25px 阈值，B 指标通过。"
+        },
+        {
+          "intent": "内容图片高度不超过屏幕高度的 50%",
+          "verdict": "pass",
+          "evidence": "1. 顶部轮播图 Image bounds=[37,445][1043,914] 高度 469px，位于 Swiper 组件内且截图含指示点，内容为 'NEW PHONE LAUNCH' 营销海报，命中决策表 A 类分支②（轮播海报），豁免高度限制。2. 商品卡片图 Image bounds=[37,1322][524,1791] 高度 469px，屏高 2444px，占比 469/2444 ≈ 19.2% < 50%，未超标。"
+        },
+        {
+          "intent": "页面布局不存在压缩、错乱、排版等异常",
+          "verdict": "pass",
+          "evidence": "截图视觉分析：顶部导航栏、搜索框、轮播图、功能入口（新/秒/牌/券）、推荐列表双列布局排列整齐，间距均匀。底部 TabBar 悬浮于内容之上，属正常设计。未发现元素重叠、越界或文字挤压裁切（滚动容器内底部卡片截断属排除项⑥）。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "item_id": "UX-H-03",
+      "item_name": "大图小字、页面布局问题",
+      "model": "qwen3.8-max",
+      "latency_ms": 14467,
+      "tokens": {
+        "prompt_tokens": 13930,
+        "completion_tokens": 725,
+        "total_tokens": 14655
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-8b0a69a2af6723b7-0.jpeg"
+      ]
+    },
+    {
+      "verdict": "pass",
+      "reason": "单帧截图+DOM存在垂直滚动容器(List bounds=[0,414][1080,2182])，顶部状态栏区域(y<122)无业务内容侵入(首行内容y=152)，底部TabBar(y=2182起)与滚动内容区(y截止2182)边界清晰无重叠，商品卡片底部截断属滚动容器内正常现象，按pass处理。",
+      "checks": [
+        {
+          "intent": "顶部遮挡：页面内容是否侵入状态栏或与状态栏图标垂直重叠",
+          "verdict": "pass",
+          "evidence": "状态栏区域bounds=[0,0][1080,121]，页面首个业务元素'优选商城'Text bounds=[50,152][325,233]，y=152>121，未侵入状态栏；截图中状态栏图标(readTest/11:35/信号/电池)清晰可辨，橙色头部背景从y=122开始，未覆盖状态栏区域"
+        },
+        {
+          "intent": "页面内遮挡：控件互相压盖、文字被裁切、图标文字错位重叠",
+          "verdict": "pass",
+          "evidence": "四个功能入口(新/秒/牌/券)水平分布bounds分别为[37,963][289,1170]、[289,963][541,1170]、[540,963][792,1170]、[792,963][1044,1170]，相邻间距≥0px无交集；商品卡片两列GridCol bounds=[37,1322][524,2182]与[556,1322][1043,2182]，间距32px无重叠；截图中各文字标签完整显示无裁切"
+        },
+        {
+          "intent": "边缘裁切：左右/底部屏幕边缘截断内容",
+          "verdict": "pass",
+          "evidence": "单帧+垂直滚动容器List bounds=[0,414][1080,2182]，商品卡片底部(已售1.2万/+按钮Row bounds=[68,2082][493,2157])在可视区下边缘附近被截断属滚动容器内正常滚动位置现象，按pass处理；左右边缘：内容区x范围[37,1043]，两侧留白37px对称，无内容被左右边缘截断"
+        },
+        {
+          "intent": "底部遮挡：底部TabBar/系统导航是否遮挡页面内容",
+          "verdict": "pass",
+          "evidence": "TabBar bounds=[0,2182][1080,2357]，滚动内容List bounds=[0,414][1080,2182]，两者y边界恰好在2182处衔接无重叠；截图中TabBar(首页/商品/购物车/我的)完整显示，上方商品卡片内容在TabBar之上可见，底部手势条区域(y>2357)为系统区域无业务内容"
+        },
+        {
+          "intent": "悬浮元素豁免检查：是否存在悬浮元素遮挡固定交互控件",
+          "verdict": "pass",
+          "evidence": "截图中未发现FAB/回到顶部/客服悬浮球等悬浮元素，DOM树中亦无floating/overlay类型节点，无悬浮遮挡风险"
+        }
+      ],
+      "issues": [],
+      "confidence": 0.95,
+      "item_id": "UX-H-06",
+      "item_name": "页面重叠&遮挡问题",
+      "model": "qwen3.8-max",
+      "latency_ms": 17601,
+      "tokens": {
+        "prompt_tokens": 11108,
+        "completion_tokens": 867,
+        "total_tokens": 11975
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-8b0a69a2af6723b7-0.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "HEALTH-0f4225eba7b8b775",
+  "judgment_status": "completed"
+}

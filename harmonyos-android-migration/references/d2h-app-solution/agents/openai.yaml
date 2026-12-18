@@ -1,0 +1,4 @@
+interface:
+  display_name: "应用功能清单提取"
+  short_description: "生成带开发标记、技术分析和源码证据的 inventory.json"
+  default_prompt: "使用 $d2h-app-solution 分析这些应用代码仓，仅生成 inventory.json；清单需包含是否开发标记、版本阶段、技术栈、SDK/SO 依赖、Android 权限、实现状态、置信度和源码证据。"

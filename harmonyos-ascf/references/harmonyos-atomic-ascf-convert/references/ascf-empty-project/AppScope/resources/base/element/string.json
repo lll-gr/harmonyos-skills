@@ -1,0 +1,15 @@
+{
+  "string": [
+    {
+      "name": "app_name",
+      "value": "MyApplication"
+    },
+    {
+      "name": "empty",
+      "value": "",
+      "attr": {
+        "priority": "LT"
+      }
+    }
+  ]
+}

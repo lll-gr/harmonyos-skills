@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "node": { "minimum": "22.5.0", "maximumExclusive": "25.0.0" },
+  "tools": {
+    "appgraph": {
+      "package": "@harmonyos-arkts/appgraph",
+      "version": "0.0.11",
+      "capabilities": { "build-android": ["build", "--help"], "spec-analysis": ["spec-analysis", "--help"] }
+    },
+    "droid2hmos": {
+      "package": "@harmonyos-arkts/droid2hmos",
+      "version": "0.0.17",
+      "capabilities": { "analyze-android": ["--help"], "preflight": ["--help"], "status": ["--help"] }
+    }
+  }
+}

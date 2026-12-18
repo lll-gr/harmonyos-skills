@@ -1,0 +1,39 @@
+{
+  "issues": 29,
+  "verifications": 68,
+  "cases": 68,
+  "breakpoints": {
+    "md": 16,
+    "lg": 31,
+    "sm": 21
+  },
+  "routeCaseCounts": {
+    "R-B01-MAIN": 5,
+    "R-B02-HOME": 8,
+    "R-B02-SEARCH": 3,
+    "R-B03-BASKET": 3,
+    "R-B03-CLASS": 3,
+    "R-B03-DISHES": 3,
+    "R-B04-CALORIES": 3,
+    "R-B04-DIET": 2,
+    "R-B04-FOOD": 3,
+    "R-B05-LOGIN": 2,
+    "R-B05-MEMBER": 3,
+    "R-B05-MINE": 3,
+    "R-B05-PERSONAL": 2,
+    "R-B05-SETTINGS": 2,
+    "R-B05-SIDEBAR": 2,
+    "R-B06-BLOGGER": 2,
+    "R-B06-COLLECTION": 1,
+    "R-B06-FOLLOWERS": 2,
+    "R-B06-HISTORY": 2,
+    "R-B06-NOTICE": 2,
+    "R-B06-NOTICE-DETAIL": 2,
+    "R-B06-UPLOAD": 2,
+    "R-B07-AD": 2,
+    "R-B07-LAUNCH": 2,
+    "R-B07-POLICY": 2,
+    "R-B07-POLICY-DETAIL": 1,
+    "R-B07-TERMS": 1
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "modelVersion": "26.0.0",
+  "description": "FFmpeg so verify",
+  "dependencies": {
+    "@sj/ffmpeg": "^2.0.2"
+  },
+  "devDependencies": {},
+  "dynamicDependencies": {}
+}

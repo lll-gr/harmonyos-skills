@@ -1,0 +1,4 @@
+interface:
+  display_name: "页面轮次与增量 Spec 规划"
+  short_description: "围绕目标组织页面轮次、同页开发批次、依赖和测试计划"
+  default_prompt: "Use $d2h-spec-plan to read the feature plan and source evidence, then author or revise a reviewable v2 wave plan, preserving user choices and completed scope. Return fixed IDs, dependencies and acceptance outlines; do not write detailed spec.md."

@@ -1,0 +1,150 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\HEALTH-6d2931d9c9b98677",
+  "execution_status": "executed",
+  "total": 3,
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 1,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 42283,
+    "completion_tokens": 2406,
+    "total_tokens": 44689
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "屏宽2210px(707vp)属md档，主内容容器(List/GridRow)左右留白各37px(1.67%)，差值0px完全对称，远小于md档10%阈值，布局正常。",
+      "checks": [
+        {
+          "intent": "断点档与定档依据（屏宽/density/vp 链）",
+          "verdict": "pass",
+          "evidence": "display_width=2210px, density=500; vp宽 = 2210 / (500/160) = 707.2vp; 对照断点阈值 [600, 840)vp，定档为 md 档。"
+        },
+        {
+          "intent": "容器 bounds 与左右留白 px/%、左右差与对称性结论",
+          "verdict": "pass",
+          "evidence": "主内容容器为 List(bounds [0,414][2210,2154]) 及其子项 GridRow(bounds [37,1322][2173,2154])。以实际内容承载边界计算：左缘 x=37px，右缘 x=2173px。左留白 = 37 - 0 = 37px (占比 37/2210 ≈ 1.67%)；右留白 = 2210 - 2173 = 37px (占比 37/2210 ≈ 1.67%)。左右差 |37 - 37| = 0px (0%)，≤ 3% 屏宽，判定为居中/对称。"
+        },
+        {
+          "intent": "适用档位阈值判定",
+          "verdict": "pass",
+          "evidence": "当前为 md 档，阈值要求两侧各 ≤ 10%。实测左留白 1.67% ≤ 10%，右留白 1.67% ≤ 10%，且对称性满足，符合 pass 标准。"
+        },
+        {
+          "intent": "大屏分屏例外条件检查",
+          "verdict": "skip",
+          "evidence": "设备形态为折叠屏展开竖屏(portrait)，非横屏分屏场景，不适用大屏分屏例外规则。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "audit_warning": "generic-reason",
+      "item_id": "UX-H-01",
+      "item_name": "页面留白检查",
+      "model": "qwen3.8-max",
+      "latency_ms": 13278,
+      "tokens": {
+        "prompt_tokens": 13330,
+        "completion_tokens": 588,
+        "total_tokens": 13918
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-69494e32a13f3ee1-0.jpeg"
+      ]
+    },
+    {
+      "verdict": "pass",
+      "reason": "页面文字字号最小有效样本容器高度 H=40px（如'2K曲面屏...'），高于下限 25px；轮播海报图高度 469px 占屏高 19.4%（<50%），且命中 A 类分支②豁免；商品卡片图高度 469px 占屏高 19.4%（<50%）；布局无压缩错乱。",
+      "checks": [
+        {
+          "intent": "可读文字字号不低于官方下限（≥8vp[≈25px@density500]）",
+          "verdict": "pass",
+          "evidence": "剔除截断嫌疑样本（'更多好物 >' H=44px, '为你推荐' H=66px）后，枚举有效样本容器高度 H：'好物优选 · 品质保障' H=40px, '搜索商品，发现好物' H=48px, '轻薄笔记本 直降700元' H=55px, '每日坚果 第二件半价' H=55px, '新品首发' H=44px, '限时秒杀' H=44px, '品牌好店' H=44px, '领券中心' H=44px, '旗舰智能手机 Pro 5G 12GB+512GB' H=102px(双行), '2K曲面屏 · 骁龙旗舰芯片 · 100W快充' H=40px, '¥3999' H=62px, '¥4599' H=40px, '已售1.2万' H=40px, '真无线降噪耳机 主动降噪版' H=51px, '48dB深度降噪 · 40小时续航' H=40px, '¥299' H=62px, '¥499' H=40px, '已售3.5万' H=40px, '轻薄笔记本电脑 14英寸 16G+1T' H=51px, '高色域屏 · 长续航 · 金属机身' H=40px, '¥4299' H=62px, '¥4999' H=40px, '已售5200' H=40px。最小有效 H=40px ≥ 25px，全部达标。"
+        },
+        {
+          "intent": "内容图片（含轮播图）高度不超过屏幕高度的 50%",
+          "verdict": "pass",
+          "evidence": "1. 顶部轮播图 Image bounds=[112,445][1086,914]，高度 469px，屏高 2416px，占比 19.4% < 50%；且位于 Swiper 内，截图目视为营销海报（LAPTOP SALE/NUTS DAY），命中决策表 A 类分支②（轮播海报），豁免高度限制。2. 商品卡片图 Image bounds=[37,1322][728,1791] 等，高度 469px，占比 19.4% < 50%，未超标。"
+        },
+        {
+          "intent": "页面布局不存在压缩、错乱、排版等异常",
+          "verdict": "pass",
+          "evidence": "截图显示页面结构清晰：顶部导航栏、搜索框、轮播图、功能入口（4列图标）、推荐标题、商品列表（3列网格）排列整齐。商品卡片图文对齐，价格与销量信息布局正常。底部 TabBar 悬浮于内容之上，属正常设计。未发现元素重叠、越界或异常留白。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "item_id": "UX-H-03",
+      "item_name": "大图小字、页面布局问题",
+      "model": "qwen3.8-max",
+      "latency_ms": 30760,
+      "tokens": {
+        "prompt_tokens": 15888,
+        "completion_tokens": 892,
+        "total_tokens": 16780
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-69494e32a13f3ee1-0.jpeg"
+      ]
+    },
+    {
+      "verdict": "pass",
+      "reason": "单帧截图+DOM存在垂直滚动容器(List bounds=[0,414][2210,2154])，顶部状态栏区域(y=0~121)无业务内容侵入(页面内容起始y=122)，中间控件无互相压盖，底部商品卡片在y=2154处被TabBar截断属滚动容器内内容正常截断(按pass处理)，TabBar自身完整显示无缺角。",
+      "checks": [
+        {
+          "intent": "顶部遮挡：页面内容是否侵入状态栏",
+          "verdict": "pass",
+          "evidence": "状态栏bounds=[0,0][2210,121]，页面首个业务元素'优选商城'Text bounds=[50,152][325,233]，y=152>121，无垂直重叠；截图中状态栏图标(时间11:35、信号、电量100)清晰可辨，橙色头部背景未侵入状态栏区域"
+        },
+        {
+          "intent": "页面内遮挡：同视口控件是否互相压盖/文字裁切",
+          "verdict": "pass",
+          "evidence": "四个功能入口(新品首发bounds=[355,963][730,1170]、限时秒杀[730,963][1105,1170]、品牌好店[1105,963][1480,1170]、领券中心[1480,963][1855,1170])水平相邻无像素交集(间距=0但边界不重叠)；Banner Swiper内两张卡片[112,445][1086,914]与[1124,445][2098,914]水平间隔38px无重叠；商品三列GridCol x范围[37,728]/[759,1451]/[1482,2173]无水平交集"
+        },
+        {
+          "intent": "边缘裁切：左右/底部屏幕边缘是否截断固定内容",
+          "verdict": "pass",
+          "evidence": "Banner轮播左右边缘露出相邻卡片片段(Stack bounds=[37,445][75,914]和[2136,445][2173,914])属于水平滚动容器(Swiper bounds=[37,445][2173,914])内内容的正常左右截断，单帧+水平滚动容器按pass处理；底部TabBar bounds=[0,2154][2210,2329]四个标签文字完整可见无缺角"
+        },
+        {
+          "intent": "底部遮挡：底部TabBar是否遮挡页面内容",
+          "verdict": "pass",
+          "evidence": "TabBar bounds=[0,2154][2210,2329]，商品GridRow bounds=[37,1322][2173,2154]下边界恰好=2154=TabBar上边界，无像素重叠；截图中第一列商品卡'已售1.2万'文字及+按钮在y≈2100~2154区域被TabBar上沿截断，但该GridRow位于垂直滚动容器List(bounds=[0,414][2210,2154])内，单帧+可滚动容器按pass处理"
+        },
+        {
+          "intent": "悬浮元素遮挡检查",
+          "verdict": "pass",
+          "evidence": "截图中未发现悬浮按钮(FAB/回到顶部/客服球)或常驻悬浮窗(mini播放器)等悬浮元素，无悬浮遮挡风险"
+        }
+      ],
+      "issues": [],
+      "confidence": 0.92,
+      "item_id": "UX-H-06",
+      "item_name": "页面重叠&遮挡问题",
+      "model": "qwen3.8-max",
+      "latency_ms": 28945,
+      "tokens": {
+        "prompt_tokens": 13065,
+        "completion_tokens": 926,
+        "total_tokens": 13991
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/c-69494e32a13f3ee1-0.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "HEALTH-6d2931d9c9b98677",
+  "judgment_status": "completed"
+}

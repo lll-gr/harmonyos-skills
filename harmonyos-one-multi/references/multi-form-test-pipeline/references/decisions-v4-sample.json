@@ -1,0 +1,96 @@
+{
+  "schemaVersion": 4,
+  "task": {
+    "taskId": "v4-sample-20261117-001",
+    "scope": [
+      "pages/",
+      "components/"
+    ],
+    "targetForms": [
+      "phone",
+      "foldable",
+      "tablet"
+    ],
+    "confirmationMode": "aggregate",
+    "currentBatch": "B01",
+    "routeMap": "output/route-map.json",
+    "status": "in_progress"
+  },
+  "decisions": [
+    {
+      "decisionId": "D-001",
+      "scope": [
+        "components/AdaptiveDialog.ets"
+      ],
+      "summary": "公共弹窗组件修复涉及首页与个人页两个页面，按 v4 契约声明双页 Issue，每个页面单独验收",
+      "by": "user",
+      "reason": "decisions.json 变更说明（测试团队交接 2026-11-17）§2 最小示例具体化",
+      "conflictsWith": [],
+      "createdAt": "2026-11-17T00:00:00+00:00"
+    }
+  ],
+  "batches": [
+    {
+      "batchId": "B01",
+      "pages": [
+        "pages/HomePage.ets",
+        "pages/ProfilePage.ets"
+      ],
+      "dependencies": [],
+      "predecessors": [],
+      "domains": [
+        "size-layout"
+      ],
+      "risk": "low",
+      "hifiRequired": false,
+      "status": "in_progress",
+      "specConfirmed": true
+    }
+  ],
+  "issues": [
+    {
+      "issueId": "B01-UI-001",
+      "batchId": "B01",
+      "pages": [
+        "pages/HomePage.ets",
+        "pages/ProfilePage.ets"
+      ],
+      "component": "AdaptiveDialog",
+      "domain": "size-layout",
+      "targetForms": [
+        "phone",
+        "foldable",
+        "tablet"
+      ],
+      "problem": "公共弹窗 AdaptiveDialog 在首页与个人页均有挂载，宽屏下弹窗全宽拉伸、内容拥挤",
+      "source": "task_analysis",
+      "rootCause": "弹窗宽度写死 100%，未按断点限宽",
+      "proposal": "弹窗内容区按断点限宽居中（lg 断点 maxWidth 480vp），sm 保持全宽；两个宿主页共享同一组件修复",
+      "plannedFiles": [
+        "components/AdaptiveDialog.ets"
+      ],
+      "changeStatus": "modified",
+      "changedFiles": [
+        "components/AdaptiveDialog.ets"
+      ],
+      "changeSummary": "AdaptiveDialog 内容区 lg 断点限宽居中（maxWidth 480vp），sm 保持全宽；首页/个人页共享组件自动生效",
+      "notChangedReason": null,
+      "introducedByBatch": null,
+      "deferredRegressions": [],
+      "verification": [
+        {
+          "form": "phone",
+          "checkId": "home-dialog",
+          "routeId": "R-HOME",
+          "check": "首页打开弹窗，内容完整且可关闭"
+        },
+        {
+          "form": "phone",
+          "checkId": "profile-dialog",
+          "routeId": "R-PROFILE",
+          "check": "个人页打开弹窗，内容完整且可关闭"
+        }
+      ]
+    }
+  ]
+}

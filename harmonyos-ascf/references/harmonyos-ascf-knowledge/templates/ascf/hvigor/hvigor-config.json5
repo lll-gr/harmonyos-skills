@@ -1,0 +1,10 @@
+{
+  "modelVersion": "5.0.0",
+  "dependencies": {
+    "@atomicservice/ascf-toolkit-hvigor-plugin": "~1.0.13-alpha.0 ||~1.0.13-beta.0 || ~1.0.13"
+  },
+  "execution": {},
+  "logging": {},
+  "debugging": {},
+  "nodeOptions": {}
+}

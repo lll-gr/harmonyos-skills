@@ -1,0 +1,52 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\ADAPT-B01-UI-004-sm-3f26bd7a14d3",
+  "execution_status": "executed",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 0,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 10700,
+    "completion_tokens": 346,
+    "total_tokens": 11046
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "商品区 GridRow 内 GridCol 横向分布为 2 列（左列 x=306-665，右列 x=690-1049），列宽均为 359px，符合 SM 竖屏 2 列基线要求。",
+      "checks": [
+        {
+          "intent": "手机竖屏分类页商品区仍为 2 列基线",
+          "verdict": "pass",
+          "evidence": "布局树中 GridRow bounds=[306,500][1049,2182] 包含 4 个 GridCol 节点：第一行 GridCol bounds 分别为 [306,500][665,1366] 和 [690,500][1049,1366]，第二行 GridCol bounds 分别为 [306,1391][665,2182] 和 [690,1391][1049,2182]。横向仅存在 x=306 和 x=690 两个起始坐标，确认为 2 列布局。截图 observations.jpeg 视觉验证显示商品卡片（PHONE/EARBUDS, LAPTOP/AIR-COND）呈双列排布，无异常。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "item_id": "adapt-d97164004f3f",
+      "item_name": "category-grid-sm-2col-baseline",
+      "model": "qwen3.8-max",
+      "latency_ms": 8180,
+      "tokens": {
+        "prompt_tokens": 10700,
+        "completion_tokens": 346,
+        "total_tokens": 11046
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/observations.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "ADAPT-B01-UI-004-sm-3f26bd7a14d3",
+  "judgment_status": "completed"
+}

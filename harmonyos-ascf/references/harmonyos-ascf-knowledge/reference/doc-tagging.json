@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "name": "ascf-reference-doc-tagging",
+    "version": "1.0.0",
+    "updated_at": "2026-04-16",
+    "inventory_source": "reference/DOC_INVENTORY.txt",
+    "description": "Deterministic tag resolver for all reference docs."
+  },
+  "defaults": ["ascf", "reference", "knowledge-base"],
+  "rule_order": [
+    "all defaults",
+    "filename keyword rules",
+    "path keyword rules",
+    "manual overrides"
+  ],
+  "rules": [
+    { "contains_any": ["报错", "错误", "失败", "异常"], "add_tags": ["troubleshooting", "error"] },
+    { "contains_any": ["调试", "DevEco", "IDE", "运行时"], "add_tags": ["toolchain", "debug"] },
+    { "contains_any": ["构建", "编译", "build", "Toolkit", "Plugin"], "add_tags": ["build", "toolchain"] },
+    { "contains_any": ["转换", "迁移", "uniapp", "小程序"], "add_tags": ["migration", "convert"] },
+    { "contains_any": ["账号", "login", "openID", "unionID", "getPhoneNumber"], "add_tags": ["account", "auth"] },
+    { "contains_any": ["授权", "authorize", "scope", "权限"], "add_tags": ["permission", "auth"] },
+    { "contains_any": ["支付", "IAP", "发票"], "add_tags": ["payment", "commerce"] },
+    { "contains_any": ["推送", "消息订阅", "通知"], "add_tags": ["push", "message"] },
+    { "contains_any": ["路由", "跳转", "navigator", "导航"], "add_tags": ["router", "navigation"] },
+    { "contains_any": ["生命周期", "onLoad", "onShow"], "add_tags": ["lifecycle"] },
+    { "contains_any": ["事件", "冒泡", "捕获"], "add_tags": ["event"] },
+    { "contains_any": ["组件", "component", "button", "input", "picker", "swiper"], "add_tags": ["component", "ui"] },
+    { "contains_any": ["API", "接口", "request", "WebSocket", "Wi-Fi"], "add_tags": ["api"] },
+    { "contains_any": ["存储", "缓存"], "add_tags": ["storage", "data"] },
+    { "contains_any": ["网络", "request", "download", "upload", "WebSocket", "Wi-Fi"], "add_tags": ["network"] },
+    { "contains_any": ["位置", "地图", "Map"], "add_tags": ["location", "map"] },
+    { "contains_any": ["蓝牙", "Bluetooth"], "add_tags": ["bluetooth", "device"] },
+    { "contains_any": ["相机", "camera", "视频", "音频", "录音", "媒体"], "add_tags": ["media", "device"] },
+    { "contains_any": ["隐私", "安全", "风控", "实名", "人脸"], "add_tags": ["security", "privacy"] },
+    { "contains_any": ["app-json", "项目json", "页面json", "配置"], "add_tags": ["config"] },
+    { "contains_any": ["ASCF框架", "框架", "基础", "介绍"], "add_tags": ["architecture", "guide"] }
+  ],
+  "manual_overrides": {
+    "reference/INDEX.md": ["index", "entrypoint"],
+    "reference/TROUBLESHOOTING_INDEX.md": ["index", "entrypoint", "troubleshooting"],
+    "reference/VERSION_METADATA.md": ["meta", "versioning"],
+    "reference/manifest.json": ["meta", "routing"],
+    "reference/API.md": ["entrypoint", "api"],
+    "reference/Component.md": ["entrypoint", "component"],
+    "reference/Page.md": ["entrypoint", "page"],
+    "reference/App.md": ["entrypoint", "app"],
+    "reference/账号.md": ["account", "auth", "api"],
+    "reference/获取华为账号用户信息.md": ["account", "auth", "api"],
+    "reference/has-login接口运行报错.md": ["account", "auth", "troubleshooting", "error"]
+  },
+  "usage": {
+    "algorithm": "Start with defaults; append tags from matching rules by filename/path text; apply manual_overrides last.",
+    "dedupe": true,
+    "sorting": "stable_insertion_order"
+  }
+}

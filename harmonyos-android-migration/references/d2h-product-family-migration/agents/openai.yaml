@@ -1,0 +1,3 @@
+interface:
+  display_name: "同源应用增量转鸿蒙"
+  short_description: "三方对照已有实现与目标行为，复用能力并增量迁移同源产品的配置、UX 与功能"

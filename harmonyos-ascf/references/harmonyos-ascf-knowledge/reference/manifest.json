@@ -1,0 +1,365 @@
+{
+  "meta": {
+    "name": "harmonyos-ascf-knowledge-reference-manifest",
+    "version": "1.1.0",
+    "updated_at": "2026-04-16",
+    "source_scope": "reference/*.md",
+    "notes": [
+      "This manifest is a routing accelerator, not a replacement for source docs.",
+      "Final facts (params, errCode, constraints) must come from referenced markdown files."
+    ]
+  },
+  "coverage": {
+    "reference_doc_count": 250,
+    "alias_group_count": 29,
+    "paired_file_group_count": 9,
+    "index_file": "reference/INDEX.md",
+    "troubleshooting_index_file": "reference/TROUBLESHOOTING_INDEX.md",
+    "doc_tagging_file": "reference/doc-tagging.json",
+    "doc_inventory_file": "reference/DOC_INVENTORY.txt",
+    "doc_tagging_template_file": "reference/TAGGING_TEMPLATE.md"
+  },
+  "entrypoints": {
+    "api": [
+      "reference/API.md",
+      "reference/API参考.md"
+    ],
+    "component": [
+      "reference/Component.md",
+      "reference/组件.md"
+    ],
+    "page": [
+      "reference/Page.md",
+      "reference/App.md"
+    ],
+    "config": [
+      "reference/app-json全局配置.md",
+      "reference/项目json配置.md",
+      "reference/页面json配置.md"
+    ],
+    "toolchain": [
+      "reference/ASCF-Toolkit.md",
+      "reference/ASCF-Plugin.md",
+      "reference/使用ASCF命令行工具.md"
+    ],
+    "troubleshooting": [
+      "reference/TROUBLESHOOTING_INDEX.md"
+    ]
+  },
+  "aliases": [
+    {
+      "keywords": ["has.login", "静默登录", "openID", "unionID", "client_id", "11000101"],
+      "docs": [
+        "reference/账号.md",
+        "reference/获取华为账号用户信息.md",
+        "reference/has-login接口运行报错.md",
+        "reference/开发指南.md"
+      ]
+    },
+    {
+      "keywords": ["getPhoneNumber", "手机号授权", "open-type"],
+      "docs": [
+        "reference/获取华为账号用户信息.md",
+        "reference/button.md",
+        "reference/授权.md"
+      ]
+    },
+    {
+      "keywords": ["websocket", "WebSocket", "ws"],
+      "docs": [
+        "reference/WebSocket.md",
+        "reference/网络-7.md",
+        "reference/网络.md"
+      ]
+    },
+    {
+      "keywords": ["wifi", "Wi-Fi", "网络状态"],
+      "docs": [
+        "reference/Wi-Fi.md",
+        "reference/网络.md",
+        "reference/访问网络.md"
+      ]
+    },
+    {
+      "keywords": ["tabbar", "tab bar", "tab-bar"],
+      "docs": [
+        "reference/Tab-Bar.md",
+        "reference/自定义tabBar.md"
+      ]
+    },
+    {
+      "keywords": ["app.json", "pages重复", "app-json"],
+      "docs": [
+        "reference/app-json全局配置.md",
+        "reference/app-json配置pages字段重复报错.md"
+      ]
+    },
+    {
+      "keywords": ["deveco", "热重载", "调试失败", "模板找不到"],
+      "docs": [
+        "reference/在DevEco-Studio调试运行ASCF元服务的时候报错.md",
+        "reference/在DevEco-Studio无法开启热重载功能.md",
+        "reference/在DevEco-Studio中找不到创建ASCF元服务项目模板.md",
+        "reference/调试时运行时版本过低.md"
+      ]
+    },
+    {
+      "keywords": ["build-profile", "编译失败", "构建失败"],
+      "docs": [
+        "reference/报错ERROR-build-profile-json5-file-not-found.md",
+        "reference/构建元服务.md",
+        "reference/编译元服务.md"
+      ]
+    },
+    {
+      "keywords": ["白屏", "hxml", "createElement", "组件不显示"],
+      "docs": [
+        "reference/转换为ASCF框架后运行白屏或异常.md",
+        "reference/报错TypeError-Cannot-read-properties-of-undefined-(reading-hxml-).md",
+        "reference/报错-Failed-to-execute-createElement-on-Document.md",
+        "reference/异步引用主包或本包组件-无法显示.md"
+      ]
+    },
+    {
+      "keywords": ["uniapp", "小程序转换", "ascf convert", "__ascfConvertReport"],
+      "docs": [
+        "reference/uni-App转换ASCF常见问题.md",
+        "reference/基于三方框架（uniapp等）编译为ASCF范式.md",
+        "reference/格式转换.md",
+        "reference/转换小程序源码时报错Output-path-is-error.md"
+      ]
+    },
+    {
+      "keywords": ["request", "http", "请求", "网络请求"],
+      "docs": [
+        "reference/请求.md",
+        "reference/上传.md",
+        "reference/下载.md",
+        "reference/访问网络.md"
+      ]
+    },
+    {
+      "keywords": ["storage", "缓存", "数据持久化", "setStorage"],
+      "docs": [
+        "reference/存储数据.md",
+        "reference/数据缓存.md",
+        "reference/元服务与卡片共享存储数据.md"
+      ]
+    },
+    {
+      "keywords": ["location", "定位", "地图", "chooseLocation"],
+      "docs": [
+        "reference/获取位置信息.md",
+        "reference/位置.md",
+        "reference/Map.md",
+        "reference/地图.md",
+        "reference/地图-4.md",
+        "reference/位置权限声明.md"
+      ]
+    },
+    {
+      "keywords": ["bluetooth", "蓝牙", "ble"],
+      "docs": [
+        "reference/蓝牙-通用.md",
+        "reference/蓝牙-低功耗中心设备.md",
+        "reference/设备.md"
+      ]
+    },
+    {
+      "keywords": ["camera", "相机", "拍照"],
+      "docs": [
+        "reference/camera.md",
+        "reference/相机.md",
+        "reference/媒体组件.md"
+      ]
+    },
+    {
+      "keywords": ["audio", "录音", "背景音频"],
+      "docs": [
+        "reference/audio.md",
+        "reference/音频.md",
+        "reference/录音.md",
+        "reference/背景音频.md"
+      ]
+    },
+    {
+      "keywords": ["支付", "iap", "订单", "发票"],
+      "docs": [
+        "reference/支付.md",
+        "reference/接入支付服务.md",
+        "reference/IAP.md",
+        "reference/发票.md"
+      ]
+    },
+    {
+      "keywords": ["push", "推送", "消息订阅", "通知"],
+      "docs": [
+        "reference/推送服务.md",
+        "reference/消息订阅.md",
+        "reference/向用户推送信息.md"
+      ]
+    },
+    {
+      "keywords": ["router", "navigate", "redirect", "路由", "跳转"],
+      "docs": [
+        "reference/路由.md",
+        "reference/路由和生命周期.md",
+        "reference/navigator.md",
+        "reference/跳转.md",
+        "reference/跳转-2.md"
+      ]
+    },
+    {
+      "keywords": ["lifecycle", "生命周期", "onLoad", "onShow"],
+      "docs": [
+        "reference/生命周期.md",
+        "reference/组件生命周期.md",
+        "reference/路由和生命周期.md"
+      ]
+    },
+    {
+      "keywords": ["event", "事件", "冒泡", "捕获"],
+      "docs": [
+        "reference/事件系统.md",
+        "reference/事件对象.md",
+        "reference/事件绑定和冒泡.md",
+        "reference/事件捕获.md",
+        "reference/事件分类.md"
+      ]
+    },
+    {
+      "keywords": ["权限", "authorize", "scope", "acl"],
+      "docs": [
+        "reference/授权.md",
+        "reference/授权-6.md",
+        "reference/开发指南.md",
+        "reference/安全.md"
+      ]
+    },
+    {
+      "keywords": ["web-view", "h5", "嵌入网页"],
+      "docs": [
+        "reference/web-view.md",
+        "reference/开发web-view组件.md",
+        "reference/open-embedded-atomicservice.md"
+      ]
+    },
+    {
+      "keywords": ["分包", "subpackage", "异步加载"],
+      "docs": [
+        "reference/分包.md",
+        "reference/分包加载.md",
+        "reference/分包异步化.md",
+        "reference/异步引用主包或本包组件-无法显示.md"
+      ]
+    },
+    {
+      "keywords": ["安全", "隐私", "风控", "实名", "人脸"],
+      "docs": [
+        "reference/安全.md",
+        "reference/隐私.md",
+        "reference/隐私托管.md",
+        "reference/内容风控服务.md",
+        "reference/实名.md",
+        "reference/人脸活体检测.md"
+      ]
+    },
+    {
+      "keywords": ["runtime", "运行时", "插件版本", "toolkit版本"],
+      "docs": [
+        "reference/ASCF运行时.md",
+        "reference/ASCF运行时-8.md",
+        "reference/ASCF-Toolkit.md",
+        "reference/ASCF-Plugin.md",
+        "reference/VERSION_METADATA.md"
+      ]
+    },
+    {
+      "keywords": ["vscode", "ide", "plugin", "助手开发"],
+      "docs": [
+        "reference/VSCode插件.md",
+        "reference/在DevEco-Studio中开发.md",
+        "reference/IDE本地运行时配置.md",
+        "reference/使用ASCF助手开发.md"
+      ]
+    },
+    {
+      "keywords": ["组件通信", "自定义组件", "properties", "slot"],
+      "docs": [
+        "reference/组件之间通信.md",
+        "reference/创建自定义组件.md",
+        "reference/使用自定义组件.md",
+        "reference/组件-hxml-的-slot.md",
+        "reference/自定义组件未定义properties属性-传参为空.md"
+      ]
+    },
+    {
+      "keywords": ["发布", "上架", "HarmonyOS开发者中心", "错误码9"],
+      "docs": [
+        "reference/发布元服务.md",
+        "reference/在AGC上传ASCF元服务app包不通过返回错误码9.md",
+        "reference/元服务信息.md"
+      ]
+    }
+  ],
+  "query_playbooks": [
+    {
+      "intent": "account_login",
+      "signals": ["has.login", "openID", "unionID", "11000101"],
+      "read_order": [
+        "reference/INDEX.md",
+        "reference/账号.md",
+        "reference/获取华为账号用户信息.md",
+        "reference/has-login接口运行报错.md"
+      ]
+    },
+    {
+      "intent": "generic_troubleshooting",
+      "signals": ["报错", "构建失败", "白屏", "调试失败"],
+      "read_order": [
+        "reference/TROUBLESHOOTING_INDEX.md",
+        "reference/INDEX.md",
+        "reference/VERSION_METADATA.md"
+      ]
+    },
+    {
+      "intent": "migration_convert",
+      "signals": ["小程序转换", "ascf convert", "__ascfConvertReport"],
+      "read_order": [
+        "reference/INDEX.md",
+        "reference/uni-App转换ASCF常见问题.md",
+        "reference/格式转换.md"
+      ],
+      "handoff": "@harmonyos-atomic-ascf-convert"
+    },
+    {
+      "intent": "toolchain_install",
+      "signals": ["安装", "install", "toolkit", "plugin", "命令行", "ascf cli", "开发环境", "获取插件"],
+      "read_order": [
+        "reference/INDEX.md",
+        "reference/使用ASCF命令行工具.md",
+        "reference/ASCF-Toolkit.md",
+        "reference/ASCF-Plugin.md",
+        "reference/ASCF-Plugin-9.md",
+        "reference/ASCF-Toolkit-10.md",
+        "reference/VSCode插件.md",
+        "reference/使用ASCF助手开发.md",
+        "reference/devtool工具手动安装.md",
+        "reference/IDE本地运行时配置.md",
+        "reference/获取ASCF插件.md",
+        "reference/VERSION_METADATA.md"
+      ]
+    }
+  ],
+  "paired_files": [
+    ["reference/跳转.md", "reference/跳转-2.md"],
+    ["reference/画布.md", "reference/画布-0.md", "reference/画布-5.md"],
+    ["reference/地图.md", "reference/地图-4.md"],
+    ["reference/授权.md", "reference/授权-6.md"],
+    ["reference/开放能力.md", "reference/开放能力-1.md"],
+    ["reference/网络.md", "reference/网络-7.md"],
+    ["reference/ASCF-Toolkit.md", "reference/ASCF-Toolkit-10.md"],
+    ["reference/ASCF-Plugin.md", "reference/ASCF-Plugin-9.md"],
+    ["reference/ASCF运行时.md", "reference/ASCF运行时-8.md"]
+  ]
+}

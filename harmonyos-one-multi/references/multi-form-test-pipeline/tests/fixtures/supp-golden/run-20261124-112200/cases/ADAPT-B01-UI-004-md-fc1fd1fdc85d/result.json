@@ -1,0 +1,52 @@
+{
+  "case_dir": "D:\\WeakDemo\\shopTest - 1124\\.onemulti\\output\\run-20261124-112200\\cases\\ADAPT-B01-UI-004-md-fc1fd1fdc85d",
+  "execution_status": "executed",
+  "total": 1,
+  "passed": 1,
+  "failed": 0,
+  "skipped": 0,
+  "advised": 0,
+  "blocked": 0,
+  "interrupted": 0,
+  "audit_warnings": 0,
+  "resumed": 0,
+  "det_skipped": 0,
+  "rejudged": 0,
+  "success": true,
+  "tokens": {
+    "prompt_tokens": 12733,
+    "completion_tokens": 415,
+    "total_tokens": 13148
+  },
+  "results": [
+    {
+      "verdict": "pass",
+      "reason": "布局树 GridRow 下识别到 6 个 GridCol 节点，横向分布为 3 列（x 坐标分别为 306、939、1571），每列宽度均为 608px，列间距 25px，符合折叠屏展开态 3 列栅格预期。",
+      "checks": [
+        {
+          "intent": "验证商品区是否为 3 列栅格布局",
+          "verdict": "pass",
+          "evidence": "布局树中 GridRow [306,500][2179,2154] 包含 6 个 GridCol 子节点。第一行 GridCol bounds 分别为 [306,500][914,1366]、[939,500][1547,1315]、[1571,500][2179,1366]，横向排列 3 个条目；第二行 GridCol bounds 分别为 [306,1391][914,2154]、[939,1391][1547,2154]、[1571,1391][2179,2154]，同样横向排列 3 个条目。列宽计算：914-306=608px，1547-939=608px，2179-1571=608px，三列等宽。截图 observations.jpeg 视觉上也清晰呈现 3 列商品卡片布局。"
+        }
+      ],
+      "issues": [],
+      "confidence": 1.0,
+      "item_id": "adapt-9f3297deec7f",
+      "item_name": "category-grid-md-3col",
+      "model": "qwen3.8-max",
+      "latency_ms": 9428,
+      "tokens": {
+        "prompt_tokens": 12733,
+        "completion_tokens": 415,
+        "total_tokens": 13148
+      },
+      "timeout_used": 135,
+      "screenshots_used": [
+        "screenshots/observations.jpeg"
+      ]
+    }
+  ],
+  "schema_version": "ux-judge.result/v1",
+  "case_id": "ADAPT-B01-UI-004-md-fc1fd1fdc85d",
+  "judgment_status": "completed"
+}
